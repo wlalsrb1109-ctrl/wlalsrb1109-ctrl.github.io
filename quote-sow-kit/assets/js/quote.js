@@ -64,7 +64,7 @@
     }
   }
 
-  var KILL_FEE_DEFAULT = 'Deposit is non-refundable; work completed to date is billed at the rates above.';
+  var KILL_FEE_DEFAULT = 'The deposit is non-refundable; work completed to date is billed at the rates above.';
   var IP_DEFAULT = 'Full ownership of the final deliverables transfers to the client when the final invoice is paid in full. Pre-existing tools, libraries and working files remain the provider\'s.';
 
   function defaultMilestones() {

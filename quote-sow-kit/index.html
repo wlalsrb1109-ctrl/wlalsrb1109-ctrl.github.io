@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="Price the project, split it into milestones, write the scope — print a matching quote and simple SOW as PDF. Free, no sign-up.">
 <meta name="twitter:image" content="https://wlalsrb1109-ctrl.github.io/quote-sow-kit/assets/img/og-image.png">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -344,9 +344,9 @@
               <div class="field">
                 <label for="killFee">If the project stops</label>
                 <select class="input" id="killFee" data-field="sow.killFee">
-                  <option value="Deposit is non-refundable; work completed to date is billed at the rates above.">Non-refundable deposit + work done billed</option>
-                  <option value="Work completed to date is billed at the rates above; the deposit is credited against it.">Work done billed, deposit credited</option>
-                  <option value="No cancellation fee; work completed to date is billed.">No cancellation fee</option>
+                  <option value="The deposit is non-refundable; work completed to date is billed at the rates above.">The deposit is non-refundable; work done is billed</option>
+                  <option value="Work completed to date is billed at the rates above; the deposit is credited against it.">Work done is billed; the deposit is credited</option>
+                  <option value="No cancellation fee; work completed to date is billed.">No cancellation fee; work done is billed</option>
                 </select>
               </div>
             </div>
@@ -402,7 +402,7 @@
                 <button type="button" class="seg-btn" data-paper="letter">Letter</button>
               </div>
               <span class="spacer"></span>
-              <button type="button" class="btn btn-ghost btn-sm" id="copyBtn">Copy</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="copyBtn" aria-label="Copy the document as text">Copy</button>
               <button type="button" class="btn btn-accent" id="printBtn">
                 <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 7V3h8v4M4 7h12a1 1 0 011 1v5h-3v3H6v-3H3V8a1 1 0 011-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                 <span id="printLabel">Print</span>
@@ -527,32 +527,32 @@
                   </div>
 
                   <div class="sow-section">
-                    <h3><span class="num">1.</span>Objective</h3>
+                    <h3><span class="num">1.</span> Objective</h3>
                     <p class="sow-body" id="svObjective"></p>
                   </div>
 
                   <div class="sow-section">
-                    <h3><span class="num">2.</span>Scope of work — what the provider delivers</h3>
+                    <h3><span class="num">2.</span> Scope of work — what the provider delivers</h3>
                     <ul class="sow-list" id="svDeliverables"></ul>
                   </div>
 
                   <div class="sow-section">
-                    <h3><span class="num">3.</span>Not included</h3>
+                    <h3><span class="num">3.</span> Not included</h3>
                     <ul class="sow-list" id="svExclusions"></ul>
                   </div>
 
                   <div class="sow-section">
-                    <h3><span class="num">4.</span>Client responsibilities</h3>
+                    <h3><span class="num">4.</span> Client responsibilities</h3>
                     <ul class="sow-list" id="svResp"></ul>
                   </div>
 
                   <div class="sow-section">
-                    <h3><span class="num">5.</span>Revisions &amp; acceptance</h3>
+                    <h3><span class="num">5.</span> Revisions &amp; acceptance</h3>
                     <p class="sow-body" id="svRevisions"></p>
                   </div>
 
                   <div class="sow-section">
-                    <h3><span class="num">6.</span>Timeline &amp; milestones</h3>
+                    <h3><span class="num">6.</span> Timeline &amp; milestones</h3>
                     <table class="sheet-table compact">
                       <thead>
                         <tr><th scope="col">Milestone</th><th scope="col">Trigger / target</th><th scope="col" class="num">Share</th><th scope="col" class="num">Amount</th></tr>
@@ -563,33 +563,33 @@
                   </div>
 
                   <div class="sow-section">
-                    <h3><span class="num">7.</span>Fees &amp; payment</h3>
+                    <h3><span class="num">7.</span> Fees &amp; payment</h3>
                     <dl class="sow-kv" id="svFeeList"></dl>
                     <p class="sow-body" id="svFeeNote" style="margin-top:6px"></p>
                   </div>
 
                   <div class="sow-section">
-                    <h3><span class="num">8.</span>Intellectual property</h3>
+                    <h3><span class="num">8.</span> Intellectual property</h3>
                     <p class="sow-body" id="svIp"></p>
                   </div>
 
                   <div class="sow-section" id="svConfidSection">
-                    <h3><span class="num">9.</span>Confidentiality</h3>
+                    <h3><span class="num">9.</span> Confidentiality</h3>
                     <p class="sow-body" id="svConfid"></p>
                   </div>
 
                   <div class="sow-section">
-                    <h3><span class="num">10.</span>Changes &amp; termination</h3>
+                    <h3><span class="num">10.</span> Changes &amp; termination</h3>
                     <p class="sow-body" id="svChanges"></p>
                   </div>
 
                   <div class="sow-section" id="svLawSection">
-                    <h3><span class="num">11.</span>Governing law</h3>
+                    <h3><span class="num">11.</span> Governing law</h3>
                     <p class="sow-body" id="svLaw"></p>
                   </div>
 
                   <div class="sow-section" id="svExtraSection">
-                    <h3><span class="num">12.</span>Additional terms</h3>
+                    <h3><span class="num">12.</span> Additional terms</h3>
                     <p class="sow-body" id="svExtra"></p>
                   </div>
 
@@ -782,9 +782,9 @@
 </footer>
 
 <style id="pageRule"></style>
-<script src="assets/js/config.js?v=1" defer></script>
-<script src="assets/js/calc.js?v=1" defer></script>
-<script src="assets/js/app.js?v=1" defer></script>
-<script src="assets/js/quote.js?v=1" defer></script>
+<script src="assets/js/config.js?v=2" defer></script>
+<script src="assets/js/calc.js?v=2" defer></script>
+<script src="assets/js/app.js?v=2" defer></script>
+<script src="assets/js/quote.js?v=2" defer></script>
 </body>
 </html>
