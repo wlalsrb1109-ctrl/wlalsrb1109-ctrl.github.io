@@ -255,7 +255,12 @@
     if (q) q.hidden = state.doc !== 'quote';
     if (s) s.hidden = state.doc !== 'sow';
     var label = $('printLabel');
-    if (label) label.textContent = state.doc === 'sow' ? 'Print SOW' : 'Print quote';
+    if (label) label.textContent = 'Print';
+    var btn = $('printBtn');
+    if (btn) {
+      btn.setAttribute('aria-label', state.doc === 'sow' ? 'Print the scope of work' : 'Print the quote');
+      btn.setAttribute('title', state.doc === 'sow' ? 'Print the scope of work' : 'Print the quote');
+    }
     document.querySelectorAll('[data-doc]').forEach(function (b) {
       b.classList.toggle('is-active', b.getAttribute('data-doc') === state.doc);
     });
@@ -689,7 +694,9 @@
     // monogram
     var logo = $('qvLogo');
     if (logo) {
-      var initials = (d.biz.name || 'QS').trim().split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+      var initials = d.biz.name
+        ? d.biz.name.trim().split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase()
+        : 'QS';
       logo.textContent = initials || 'QS';
     }
 
@@ -776,7 +783,12 @@
       }
     }
 
-    setText($('qvNotes'), d.quote.notes, 'Anything the client should know — what the price excludes, how long it is held.');
+    var hasNotes = !!(d.quote.notes || '').trim();
+    var notesCol = $('qvNotesCol');
+    if (notesCol) notesCol.hidden = !hasNotes;
+    var notesGrid = $('qvNotesWrap');
+    if (notesGrid) notesGrid.classList.toggle('single', !hasNotes);
+    setText($('qvNotes'), d.quote.notes, '');
 
     var deliverableCount = lines(d.sow.deliverables).length;
     var scope = [];

@@ -1137,3 +1137,22 @@ details.faq p { margin: 0.6rem 0 0; color: var(--ink-2); font-size: 0.95rem; }
   font-size: .95rem;
   color: var(--ink-2);
 }
+
+/* ---- preview toolbar: keep the actions on one row ---- */
+.preview-bar { gap: .4rem; }
+.preview-bar .seg-btn { padding: .26rem .5rem; font-size: .75rem; }
+.preview-bar .btn { padding-inline: .8rem; }
+@media (max-width: 560px) {
+  .preview-bar .spacer { flex-basis: 100%; margin-left: 0; height: 0; }
+}
+
+/* the notes column collapses when the quote has no notes */
+.sheet-notes.single { grid-template-columns: 1fr; }
+
+/* ---- print: nothing but the document ----
+   Placeholder hints are screen-only guidance: on a client document a line like
+   "Client name" must never print as if it were data. */
+@media print {
+  .kit-grid { display: none !important; }
+  .is-empty { visibility: hidden !important; }
+}

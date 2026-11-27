@@ -163,9 +163,11 @@ check("numbering returns when the clause is back",
 # --- document toggle
 run("document.querySelectorAll('[data-doc]')[1].dispatch('click');")
 check("SOW view hides the quote", "document.getElementById('sheetSow').hidden === false && document.getElementById('sheetQuote').hidden === true")
-check("print button relabels", "document.getElementById('printLabel').textContent === 'Print SOW'")
+check("print button speaks for the SOW",
+      "document.getElementById('printBtn').getAttribute('aria-label') === 'Print the scope of work'")
 run("document.querySelectorAll('[data-doc]')[0].dispatch('click');")
-check("quote view comes back", "document.getElementById('sheetQuote').hidden === false && document.getElementById('printLabel').textContent === 'Print quote'")
+check("quote view comes back",
+      "document.getElementById('sheetQuote').hidden === false && document.getElementById('printBtn').getAttribute('aria-label') === 'Print the quote'")
 
 # --- plain-text export
 check("quote text carries the total", "window.QCKQuote.quoteText().indexOf('Project total: $5,832.00') > -1")
