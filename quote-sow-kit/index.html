@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Quote &amp; SOW Generator for Freelancers — Quote + Scope of Work</title>
+<meta name="description" content="Free quote and SOW generator for freelancers: price the project, split it into milestone payments, write the scope of work, and print a matching quote and a simple SOW as PDF. No sign-up.">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/quote-sow-kit/">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quote &amp; SOW Kit">
+<meta property="og:title" content="Free Quote &amp; SOW Generator — one project, two documents">
+<meta property="og:description" content="A quote the client approves and a scope of work that stops the scope creep — same numbers, same milestones, printable as PDF. Free, no account, nothing uploaded.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/quote-sow-kit/">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/quote-sow-kit/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Quote &amp; SOW Generator — one project, two documents">
+<meta name="twitter:description" content="Price the project, split it into milestones, write the scope — print a matching quote and simple SOW as PDF. Free, no sign-up.">
+<meta name="twitter:image" content="https://wlalsrb1109-ctrl.github.io/quote-sow-kit/assets/img/og-image.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Quote & SOW Kit — Free Quote and Scope of Work Generator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "url": "https://wlalsrb1109-ctrl.github.io/quote-sow-kit/",
+  "description": "A free browser tool that turns one project into two matching documents: a priced quote with milestone payments, and a simple scope of work (SOW) with deliverables, exclusions, revisions, payment schedule and signature lines. Prints to A4 or US Letter PDF; nothing is uploaded.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Quote with line items, discount, tax and 10 currencies",
+    "Milestone payment schedule that always adds up to 100 %",
+    "Scope of work with deliverables, exclusions and client responsibilities",
+    "Revision rounds and an extra-revision hourly rate",
+    "Acceptance window, deposit, kill fee and IP transfer terms",
+    "Live A4 / US Letter preview and one-click PDF",
+    "Works offline in the browser, no account needed"
+  ],
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this quote and SOW generator really free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The quote, the milestone schedule, the scope of work and the PDF are all free, with no account, no watermark and no page limit. The site is supported by advertising and by an optional $14 template bundle." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a quote and a statement of work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A quote answers “how much and for what” — it is the offer the client accepts. A statement of work answers “exactly what will be delivered, by when, with how many revisions, and what happens if the work changes” — it is the document that keeps the project on track after the price is agreed. This tool writes both from the same project data, so the numbers can never disagree." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a SOW from this tool legally binding?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A written scope of work signed by both sides is a contract in most jurisdictions, but whether yours is enforceable depends on your local law and on the rest of your agreement. This is a template that covers the clauses freelancers usually need — scope, revisions, payment, IP, termination — not legal advice. For high-value or unusual projects, have a lawyer read it once." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my project data stored?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only in your own browser, in local storage on this device. The quote and the SOW are built in the browser, so client names, rates and bank details never reach a server. Clearing browser data deletes the draft, so save the PDF when the documents are final." }
+    },
+    {
+      "@type": "Question",
+      "name": "How should milestone payments be split?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A common split is 50 % on signing and 50 % on approval for short projects, or 30 / 40 / 30 across a longer one. The rule that matters is that the last payment is never the only payment: a deposit covers the risk of a client who disappears, and the schedule here always adds up to exactly 100 % so nothing is left unpriced." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for hourly work or retainers?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Put hours in the quantity column and your hourly rate next to it, or quote a monthly retainer as a single line with a monthly milestone schedule. The revision clause and the exclusions section are what keep hourly work from growing silently." }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#tool">Skip to the generator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">QS</span>
+      <span>Quote &amp; SOW Kit</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nav-hide">Generator</a>
+      <a href="guide.html" class="nav-hide">How to write a SOW</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/freelance-invoice-kit/" class="nav-hide" rel="noopener">Invoice kit</a>
+      <a class="btn btn-accent btn-sm header-cta" href="pro.html" data-pro-link>Pro kit <span data-pro-price>$14</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="tool">
+  <section class="hero" style="padding-bottom:.6rem">
+    <div class="wrap">
+      <p class="eyebrow">Free tool · No sign-up · Nothing uploaded</p>
+      <h1>One project.<br>A quote and a scope of work that agree.</h1>
+      <p class="lede">Price the work, split it into milestone payments, and write the SOW in the same form. The client approves the quote; the SOW is what stops “can you also just…” three weeks later. Print either one — or both — as a clean A4 or US Letter PDF.</p>
+      <ul class="trust-row">
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Quote + SOW from one form</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Milestones always total 100 %</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No watermark</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Autosaved in your browser</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tool-shell">
+    <div class="wrap">
+      <div class="workspace">
+
+        <!-- ================= EDITOR ================= -->
+        <form class="card editor no-print" id="projectForm" novalidate>
+          <div class="editor-top">
+            <h2>Project details</h2>
+            <span class="save-state" id="saveState" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="editor-group">
+            <h3>The project</h3>
+            <div class="field">
+              <label for="projTitle">Project title</label>
+              <input class="input" id="projTitle" data-field="project.title" placeholder="Website redesign — Northwind Digital">
+            </div>
+            <div class="field">
+              <label for="clientName">Client or company</label>
+              <input class="input" id="clientName" data-field="project.client" placeholder="Northwind Digital Ltd.">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="clientEmail">Client email</label>
+                <input class="input" id="clientEmail" data-field="project.clientEmail" type="email" placeholder="accounts@northwind.co">
+              </div>
+              <div class="field">
+                <label for="clientAddress">Client address <span class="opt">optional</span></label>
+                <input class="input" id="clientAddress" data-field="project.clientAddress" placeholder="18 Kingsway, London WC2B 6UN">
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-group">
+            <h3>Your business</h3>
+            <div class="field">
+              <label for="bizName">Your name or studio</label>
+              <input class="input" id="bizName" data-field="biz.name" placeholder="Studio Nova — Ana Silva" autocomplete="organization">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="bizEmail">Email</label>
+                <input class="input" id="bizEmail" data-field="biz.email" type="email" placeholder="hello@studionova.com" autocomplete="email">
+              </div>
+              <div class="field">
+                <label for="bizAddress">Address <span class="opt">optional</span></label>
+                <input class="input" id="bizAddress" data-field="biz.address" placeholder="Lisbon, Portugal">
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-group">
+            <h3>Quote</h3>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="qNumber">Quote number</label>
+                <input class="input" id="qNumber" data-field="quote.number">
+              </div>
+              <div class="field">
+                <label for="qIssue">Issue date</label>
+                <input class="input" id="qIssue" data-field="quote.issue" type="date">
+              </div>
+              <div class="field">
+                <label for="qValid">Valid for (days)</label>
+                <input class="input input-num" id="qValid" data-field="quote.validDays" type="number" min="1" max="365" step="1" value="30">
+              </div>
+            </div>
+            <p class="field-note" id="validNote">Valid until —</p>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="currency">Currency</label>
+                <select class="input" id="currency" data-field="quote.currency">
+                  <option value="USD">USD $</option>
+                  <option value="EUR">EUR €</option>
+                  <option value="GBP">GBP £</option>
+                  <option value="CAD">CAD $</option>
+                  <option value="AUD">AUD $</option>
+                  <option value="KRW">KRW ₩</option>
+                  <option value="JPY">JPY ¥</option>
+                  <option value="INR">INR ₹</option>
+                  <option value="CHF">CHF</option>
+                  <option value="SEK">SEK</option>
+                  <option value="SGD">SGD $</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="taxLabel">Tax label</label>
+                <select class="input" id="taxLabel" data-field="quote.taxLabel">
+                  <option value="VAT">VAT</option>
+                  <option value="GST">GST</option>
+                  <option value="Sales tax">Sales tax</option>
+                  <option value="IVA">IVA</option>
+                  <option value="MwSt">MwSt</option>
+                  <option value="None">Tax not charged</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="taxRate">Tax rate (%)</label>
+                <input class="input input-num" id="taxRate" data-field="quote.taxRate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0">
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-group">
+            <h3>Line items</h3>
+            <div class="items">
+              <div class="item-head" aria-hidden="true">
+                <span>What you deliver</span><span>Qty</span><span>Rate</span><span>Amount</span><span></span>
+              </div>
+              <div id="itemRows"></div>
+              <div class="items-foot">
+                <button type="button" class="btn btn-ghost btn-sm" id="addItem">+ Add line</button>
+                <span class="hint" style="margin:0">Qty can be hours, days, pages or 1.</span>
+              </div>
+            </div>
+            <div class="field-row" style="margin-top:.8rem">
+              <div class="field">
+                <label for="discountType">Discount</label>
+                <select class="input" id="discountType" data-field="quote.discountType">
+                  <option value="none">None</option>
+                  <option value="percent">Percent (%)</option>
+                  <option value="amount">Fixed amount</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="discountValue">Discount value</label>
+                <input class="input input-num" id="discountValue" data-field="quote.discountValue" type="number" inputmode="decimal" min="0" step="0.01" value="0">
+              </div>
+            </div>
+            <div class="field">
+              <label for="qNotes">Notes on the quote <span class="opt">optional</span></label>
+              <textarea class="input" id="qNotes" data-field="quote.notes" rows="2" placeholder="Price held for 30 days. All amounts in USD, tax shown separately."></textarea>
+            </div>
+          </div>
+
+          <div class="editor-group">
+            <h3>Payment schedule</h3>
+            <div class="presets" role="group" aria-label="Payment schedule presets">
+              <button type="button" class="chip" data-preset="50-50">50 % deposit</button>
+              <button type="button" class="chip" data-preset="30-40-30">30 / 40 / 30</button>
+              <button type="button" class="chip" data-preset="monthly3">3 × monthly</button>
+              <button type="button" class="chip" data-preset="100">On delivery</button>
+            </div>
+            <div class="ms-rows" id="msRows"></div>
+            <div class="ms-foot">
+              <button type="button" class="btn btn-ghost btn-sm" id="addMs">+ Add milestone</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="fillBtn">Balance to 100 %</button>
+            </div>
+            <div class="status-line is-ok" id="msStatus" role="status" aria-live="polite"></div>
+            <div class="check-row" style="margin-top:.7rem">
+              <input type="checkbox" id="showSchedule" data-field="quote.showSchedule">
+              <label for="showSchedule">Show the payment schedule on the quote as well as the SOW</label>
+            </div>
+          </div>
+
+          <div class="editor-group">
+            <h3>Scope of work</h3>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="sowNumber">SOW number</label>
+                <input class="input" id="sowNumber" data-field="sow.number">
+              </div>
+              <div class="field">
+                <label for="sowStart">Start date</label>
+                <input class="input" id="sowStart" data-field="sow.start" type="date">
+              </div>
+              <div class="field">
+                <label for="sowWeeks">Duration (weeks)</label>
+                <input class="input input-num" id="sowWeeks" data-field="sow.weeks" type="number" min="0" max="260" step="1" value="6">
+              </div>
+            </div>
+            <div class="field">
+              <label for="sowObjective">Project objective</label>
+              <textarea class="input" id="sowObjective" data-field="sow.objective" rows="2" placeholder="Replace the current site with a faster, clearer marketing site that turns demo requests into booked calls."></textarea>
+              <p class="field-note">Two sentences: what the client gets and why it matters.</p>
+            </div>
+            <div class="field">
+              <label for="sowDeliverables">Deliverables <span class="opt">one per line</span></label>
+              <textarea class="input" id="sowDeliverables" data-field="sow.deliverables" rows="4" placeholder="Discovery workshop — goals, audience, sitemap&#10;Homepage and 4 inner pages, desktop + mobile&#10;Responsive build in Webflow with CMS for case studies"></textarea>
+            </div>
+            <div class="field">
+              <label for="sowExclusions">Not included <span class="opt">one per line</span></label>
+              <textarea class="input" id="sowExclusions" data-field="sow.exclusions" rows="3" placeholder="Copywriting beyond light editing&#10;Paid ad setup or campaign management&#10;Hosting, domain and third-party licence fees"></textarea>
+              <p class="field-note">This is the section that prevents scope creep later.</p>
+            </div>
+            <div class="field">
+              <label for="sowResp">Client responsibilities <span class="opt">one per line</span></label>
+              <textarea class="input" id="sowResp" data-field="sow.responsibilities" rows="3" placeholder="One decision-maker for feedback&#10;Brand assets, copy and access within 5 working days&#10;Feedback consolidated in a single message per round"></textarea>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="sowRevisions">Revision rounds included</label>
+                <input class="input input-num" id="sowRevisions" data-field="sow.revisions" type="number" min="0" max="20" step="1" value="2">
+              </div>
+              <div class="field">
+                <label for="sowExtraRate">Extra round rate <span class="opt">per hour</span></label>
+                <input class="input" id="sowExtraRate" data-field="sow.extraRate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="85">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="sowAcceptDays">Acceptance window (days)</label>
+                <input class="input input-num" id="sowAcceptDays" data-field="sow.acceptDays" type="number" min="1" max="60" step="1" value="5">
+              </div>
+              <div class="field">
+                <label for="sowStartNote">Delivery target</label>
+                <input class="input" id="sowStartNote" data-field="sow.deliveryNote" placeholder="Launch before 15 Jan 2027">
+              </div>
+            </div>
+          </div>
+
+          <details class="adv" id="termsBlock">
+            <summary>Payment &amp; legal terms</summary>
+            <div class="field-row">
+              <div class="field">
+                <label for="paymentDays">Invoice payment terms</label>
+                <select class="input" id="paymentDays" data-field="sow.paymentDays">
+                  <option value="0">Due on receipt</option>
+                  <option value="7">Net 7</option>
+                  <option value="14">Net 14</option>
+                  <option value="30">Net 30</option>
+                  <option value="45">Net 45</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="killFee">If the project stops</label>
+                <select class="input" id="killFee" data-field="sow.killFee">
+                  <option value="Deposit is non-refundable; work completed to date is billed at the rates above.">Non-refundable deposit + work done billed</option>
+                  <option value="Work completed to date is billed at the rates above; the deposit is credited against it.">Work done billed, deposit credited</option>
+                  <option value="No cancellation fee; work completed to date is billed.">No cancellation fee</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="ipTerms">Intellectual property</label>
+                <select class="input" id="ipTerms" data-field="sow.ipTerms">
+                  <option value="Full ownership of the final deliverables transfers to the client when the final invoice is paid in full. Pre-existing tools, libraries and working files remain the provider's.">Transfers on final payment</option>
+                  <option value="The client receives a perpetual licence to use the deliverables for its own business; the provider keeps ownership and may reuse the approach and components.">Licence to use, provider keeps ownership</option>
+                  <option value="All deliverables are work made for hire and belong to the client on creation.">Work for hire</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="noticeDays">Termination notice (days)</label>
+                <input class="input input-num" id="noticeDays" data-field="sow.noticeDays" type="number" min="0" max="90" step="1" value="14">
+              </div>
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="confidential" data-field="sow.keepConfidential">
+              <label for="confidential">Include a mutual confidentiality clause</label>
+            </div>
+            <div class="field">
+              <label for="law">Governing law <span class="opt">optional</span></label>
+              <input class="input" id="law" data-field="sow.law" placeholder="Portugal — Lisbon courts">
+            </div>
+            <div class="field">
+              <label for="sowNotes">Extra terms <span class="opt">optional, printed at the end</span></label>
+              <textarea class="input" id="sowNotes" data-field="sow.notes" rows="2" placeholder="Any other agreed terms, e.g. a case-study credit or a minimum notice for meetings."></textarea>
+            </div>
+          </details>
+
+          <div class="editor-foot">
+            <button type="button" class="btn btn-ghost btn-sm" id="resetBtn">Reset</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="newBtn">New project</button>
+          </div>
+        </form>
+
+        <!-- ================= PREVIEW ================= -->
+        <div class="preview-col">
+          <div class="card">
+            <div class="preview-bar no-print">
+              <div class="seg" role="group" aria-label="Document">
+                <button type="button" class="seg-btn is-active" data-doc="quote">Quote</button>
+                <button type="button" class="seg-btn" data-doc="sow">SOW</button>
+              </div>
+              <div class="seg" role="group" aria-label="Document style">
+                <button type="button" class="seg-btn is-active" data-template="studio">Studio</button>
+                <button type="button" class="seg-btn" data-template="ledger">Ledger</button>
+                <button type="button" class="seg-btn" data-template="emerald">Emerald</button>
+              </div>
+              <div class="seg seg-paper" role="group" aria-label="Paper size">
+                <button type="button" class="seg-btn is-active" data-paper="a4">A4</button>
+                <button type="button" class="seg-btn" data-paper="letter">Letter</button>
+              </div>
+              <span class="spacer"></span>
+              <button type="button" class="btn btn-ghost btn-sm" id="copyBtn">Copy text</button>
+              <button type="button" class="btn btn-accent" id="printBtn">
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 7V3h8v4M4 7h12a1 1 0 011 1v5h-3v3H6v-3H3V8a1 1 0 011-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <span id="printLabel">Print quote</span>
+              </button>
+            </div>
+            <div class="preview-frame">
+              <div class="sheet-scaler" id="sheetScaler">
+
+                <!-- ---------- QUOTE ---------- -->
+                <article class="sheet" id="sheetQuote" aria-label="Quote preview">
+                  <div class="sheet-head">
+                    <div class="sheet-brand">
+                      <div class="sheet-logo" id="qvLogo">QS</div>
+                      <div>
+                        <div class="sheet-biz-name" id="qvBizName"></div>
+                        <div class="sheet-biz-lines" id="qvBizLines"></div>
+                      </div>
+                    </div>
+                    <div class="sheet-doc">
+                      <h2>QUOTE</h2>
+                      <dl class="sheet-meta">
+                        <dt>Number</dt><dd id="qvNumber"></dd>
+                        <dt>Issued</dt><dd id="qvIssued"></dd>
+                        <dt>Valid until</dt><dd id="qvValid"></dd>
+                      </dl>
+                    </div>
+                  </div>
+
+                  <div class="prepared">
+                    <div>
+                      <div class="party-label">Prepared for</div>
+                      <div class="party-name" id="qvClientName"></div>
+                      <div class="party-lines" id="qvClientLines"></div>
+                    </div>
+                    <div class="pv-valid">
+                      <div class="party-label">Project</div>
+                      <div id="qvProject" style="font-weight:600;color:#111827"></div>
+                    </div>
+                  </div>
+
+                  <table class="sheet-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Deliverable</th>
+                        <th scope="col" class="num">Qty</th>
+                        <th scope="col" class="num">Rate</th>
+                        <th scope="col" class="num">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody id="qvItems"></tbody>
+                  </table>
+
+                  <div class="sheet-foot">
+                    <div class="totals">
+                      <div class="trow"><span>Subtotal</span><span id="qvSubtotal"></span></div>
+                      <div class="trow" id="qvDiscountRow"><span id="qvDiscountLabel">Discount</span><span id="qvDiscount"></span></div>
+                      <div class="trow" id="qvTaxRow"><span id="qvTaxLabel">VAT 0%</span><span id="qvTax"></span></div>
+                      <div class="trow grand"><span>Project total</span><span id="qvTotal"></span></div>
+                    </div>
+                  </div>
+
+                  <div class="pay-schedule" id="qvScheduleWrap">
+                    <h4>Payment schedule</h4>
+                    <table class="sheet-table compact">
+                      <thead>
+                        <tr><th scope="col">Milestone</th><th scope="col">When</th><th scope="col" class="num">Share</th><th scope="col" class="num">Amount</th></tr>
+                      </thead>
+                      <tbody id="qvSchedule"></tbody>
+                    </table>
+                  </div>
+
+                  <div class="accept-line">
+                    <p style="margin:0 0 4px"><strong>To accept this quote</strong>, reply to this document with your approval, or sign below and return it. Work starts when the deposit in the schedule is received.</p>
+                    <div class="sig-mini">
+                      <span>Client name &amp; signature</span>
+                      <span>Date</span>
+                    </div>
+                  </div>
+
+                  <div class="sheet-notes" id="qvNotesWrap">
+                    <div>
+                      <h4>Notes</h4>
+                      <p id="qvNotes"></p>
+                    </div>
+                    <div>
+                      <h4>Scope</h4>
+                      <p id="qvScopeSummary"></p>
+                    </div>
+                  </div>
+                  <div class="sheet-legal">
+                    <span id="qvTerms"></span>
+                    <span>Built with Quote &amp; SOW Kit</span>
+                  </div>
+                </article>
+
+                <!-- ---------- SOW ---------- -->
+                <article class="sheet sheet--sow" id="sheetSow" aria-label="Scope of work preview" hidden>
+                  <div class="sow-doc-head">
+                    <div>
+                      <h2>Statement of work</h2>
+                      <div class="sow-title" id="svTitle"></div>
+                      <div class="sheet-sub" id="svSub"></div>
+                    </div>
+                    <dl class="sow-meta">
+                      <dt>SOW no.</dt><dd id="svNumber"></dd>
+                      <dt>Quote ref.</dt><dd id="svQuoteRef"></dd>
+                      <dt>Issued</dt><dd id="svIssued"></dd>
+                    </dl>
+                  </div>
+
+                  <div class="sow-parties">
+                    <div>
+                      <div class="party-label">Client</div>
+                      <div class="party-name" id="svClientName"></div>
+                      <div class="party-lines" id="svClientLines"></div>
+                    </div>
+                    <div>
+                      <div class="party-label">Service provider</div>
+                      <div class="party-name" id="svBizName"></div>
+                      <div class="party-lines" id="svBizLines"></div>
+                    </div>
+                  </div>
+
+                  <div class="sow-section">
+                    <h3><span class="num">1.</span>Objective</h3>
+                    <p class="sow-body" id="svObjective"></p>
+                  </div>
+
+                  <div class="sow-section">
+                    <h3><span class="num">2.</span>Scope of work — what the provider delivers</h3>
+                    <ul class="sow-list" id="svDeliverables"></ul>
+                  </div>
+
+                  <div class="sow-section">
+                    <h3><span class="num">3.</span>Not included</h3>
+                    <ul class="sow-list" id="svExclusions"></ul>
+                  </div>
+
+                  <div class="sow-section">
+                    <h3><span class="num">4.</span>Client responsibilities</h3>
+                    <ul class="sow-list" id="svResp"></ul>
+                  </div>
+
+                  <div class="sow-section">
+                    <h3><span class="num">5.</span>Revisions &amp; acceptance</h3>
+                    <p class="sow-body" id="svRevisions"></p>
+                  </div>
+
+                  <div class="sow-section">
+                    <h3><span class="num">6.</span>Timeline &amp; milestones</h3>
+                    <table class="sheet-table compact">
+                      <thead>
+                        <tr><th scope="col">Milestone</th><th scope="col">Trigger / target</th><th scope="col" class="num">Share</th><th scope="col" class="num">Amount</th></tr>
+                      </thead>
+                      <tbody id="svMilestones"></tbody>
+                    </table>
+                    <div class="sow-total"><span>Project total</span><span id="svTotal"></span></div>
+                  </div>
+
+                  <div class="sow-section">
+                    <h3><span class="num">7.</span>Fees &amp; payment</h3>
+                    <dl class="sow-kv" id="svFeeList"></dl>
+                    <p class="sow-body" id="svFeeNote" style="margin-top:6px"></p>
+                  </div>
+
+                  <div class="sow-section">
+                    <h3><span class="num">8.</span>Intellectual property</h3>
+                    <p class="sow-body" id="svIp"></p>
+                  </div>
+
+                  <div class="sow-section" id="svConfidSection">
+                    <h3><span class="num">9.</span>Confidentiality</h3>
+                    <p class="sow-body" id="svConfid"></p>
+                  </div>
+
+                  <div class="sow-section">
+                    <h3><span class="num">10.</span>Changes &amp; termination</h3>
+                    <p class="sow-body" id="svChanges"></p>
+                  </div>
+
+                  <div class="sow-section" id="svLawSection">
+                    <h3><span class="num">11.</span>Governing law</h3>
+                    <p class="sow-body" id="svLaw"></p>
+                  </div>
+
+                  <div class="sow-section" id="svExtraSection">
+                    <h3><span class="num">12.</span>Additional terms</h3>
+                    <p class="sow-body" id="svExtra"></p>
+                  </div>
+
+                  <div class="sig-grid">
+                    <div class="sig-box">
+                      <div class="sig-role">Client</div>
+                      <div class="sig-name" id="svSigClient"></div>
+                      <div class="sig-for" id="svSigClientFor"></div>
+                      <div class="sig-line"><span>Signature</span><span>Date</span></div>
+                    </div>
+                    <div class="sig-box">
+                      <div class="sig-role">Service provider</div>
+                      <div class="sig-name" id="svSigProvider"></div>
+                      <div class="sig-for" id="svSigProviderFor"></div>
+                      <div class="sig-line"><span>Signature</span><span>Date</span></div>
+                    </div>
+                  </div>
+
+                  <div class="sow-foot">
+                    <span id="svTiming"></span>
+                    <span>Template, not legal advice · Built with Quote &amp; SOW Kit</span>
+                  </div>
+                </article>
+
+              </div>
+            </div>
+          </div>
+          <p class="hint no-print" style="margin-top:.6rem">Tip: press <kbd>Ctrl</kbd>+<kbd>P</kbd> (⌘+P on Mac) and choose “Save as PDF”. The document on screen is the one that prints. Your draft is saved on this device only.</p>
+        </div>
+      </div>
+
+      <div class="ad-slot" data-ad-slot="top"><span class="ad-label">Advertisement</span></div>
+
+      <div class="pro-card" style="margin-top:1.6rem">
+        <div>
+          <p class="pro-eyebrow">Pro freelancer kit · <span data-pro-price>$14</span> one-time</p>
+          <h3>Quote accepted? Now keep the money straight.</h3>
+          <p>Excel invoice &amp; multi-currency ledger with tax summary, client tracker, rate worksheet, Notion templates with scope clauses and email wording, and a 25-page pricing playbook. No subscription.</p>
+        </div>
+        <a class="btn btn-accent btn-lg" href="pro.html" data-pro-link>See what’s inside</a>
+      </div>
+
+      <div class="kit-grid" style="margin-top:1rem">
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/freelance-invoice-kit/" rel="noopener">
+          <span class="kit-tag">Sister tool · free</span>
+          <h3>Invoice &amp; Rate Kit</h3>
+          <p>Quote approved? Invoice it. The free invoice generator prints the same clean A4 PDF, and the rate calculator works out what a project must earn.</p>
+        </a>
+        <a class="kit-card" href="guide.html">
+          <span class="kit-tag">Guide</span>
+          <h3>How to write a quote and a SOW</h3>
+          <p>The clauses that actually prevent scope creep, a milestone split that protects you, and the wording to use when the client asks for “one small extra”.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SEO CONTENT ================= -->
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="grid-2" style="align-items:start;gap:2rem">
+        <div class="prose">
+          <h2>Why the quote and the SOW have to match</h2>
+          <p>A quote is a promise about money. A statement of work is a promise about <strong>effort</strong>. Most freelance disputes start in the gap between the two: the client reads “website redesign” and hears “and the copy, and the extra landing page, and a quick logo refresh”, because nothing in the paperwork said otherwise.</p>
+          <p>This generator keeps both documents on one set of data, so the number on the quote is the number in section 7 of the SOW, and the milestones are the same milestones. When a client asks for a change, you point at section 3 — <em>not included</em> — instead of arguing from memory.</p>
+
+          <h2>A quote that gets a yes</h2>
+          <ol>
+            <li><strong>Price deliverables, not hours.</strong> “Homepage and four inner pages, desktop and mobile — $4,200” is a decision the client can make. “38 hours at $85” invites a negotiation about your speed.</li>
+            <li><strong>Make the schedule visible.</strong> A 50 % deposit is not distrust, it is a booking. Showing the split on the quote filters out the clients who were never going to pay the second half.</li>
+            <li><strong>Give the price an expiry.</strong> “Valid until 12 Jan 2027” is a real reason to reply this week; “let me know whenever” is an invitation to wait.</li>
+            <li><strong>Say what the price excludes.</strong> Tax, third-party licences, hosting, copywriting. One line now saves a difficult email in March.</li>
+          </ol>
+
+          <h2>What belongs in a simple SOW</h2>
+          <p>A statement of work does not need to be forty pages. For a project under roughly $50,000 it needs eight things, and this tool prints all of them:</p>
+          <ul>
+            <li><strong>Objective</strong> — the outcome in the client's words.</li>
+            <li><strong>Deliverables</strong> — a list you could hand over at the end and tick off.</li>
+            <li><strong>Not included</strong> — the exclusions that stop scope creep before it starts.</li>
+            <li><strong>Client responsibilities</strong> — assets, access and one decision-maker, with a response window.</li>
+            <li><strong>Revisions</strong> — how many rounds are included and what an extra round costs.</li>
+            <li><strong>Milestones and payment</strong> — what triggers each payment, and the total.</li>
+            <li><strong>IP and confidentiality</strong> — when ownership transfers, who keeps what.</li>
+            <li><strong>Termination</strong> — what happens to work in progress and to the deposit.</li>
+          </ul>
+          <p class="muted"><small>This is a business template, not legal advice. Contract law differs by country; for a high-value engagement, have a lawyer read your standard SOW once and reuse it.</small></p>
+        </div>
+
+        <div>
+          <div class="card card-pad" style="margin-bottom:1rem">
+            <h2 style="font-size:1.15rem">How to split the payments</h2>
+            <p class="muted" style="font-size:.94rem">Three models that work for freelance projects, and the one rule that matters: the final payment is never the only payment.</p>
+            <table class="mini-table">
+              <thead><tr><th>Project size</th><th>Split</th></tr></thead>
+              <tbody>
+                <tr><td>Under 2 weeks</td><td>50 / 50</td></tr>
+                <tr><td>1–2 months</td><td>30 / 40 / 30</td></tr>
+                <tr><td>Retainer</td><td>Monthly, in advance</td></tr>
+              </tbody>
+            </table>
+            <p class="hint" style="margin-top:.6rem">The schedule in the tool recalculates every amount from the percentages, and warns you when they do not add up to 100 %.</p>
+          </div>
+          <div class="card card-pad">
+            <h2 style="font-size:1.15rem">What this tool is not</h2>
+            <ul style="margin-bottom:0;font-size:.94rem;color:var(--ink-2)">
+              <li>Not an e-signature service — it prints the document, you send it and collect the signature.</li>
+              <li>Not a legal template for regulated work (construction, employment, public procurement).</li>
+              <li>Not an accounting or invoicing system — that is the <a href="https://wlalsrb1109-ctrl.github.io/freelance-invoice-kit/" rel="noopener">invoice generator</a>.</li>
+              <li>Not a cloud app: there is no account, and your client's data stays in this browser.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap-narrow">
+      <h2>Frequently asked questions</h2>
+      <details class="faq" open>
+        <summary>Is this quote and SOW generator really free?</summary>
+        <p>Yes. The quote, the milestone schedule, the scope of work and the PDF are all free, with no account, no watermark and no page limit. The site is supported by advertising and by an optional $14 template bundle for the finance side of freelancing.</p>
+      </details>
+      <details class="faq">
+        <summary>What is the difference between a quote and a statement of work?</summary>
+        <p>A quote answers “how much and for what” — it is the offer the client accepts. A statement of work answers “exactly what will be delivered, by when, with how many revisions, and what happens if the work changes” — it is the document that keeps the project on track after the price is agreed. Both here come from the same project data, so they cannot disagree.</p>
+      </details>
+      <details class="faq">
+        <summary>Is a SOW from this tool legally binding?</summary>
+        <p>A scope of work signed by both sides is a contract in most jurisdictions, but enforceability depends on your local law and on your wider agreement. This is a template covering the clauses freelancers usually need — scope, revisions, payment, IP, termination — not legal advice. For a high-value project, have a lawyer read it once.</p>
+      </details>
+      <details class="faq">
+        <summary>Where is my project data stored?</summary>
+        <p>Only in your own browser, in local storage on this device. Client names, rates and bank details never reach a server. Clearing browser data deletes the draft, so print or save the PDF when the documents are final.</p>
+      </details>
+      <details class="faq">
+        <summary>How should milestone payments be split?</summary>
+        <p>50 / 50 for short projects, 30 / 40 / 30 across a longer one, monthly in advance for retainers. The rule that matters is that the last payment is never the only payment: a deposit covers the risk of a client who disappears, and the schedule here always adds up to exactly 100 %.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I use it for hourly work or retainers?</summary>
+        <p>Yes. Put hours in the quantity column and your hourly rate next to it, or quote a monthly retainer as a single line with a monthly milestone schedule. The revision clause and the exclusions section are what keep hourly work from growing silently.</p>
+      </details>
+      <details class="faq">
+        <summary>Does it work on a phone?</summary>
+        <p>Yes. The form is a single column on mobile and the page preview scales to fit. Printing from iOS or Android offers “Save as PDF” in the share sheet.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ad-slot" data-ad-slot="bottom"><span class="ad-label">Advertisement</span></div></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.6rem">
+          <span class="brand-mark" aria-hidden="true">QS</span>
+          <span>Quote &amp; SOW Kit</span>
+        </a>
+        <p style="max-width:34ch">Free browser tools for freelancers and small studios. No accounts, no uploads, no watermarks.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">Quote &amp; SOW generator</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/freelance-invoice-kit/" rel="noopener">Invoice generator</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/freelance-invoice-kit/rate-calculator.html" rel="noopener">Rate calculator</a></li>
+          <li><a href="pro.html">Pro freelancer kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="guide.html">How to write a SOW</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Quote &amp; SOW Kit. Built for freelancers worldwide.</span>
+      <span>Your project never leaves your browser.</span>
+    </div>
+  </div>
+</footer>
+
+<style id="pageRule"></style>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/calc.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/quote.js" defer></script>
+</body>
+</html>
