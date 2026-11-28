@@ -15,7 +15,9 @@
     if (CFG.proCheckoutUrl) {
       buttons.forEach(function (b) {
         b.addEventListener('click', function () {
-          window.open(CFG.proCheckoutUrl, '_blank', 'noopener');
+          // A popup blocked by the browser must not leave the buyer on a dead button.
+          var opened = window.open(CFG.proCheckoutUrl, '_blank', 'noopener');
+          if (!opened) window.location.href = CFG.proCheckoutUrl;
         });
       });
       return;
