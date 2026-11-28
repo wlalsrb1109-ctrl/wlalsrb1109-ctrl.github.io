@@ -167,8 +167,13 @@
     };
   }
 
-  function naira(n) {
-    return String(n);
+  var WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+
+  /** 1–10 read better as words in a clause; anything larger stays a numeral. */
+  function count(n, lower) {
+    var w = WORDS[Number(n)];
+    if (w === undefined) return String(n);
+    return lower ? w.toLowerCase() : w;
   }
 
   function ipText(mode, p, c) {
@@ -232,9 +237,9 @@
       title: 'Fees and payment',
       body: [
         { t: 'p', text: 'The fee for the Services is ' + money(j.fee) + ', excluding tax and third-party costs unless stated otherwise.' },
-        { t: 'p', text: 'A non-refundable deposit of ' + naira(cut.percent) + ' % (' + money(cut.deposit) + ') is due on signature. ' +
+        { t: 'p', text: 'A non-refundable deposit of ' + count(cut.percent) + ' % (' + money(cut.deposit) + ') is due on signature. ' +
           'The balance of ' + money(cut.balance) + ' is due on delivery of the final deliverables and before transfer of ownership under clause 7.' },
-        { t: 'p', text: 'Invoices are payable within ' + naira(j.paymentDays) + ' days of the invoice date by bank transfer to the account shown on the invoice. ' +
+        { t: 'p', text: 'Invoices are payable within ' + count(j.paymentDays, true) + ' days of the invoice date by bank transfer to the account shown on the invoice. ' +
           'The Client is responsible for any withholding tax in its own jurisdiction and will provide evidence of any withholding on request.' },
         { t: 'p', text: 'Overdue amounts carry interest of 1.5 % per month from the due date until payment. If an invoice is 14 days overdue, ' +
           'the Provider may suspend work and the schedule moves by the length of the suspension.' }
@@ -252,7 +257,7 @@
     sections.push({
       title: 'Revisions and change control',
       body: [
-        { t: 'p', text: naira(j.revisions) + ' rounds of revisions are included per deliverable. A round is one consolidated set of feedback delivered in writing. ' +
+        { t: 'p', text: count(j.revisions) + ' rounds of revisions are included per deliverable. A round is one consolidated set of feedback delivered in writing. ' +
           'Further rounds, and changes to an approved direction, are billed at ' + money(j.revisionRate) + ' per hour and scheduled after the current milestone.' },
         { t: 'p', text: 'Any change to the deliverables, the schedule or the assumptions in this agreement is a change order. A change order states the scope of the change, ' +
           'its fee and its effect on the schedule, and is signed by both parties. Work on a change starts only after the change order is signed; until then the Provider ' +
@@ -290,7 +295,7 @@
       title: 'Term and termination',
       body: [
         { t: 'p', text: 'This agreement starts on the date above and continues until the deliverables are accepted and paid for, unless terminated earlier.' },
-        { t: 'p', text: 'Either party may terminate with ' + naira(j.terminationDays) + ' days’ written notice. If the Client terminates, the deposit is not refunded and work ' +
+        { t: 'p', text: 'Either party may terminate with ' + count(j.terminationDays, true) + ' days’ written notice. If the Client terminates, the deposit is not refunded and work ' +
           'completed to the date of termination is invoiced at the rates in this agreement, including third-party costs already committed. If the Provider terminates without ' +
           'cause, work not delivered is refunded pro rata and work in progress is handed over.' },
         { t: 'p', text: 'Either party may terminate immediately if the other commits a material breach and does not remedy it within 10 business days of written notice.' }

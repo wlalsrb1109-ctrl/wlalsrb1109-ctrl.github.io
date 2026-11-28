@@ -158,6 +158,27 @@
     renderFeeStrip(doc);
     applyPaper();
     syncDocTabs();
+    queueFit();
+  }
+
+  function fitPreview() {
+    var frame = document.querySelector('.preview-frame');
+    var scaler = $('sheetScaler');
+    var sheet = $('sheetDoc');
+    if (!frame || !scaler || !sheet) return;
+    var width = frame.clientWidth || 0;
+    var height = sheet.offsetHeight || 0;
+    if (!width || !height) return;
+    var scale = Math.min(1, (width - 6) / 794);
+    sheet.style.transform = 'scale(' + scale + ')';
+    sheet.style.transformOrigin = 'top left';
+    scaler.style.height = Math.round(height * scale) + 'px';
+  }
+
+  var fitTimer = null;
+  function queueFit() {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitPreview, 60);
   }
 
   function applyPaper() {
@@ -305,6 +326,9 @@
     bindForm();
     render();
     save(true);
+    window.addEventListener('resize', queueFit);
+    window.addEventListener('beforeprint', fitPreview);
+    window.addEventListener('afterprint', queueFit);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

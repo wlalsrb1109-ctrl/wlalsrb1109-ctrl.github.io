@@ -72,13 +72,13 @@ check("fee reaches the fee clause", "document.getElementById('sheetBody').childN
 run("var d = document.getElementById('jDeposit'); d.value = '30'; d.dispatch('input');")
 check("deposit percent change moves the deposit", "document.getElementById('feeDeposit').textContent === '$2,520.00'")
 check("balance takes the rest", "document.getElementById('feeBalance').textContent === '$5,880.00'")
-check("deposit percent reaches the clause", "document.getElementById('sheetBody').childNodes[3].textContent.indexOf('30 %') > -1")
+check("deposit percent reaches the clause", "document.getElementById('sheetBody').childNodes[3].textContent.indexOf('Thirty percent') > -1 || document.getElementById('sheetBody').childNodes[3].textContent.indexOf('30 %') > -1")
 
 run("var days = document.getElementById('jDays'); days.value = '30'; days.dispatch('input');")
 check("payment days reach the clause", "document.getElementById('sheetBody').childNodes[3].textContent.indexOf('within 30 days') > -1")
 
 run("var rev = document.getElementById('jRevisions'); rev.value = '3'; rev.dispatch('input');")
-check("revision rounds reach the clause", "document.getElementById('sheetBody').childNodes[5].textContent.indexOf('3 rounds') > -1")
+check("revision rounds reach the clause", "document.getElementById('sheetBody').childNodes[5].textContent.indexOf('Three rounds') > -1")
 
 run("var rate = document.getElementById('jRate'); rate.value = '120'; rate.dispatch('input');")
 check("extra round rate is formatted", "document.getElementById('sheetBody').childNodes[5].textContent.indexOf('$120.00') > -1")

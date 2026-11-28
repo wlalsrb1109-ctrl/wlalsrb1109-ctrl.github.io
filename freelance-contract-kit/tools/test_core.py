@@ -70,7 +70,7 @@ check("every clause has body text", "doc.sections.every(function(s){return s.bod
 check("deposit appears in the fee clause", "doc.sections[3].body[1].text.indexOf('$6,000.00') > -1")
 check("balance appears in the fee clause", "doc.sections[3].body[1].text.indexOf('$6,000.00') > -1")
 check("payment days reach the clause", "doc.sections[3].body[2].text.indexOf('14 days') > -1")
-check("revision rounds reach the clause", "doc.sections[5].body[0].text.indexOf('2 rounds') > -1")
+check("revision rounds reach the clause", "doc.sections[5].body[0].text.indexOf('Two rounds') > -1")
 check("extra revision rate is formatted", "doc.sections[5].body[0].text.indexOf('$95.00') > -1")
 check("termination notice reaches the clause", "doc.sections[9].body[1].text.indexOf('14 days') > -1")
 check("governing law placeholder is visible", "doc.sections[12].body[0].text.indexOf('[jurisdiction]') > -1")
