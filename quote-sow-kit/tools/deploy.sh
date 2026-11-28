@@ -26,12 +26,13 @@ echo "→ checks"
 python3 tools/test_calc.py | tail -1
 python3 tools/test_ui.py | tail -1
 python3 tools/validate.py | tail -1
+python3 tools/validate_pack.py | tail -1
 
 PUBLIC_FILES=(
   index.html guide.html pro.html about.html privacy.html terms.html 404.html
   README.md robots.txt sitemap.xml .nojekyll
 )
-PUBLIC_DIRS=(assets tools)
+PUBLIC_DIRS=(assets tools free-sample)
 
 [ -f assets/img/og-image.png ] || { echo "missing assets/img/og-image.png (run tools/generate_og.py)" >&2; exit 1; }
 

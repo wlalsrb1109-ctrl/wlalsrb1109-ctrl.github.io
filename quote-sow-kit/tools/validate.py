@@ -129,10 +129,24 @@ for page in PAGES:
         host = re.sub(r"^https?://", "", url).split("/")[0]
         ok(any(host == a or host.endswith("." + a) for a in ALLOWED), "%s: unexpected remote host %s" % (page, host))
 
-# ---------------------------------------------------------------- no paid files in this repo
-for dirpath, _dirs, files in os.walk("."):
+# ---------------------------------------------------------------- the paid bundle stays out of the site
+# The pack lives in pro-bundle/ while it is being built and is uploaded to Gumroad;
+# deploy.sh copies only public files, so the check is that pro-bundle is never in
+# the export list and never referenced as a link from a page.
+for dirpath, dirs, files in os.walk("."):
+    if dirpath.startswith("./pro-bundle") or dirpath.startswith("./.git"):
+        dirs[:] = []
+        continue
     for name in files:
-        ok(not name.lower().endswith((".zip", ".xlsx", ".docx")), "paid bundle file found: %s" % os.path.join(dirpath, name))
+        ok(not name.lower().endswith((".zip", ".xlsx", ".docx")),
+           "paid bundle file outside pro-bundle/: %s" % os.path.join(dirpath, name))
+
+deploy = open("tools/deploy.sh", encoding="utf-8").read()
+ok("pro-bundle" not in deploy.split("PUBLIC_FILES=")[1].split("[ -f")[0],
+   "deploy.sh must not ship pro-bundle/")
+for page in PAGES:
+    ok("pro-bundle/" not in read(page), "%s links to the paid bundle folder" % page)
+ok(os.path.exists("free-sample/Change-Order-Cheat-Sheet.pdf"), "the free sample is missing")
 
 print("%d checks" % checks)
 if problems:

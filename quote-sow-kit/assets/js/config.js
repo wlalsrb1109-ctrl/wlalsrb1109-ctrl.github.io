@@ -19,10 +19,11 @@ window.WEBTOOL_CONFIG = {
     sidebar: ''
   },
 
-  /* --- Pro bundle checkout (Gumroad) ------------------------------------
-     Same $14 Pro Freelancer Kit as Invoice & Rate Kit — one product, two
-     entry points. The URL is a live product page. */
-  proCheckoutUrl: 'https://wlalsrb.gumroad.com/l/pro-freelancer-kit',
+  /* --- Pro pack checkout (Gumroad) --------------------------------------
+     The Quote & SOW Pro Pack is its own $14 product (quote, SOW, change
+     order, payment terms). The Pro Freelancer Kit — the invoice side — is a
+     separate product, linked from pro.html. The URL is a live product page. */
+  proCheckoutUrl: 'https://wlalsrb.gumroad.com/l/quote-sow-pro-pack',
   proPrice: '$14',
 
   /* --- Contact ----------------------------------------------------------
