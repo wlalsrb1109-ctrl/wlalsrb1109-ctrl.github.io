@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to compress an image without ruining it — Image Toolkit</title>
+<meta name="description" content="How image compression really works: pixels versus quality, the right size for email, web, social and print, choosing between JPEG, WebP, PNG and HEIC, and what happens to EXIF metadata.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/image-toolkit/guide.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Image Toolkit">
+<meta property="og:title" content="How to compress an image without ruining it — Image Toolkit">
+<meta property="og:description" content="How image compression really works: pixels versus quality, the right size for email, web, social and print, choosing between JPEG, WebP, PNG and HEIC, and what happens to EXIF metadata.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/image-toolkit/guide.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/image-toolkit/assets/img/og-image-toolkit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/toolkit.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to compress an image without ruining it",
+  "description": "Pixels versus quality, sizes for each use, formats, HEIC and metadata.",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://wlalsrb1109-ctrl.github.io/image-toolkit/guide.html",
+  "author": { "@type": "Organization", "name": "Image Toolkit" },
+  "publisher": { "@type": "Organization", "name": "Image Toolkit" }
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">IM</span>
+      <span>Image Toolkit</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nav-hide">Tool</a>
+      <a href="guide.html" aria-current="page" class="nav-hide">How to</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/" class="nav-hide" rel="noopener">PDF Studio</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section" style="padding-top:2.6rem">
+    <div class="wrap-narrow prose">
+      <p class="eyebrow">Guide</p>
+      <h1 style="font-size:clamp(1.9rem,1.4rem+1.8vw,2.6rem)">How to compress an image without ruining it</h1>
+      <p class="muted">Last updated: 2 December 2026 · 7 minute read</p>
+      <p class="lead-quote">Short version: resize first, then compress. Halving the pixel dimensions removes three quarters of the data; the quality slider only decides how much detail survives at that size. 1920 px and quality 80 is the safe default for anything that will be looked at on a screen.</p>
+
+      <h2 id="pixels">Pixels do more than the quality slider</h2>
+      <p>A JPEG stores a grid of pixels, so its size grows with the <em>number</em> of pixels, not with the subject. A 12-megapixel photo from a phone is 4032 × 3024; a web image is usually 1600 px wide at most. Shrinking to 1920 px on the long side throws away 77 % of the pixels before compression even starts.</p>
+      <table class="mini-table">
+        <thead><tr><th>Target</th><th>Pixels (3:2)</th><th>Typical JPEG at q80</th></tr></thead>
+        <tbody>
+          <tr><td>Phone original</td><td>4032 × 3024</td><td>2–6 MB</td></tr>
+          <tr><td>Desktop hero</td><td>2560 × 1707</td><td>400–900 KB</td></tr>
+          <tr><td>Web / email</td><td>1920 × 1280</td><td>250–600 KB</td></tr>
+          <tr><td>Blog inline</td><td>1280 × 853</td><td>120–300 KB</td></tr>
+          <tr><td>Thumbnail</td><td>400 × 267</td><td>20–50 KB</td></tr>
+        </tbody>
+      </table>
+      <p class="muted"><small>Figures are what a normal photograph produces. Flat graphics compress far better; noisy night photos compress worse.</small></p>
+
+      <h2 id="size">Choosing a size for the job</h2>
+      <ul>
+        <li><strong>Email or a chat:</strong> 1600 px on the long side, quality 80. Big enough to look sharp on a laptop, small enough that ten photos fit in one message.</li>
+        <li><strong>A website:</strong> 1920 px for a full-width image, 1280 px for content, 800 px for cards. Serving a 4000 px photo into a 600 px slot wastes bandwidth and slows the page.</li>
+        <li><strong>Social:</strong> use the platform's own numbers — 1080 × 1080 for a feed post, 1080 × 1920 for a story, 1280 × 720 for a video thumbnail. Exact-size mode fits the photo inside that box without cropping.</li>
+        <li><strong>Print:</strong> 300 dpi is the usual requirement, so A4 needs about 2480 × 3508 px and a 6 × 4 inch print needs 1800 × 1200 px. Compressing below that will show in print, not on screen.</li>
+        <li><strong>An archive:</strong> keep the original. Compression is for copies you send, not for the file you keep.</li>
+      </ul>
+
+      <h2 id="format">Choosing a format</h2>
+      <p><strong>JPEG</strong> is universal and fine for photographs. <strong>WebP</strong> is typically 25–35 % smaller than JPEG at the same visual quality and is supported by every current browser, which makes it the better default for a website. <strong>PNG</strong> is lossless and supports transparency, but it is a poor choice for photographs — a portrait saved as PNG can be five times the JPEG. <strong>HEIC</strong> is what iPhones use to save space; it is small and good, but Windows and most browsers cannot open it, which is why it usually needs converting.</p>
+      <p>Practical rule: photos → JPEG or WebP; screenshots, logos and anything with a transparent background → PNG or WebP; HEIC → convert to JPEG unless every device you send it to is an Apple device.</p>
+
+      <h2 id="heic">HEIC from an iPhone, on Windows</h2>
+      <p>Two ways out. On the phone, <em>Settings → Camera → Formats → Most Compatible</em> makes new photos JPEG, and <em>Settings → Photos → Transfer to Mac or PC → Automatic</em> converts on export. For photos you already have, convert them: drop the files into the <a href="index.html">tool</a> and choose JPEG or WebP. The conversion happens on your device, so the photos are not uploaded to a conversion service — the first HEIC file loads a converter library (about 1.3 MB), and the rest of the batch runs locally.</p>
+
+      <h2 id="metadata">What happens to the metadata</h2>
+      <p>Re-encoding through a canvas drops the EXIF block: GPS coordinates, camera and lens, capture time, and the orientation flag. That is usually a privacy gain — a photo taken at home should not publish the coordinates of your home — but it also means the file no longer says who took it or when.</p>
+      <p>Orientation is applied to the pixels before the tag is dropped, so a portrait photo stays upright in the result. If you need the metadata for professional or archival reasons, keep the original and do not re-encode it; stripping metadata cannot be undone from the compressed copy.</p>
+
+      <h2 id="grow">Why a compressed file can get bigger</h2>
+      <p>Compression is not monotonic. Converting a JPEG to PNG is nearly always larger. Re-encoding an already optimised JPEG at quality 95 can also be larger, because the new encoder is not the one that made the original. The tool watches for this: when the settings would grow a file and the dimensions are unchanged, it keeps the original bytes and marks the row “original kept”. An explicit format conversion overrides that, because you asked for a different format.</p>
+
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <table class="mini-table">
+        <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>HEIC row shows an error</td><td>The converter library was blocked or the file is damaged</td><td>Reload the page and try one file; check the connection for the first load</td></tr>
+          <tr><td>Colours look washed out</td><td>Wide-gamut (Display P3) photo converted to sRGB</td><td>Expected for the web; keep the original for print</td></tr>
+          <tr><td>The transparent area turned white</td><td>JPEG has no alpha channel</td><td>Use PNG or WebP if the background must stay transparent</td></tr>
+          <tr><td>Images look soft</td><td>Quality below 60, or a large upscale</td><td>Raise quality to 75–85; never upscale</td></tr>
+          <tr><td>The tab slows down</td><td>Too many large photos in memory</td><td>Download the ZIP, then clear and continue in batches</td></tr>
+        </tbody>
+      </table>
+
+      <p class="muted" style="margin-top:2rem"><small>Numbers are typical values for photographs, not guarantees: the only real measure is the file you get back, which is why the tool shows the size of every result before you download it.</small></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.6rem">
+          <span class="brand-mark" aria-hidden="true">IM</span>
+          <span>Image Toolkit</span>
+        </a>
+        <p style="max-width:34ch">Free browser tools that keep your photos on your device. No accounts, no uploads, no watermarks.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">Image compressor</a></li>
+          <li><a href="index.html">HEIC to JPG</a></li>
+          <li><a href="index.html">Image resizer</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">PDF merge & split</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="guide.html">How to compress images</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Image Toolkit. Built for anyone whose photos are too big to send.</span>
+      <span>Your images never leave this browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

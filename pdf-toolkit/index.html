@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free PDF Merge &amp; Split — No Upload, No Sign-Up | PDF Studio</title>
+<meta name="description" content="Merge PDF files, split a PDF by page range, rotate or delete pages, and turn photos into a PDF. Everything runs in your browser, so your files are never uploaded. Free, no account, no watermark.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDF Studio">
+<meta property="og:title" content="PDF Studio — merge, split and rearrange PDFs without uploading them">
+<meta property="og:description" content="Merge several PDFs, pull out page ranges, rotate and reorder pages, or build a PDF from photos. Runs entirely in your browser — no upload, no account, no watermark.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/assets/img/og-pdf-studio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF Studio — merge &amp; split PDFs in your browser">
+<meta name="twitter:description" content="Merge, split, rotate and reorder PDF pages without uploading a single file. Free and account-free.">
+<meta name="twitter:image" content="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/assets/img/og-pdf-studio.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PDF Studio — Free PDF merge, split and page organizer",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "url": "https://wlalsrb1109-ctrl.github.io/pdf-toolkit/",
+  "description": "A free browser-based PDF tool: merge several PDFs into one, split a PDF by page range or into single pages, rotate, delete and reorder pages, and turn JPG, PNG or WebP photos into a PDF. Files are processed on the visitor's device and are never uploaded.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Merge any number of PDFs into one file",
+    "Split by page range, one page per file, or every N pages",
+    "Reorder pages by dragging, rotate or delete single pages",
+    "Turn JPG, PNG and WebP images into a PDF (A4, Letter or image-sized)",
+    "Download a single PDF or a ZIP of many",
+    "No upload, no account, no watermark, no page limit"
+  ],
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript. Works in current Chrome, Edge, Firefox and Safari."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my PDF files uploaded to a server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The PDF is opened, rearranged and rebuilt by JavaScript running in your own browser tab. There is no upload endpoint and no server-side copy: if you open your browser's network tab you will see the page's own files and nothing carrying your document. That is why the tool also works with confidential contracts, payslips and medical records." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a file size or page limit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "There is no page limit in the tool itself — the practical limit is your device's memory, because the whole PDF has to be held in the tab while it is rebuilt. Files up to roughly 100–200 MB usually work on a desktop; on a phone, stay under about 30 MB. If a very large file makes the tab slow, split it in a desktop browser first." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I split a PDF into separate files?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Open the Split & extract tab, choose Page ranges, and type the parts you want separated by commas — for example 1-3, 4-8, 9 puts pages 1 to 3 in one file, 4 to 8 in a second and page 9 in a third. Choose Every single page to get one file per page, or Every N pages to cut the document into equal chunks. Multiple files are delivered as a single ZIP." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I merge a PDF with photos?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. JPG, PNG and WebP images are added as pages in the same list as PDF pages. Choose A4 or Letter to place each photo on a page with a margin, or “Match the image” to make each page exactly the size of the photo. Photos keep their orientation and are not recompressed, so the quality of the original is what ends up in the PDF." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a password-protected PDF fail to open?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Encrypted PDFs have to be decrypted before their pages can be copied, and this tool deliberately does not ask for or handle passwords. Open the file once in a PDF reader, print or export an unprotected copy, then add that copy here." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the output keep the original quality?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pages are copied as they are — text stays selectable, images keep their original resolution, and existing bookmarks and links are preserved where the source PDF stores them. Nothing is rasterised, so the file does not become blurry the way a screenshot-based converter would make it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it on my phone?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The page grid and all the controls work with touch; the rotate, move and delete buttons exist so that reordering does not depend on drag and drop. On a phone, keep the document under about 30 MB for a smooth result." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it really free, and what is the catch?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is free with no account, no watermark and no page limit. The site is supported by advertising, and there is nothing to buy. Processing happens on your device, so there are no server costs to pass on." }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#tool">Skip to the tool</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">PD</span>
+      <span>PDF Studio</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page" class="nav-hide">Tool</a>
+      <a href="guide.html" class="nav-hide">How to</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/image-toolkit/" class="nav-hide" rel="noopener">Image tools</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="tool">
+  <section class="hero" style="padding-bottom:.8rem">
+    <div class="wrap">
+      <p class="eyebrow">Free · No sign-up · Files never leave your device</p>
+      <h1>Merge, split and rearrange PDFs<br>without uploading them.</h1>
+      <p class="lede">Drop in several PDFs and photos, put the pages in the order you want, then save one clean file — or pull out just the pages you need. The whole job runs inside this browser tab, which is why it is free and why nothing confidential has to leave your computer.</p>
+      <ul class="trust-row">
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M7 8.5V6.5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.8"/></svg>No upload, no server copy</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Text stays selectable</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No watermark, no page limit</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Works offline once loaded</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tool-shell" aria-label="PDF tool">
+    <div class="wrap">
+      <div class="ad-slot" data-ad-slot="top"><span class="ad-label">Advertisement</span></div>
+
+      <div class="mode-bar">
+        <div class="tabbar" role="tablist" aria-label="Tool mode">
+          <button type="button" class="tab is-active" role="tab" aria-selected="true" data-mode="merge">Merge &amp; arrange</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-mode="split">Split &amp; extract</button>
+        </div>
+        <p class="mode-hint" id="modeHint">Put pages from several PDFs (and photos) in the order you want, then save one file.</p>
+      </div>
+
+      <div class="studio">
+        <div class="tool-main">
+          <div class="card dropzone" id="dropzone" role="button" tabindex="0" aria-label="Add PDF files or images">
+            <div class="dz-inner">
+              <div class="dz-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3.2A1.8 1.8 0 005.8 20h12.4a1.8 1.8 0 001.8-1.8V15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              </div>
+              <p class="dz-title">Drop PDFs or images here</p>
+              <p class="dz-sub">or <button type="button" class="btn btn-primary btn-sm" id="pickBtn">Choose files</button></p>
+              <p class="dz-note">PDF, JPG, PNG, WebP · nothing is uploaded · <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + click to pick several</p>
+              <input type="file" id="fileInput" class="visually-hidden" multiple accept=".pdf,application/pdf,image/jpeg,image/png,image/webp">
+            </div>
+          </div>
+
+          <div class="card" id="pagesCard" hidden>
+            <div class="pages-head">
+              <div>
+                <h2 class="pages-title" id="pagesTitle">No pages yet</h2>
+                <p class="pages-sub" id="pagesSub"></p>
+              </div>
+              <div class="pages-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="addMoreBtn">Add files</button>
+                <button type="button" class="btn btn-outline btn-sm" id="resetBtn">Reset order</button>
+                <button type="button" class="btn btn-ghost btn-sm btn-danger" id="clearBtn">Clear all</button>
+              </div>
+            </div>
+            <p class="drag-help">Drag a page to move it, or use the arrows on the page. Rotate and delete work on the single page you click.</p>
+            <div class="page-grid" id="pageGrid" role="list" aria-live="polite"></div>
+          </div>
+
+          <div class="card privacy-strip">
+            <span class="lock-line"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M7 8.5V6.5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.8"/></svg>Nothing leaves this device</span>
+            <p>Your files are read, rearranged and re-saved by JavaScript in this tab — no upload, no account, no copy on a server. Close the tab and nothing is left behind.</p>
+          </div>
+
+          <div class="result-card" id="resultCard" hidden>
+            <span class="result-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="result-body">
+              <p class="result-name" id="resultName">document.pdf</p>
+              <p class="result-meta" id="resultMeta"></p>
+            </div>
+            <button type="button" class="btn btn-primary" id="resultDownload">Download again</button>
+          </div>
+        </div>
+
+        <aside class="tool-side">
+          <div class="card card-pad">
+            <div class="editor-group">
+              <h3>Files</h3>
+              <ul class="file-list" id="fileList" hidden></ul>
+              <p class="hint" id="noFilesHint">No files yet. Drop a PDF or an image on the left.</p>
+            </div>
+
+            <div class="editor-group" data-pane="merge">
+              <h3>Save as one PDF</h3>
+              <div class="field">
+                <label for="outName">File name</label>
+                <input class="input" id="outName" value="merged" autocomplete="off" spellcheck="false">
+              </div>
+              <div id="imgOptions" hidden>
+                <div class="field">
+                  <label for="pageSize">Page size for images</label>
+                  <select class="input" id="pageSize">
+                    <option value="a4" selected>A4 (210 × 297 mm)</option>
+                    <option value="letter">US Letter (8.5 × 11 in)</option>
+                    <option value="fit">Match the image (no margin)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="margin">Margin around photos</label>
+                  <select class="input" id="margin">
+                    <option value="0" selected>None</option>
+                    <option value="18">Small (18 pt)</option>
+                    <option value="36">Wide (36 pt)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-lg btn-block" id="mergeBtn" disabled>Create PDF</button>
+              <p class="hint" id="mergeHint">Add a PDF or image to begin.</p>
+            </div>
+
+            <div class="editor-group" data-pane="split" hidden>
+              <h3>Split the pages above</h3>
+              <div class="field">
+                <label for="splitMode">Split by</label>
+                <select class="input" id="splitMode">
+                  <option value="ranges" selected>Page ranges</option>
+                  <option value="every">Every single page</option>
+                  <option value="chunk">Every N pages</option>
+                </select>
+              </div>
+              <div class="field" id="rangesField">
+                <label for="rangesInput">Pages</label>
+                <input class="input input-mono" id="rangesInput" value="1-3" placeholder="1-3, 5, 8-" autocomplete="off" spellcheck="false">
+                <p class="hint">Comma separates files. <code>1-3</code>, <code>5</code>, <code>8-</code> (to the end), <code>all</code>.</p>
+              </div>
+              <div class="field" id="chunkField" hidden>
+                <label for="chunkSize">Pages per file</label>
+                <input class="input" id="chunkSize" type="number" min="1" step="1" value="5" inputmode="numeric">
+              </div>
+              <div class="split-preview" id="splitPreview"></div>
+              <label class="check-row"><input type="checkbox" id="zipOutput" checked><span>Download several files as one ZIP</span></label>
+              <button type="button" class="btn btn-primary btn-lg btn-block" id="splitBtn" disabled>Split PDF</button>
+            </div>
+
+            <div class="error-box" id="errorBox" hidden></div>
+            <p class="progress-line" id="progress" hidden></p>
+          </div>
+
+        </aside>
+      </div>
+
+      <div class="ad-slot" data-ad-slot="bottom"><span class="ad-label">Advertisement</span></div>
+    </div>
+  </section>
+
+  <!-- ================= CONTENT ================= -->
+  <section class="section" style="padding-top:.6rem">
+    <div class="wrap">
+      <div class="grid-2" style="align-items:start;gap:2.2rem">
+        <div class="prose">
+          <h2>How to merge PDF files</h2>
+          <ol>
+            <li><strong>Add the files.</strong> Drag several PDFs onto the box, or choose them from your device. Photos can go in the same list — a JPG becomes a page.</li>
+            <li><strong>Put the pages in order.</strong> Drag any page card to a new position. Rotate a sideways scan with ↺ / ↻, delete a page you do not want, and use ‹ › when you are on a phone.</li>
+            <li><strong>Create the PDF.</strong> Name the file and press <em>Create PDF</em>. The result is built on your device and downloads immediately — usually in under a second for a normal document.</li>
+          </ol>
+
+          <h2>How to split a PDF</h2>
+          <p>Switch to <strong>Split &amp; extract</strong> and describe the parts you want:</p>
+          <ul>
+            <li><code>1-3, 4-8, 9</code> — three files: pages 1–3, pages 4–8 and page 9.</li>
+            <li><code>12-</code> — everything from page 12 to the end, as one file.</li>
+            <li><strong>Every single page</strong> — one PDF per page, delivered as a ZIP. Useful for invoices or scanned forms that must go to different people.</li>
+            <li><strong>Every N pages</strong> — cut a 240-page scan into 6 files of 40 pages for emailing.</li>
+          </ul>
+          <p>The preview above the button tells you exactly how many files you will get and how many pages are in each, before anything is generated.</p>
+
+          <h2>Photos and scans into a PDF</h2>
+          <p>Receipts, ID copies, a whiteboard photo, a signed page from your phone: add the images next to the PDFs and they become pages in the same document. Choose <strong>A4</strong> or <strong>Letter</strong> to give every photo a page with a margin, or <em>Match the image</em> when you want the page to be exactly the size of the photo. Nothing is re-compressed, so the camera's original resolution survives.</p>
+
+          <h2>What this tool will not do</h2>
+          <p>Honesty is more useful than a longer feature list: this is a page-level editor, not a full PDF editor. It does not edit the text inside a page, does not OCR a scan, does not shrink a file's size (that needs re-encoding the images inside it), and does not open password-protected PDFs. Those are all better done with a desktop tool — and for the size problem, the <a href="https://wlalsrb1109-ctrl.github.io/image-toolkit/">image toolkit</a> can shrink the photos before you build the PDF.</p>
+        </div>
+
+        <div>
+          <div class="card card-pad" style="margin-bottom:1rem">
+            <h2 style="font-size:1.12rem">Uploaded vs. local: what changes</h2>
+            <p class="muted" style="font-size:.92rem">Most “free online PDF” sites work by uploading your file to their servers, converting it, and sending it back.</p>
+            <table class="mini-table">
+              <thead><tr><th>Step</th><th>Upload site</th><th>Here</th></tr></thead>
+              <tbody>
+                <tr><td>Your file travels</td><td>To their server</td><td>Nowhere</td></tr>
+                <tr><td>Account needed</td><td>Often</td><td>Never</td></tr>
+                <tr><td>Watermark / limit</td><td>Common</td><td>None</td></tr>
+                <tr><td>Works offline</td><td>No</td><td>After first load</td></tr>
+                <tr><td>Wait for a queue</td><td>Sometimes</td><td>No</td></tr>
+              </tbody>
+            </table>
+            <p class="hint" style="margin-top:.6rem">The trade-off is memory: a huge file has to fit in the tab. Split a 400 MB scan on a desktop first.</p>
+          </div>
+          <div class="card card-pad">
+            <h2 style="font-size:1.12rem">Good to know</h2>
+            <ul style="margin-bottom:0;font-size:.93rem;color:var(--ink-2)">
+              <li><strong>Text stays text.</strong> Pages are copied, not screenshotted, so text is still selectable and searchable in the result.</li>
+              <li><strong>Rotation is non-destructive.</strong> Rotating a page only changes its display flag; the page content is untouched.</li>
+              <li><strong>Page numbers follow the grid.</strong> In split mode, “1” means the first card you see, even if it came from the second file.</li>
+              <li><strong>ZIP for many files.</strong> Browsers block repeated downloads after the second or third; a ZIP avoids that.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap-narrow">
+      <h2>Frequently asked questions</h2>
+      <details class="faq" open>
+        <summary>Are my PDF files uploaded to a server?</summary>
+        <p>No. The PDF is opened, rearranged and rebuilt by JavaScript running in your own browser tab. There is no upload endpoint and no server-side copy: open your browser's network tab and you will see only the page's own files. That is why the tool is safe for contracts, payslips and medical records.</p>
+      </details>
+      <details class="faq">
+        <summary>Is there a file size or page limit?</summary>
+        <p>There is no page limit in the tool itself — the practical limit is your device's memory, because the whole PDF has to be held in the tab while it is rebuilt. Files up to roughly 100–200 MB usually work on a desktop; on a phone, stay under about 30 MB. If a very large file makes the tab slow, split it on a desktop first.</p>
+      </details>
+      <details class="faq">
+        <summary>How do I split a PDF into separate files?</summary>
+        <p>Open <em>Split &amp; extract</em>, choose <em>Page ranges</em>, and type the parts separated by commas — for example <code>1-3, 4-8, 9</code> puts pages 1–3 in one file, 4–8 in a second and page 9 in a third. <em>Every single page</em> gives one file per page, and <em>Every N pages</em> cuts the document into equal chunks. Multiple files arrive as a single ZIP.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I merge a PDF with photos?</summary>
+        <p>Yes. JPG, PNG and WebP images are added as pages in the same list as PDF pages. Choose A4 or Letter to place each photo on a page with a margin, or “Match the image” to make each page exactly the size of the photo. Photos are embedded at their original resolution rather than being re-compressed.</p>
+      </details>
+      <details class="faq">
+        <summary>Why does a password-protected PDF fail to open?</summary>
+        <p>Encrypted PDFs must be decrypted before their pages can be copied, and this tool deliberately does not ask for or handle passwords. Open the file once in a PDF reader, print or export an unprotected copy, then add that copy here.</p>
+      </details>
+      <details class="faq">
+        <summary>Does the output keep the original quality?</summary>
+        <p>Yes. Pages are copied as they are — text stays selectable and images keep their original resolution. Nothing is rasterised, so the file does not become blurry the way a screenshot-based converter would make it.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I use it on my phone?</summary>
+        <p>Yes. The page grid works with touch, and the rotate, move and delete buttons exist so that reordering never depends on drag and drop. Keep the document under about 30 MB on a phone for a smooth result.</p>
+      </details>
+      <details class="faq">
+        <summary>Is it really free, and what is the catch?</summary>
+        <p>It is free with no account, no watermark and no page limit. The site is supported by advertising and there is nothing to buy. Because processing happens on your device, there are no server costs to pass on to you.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="kit-grid">
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/image-toolkit/">
+          <span class="kit-tag">Next step · free</span>
+          <h3>Image Toolkit</h3>
+          <p>Compress, resize and convert photos in bulk — including HEIC from an iPhone. Shrink the pictures first, then build a smaller PDF here.</p>
+        </a>
+        <a class="kit-card" href="guide.html">
+          <span class="kit-tag">Guide</span>
+          <h3>Merge and split PDFs properly</h3>
+          <p>Page-range syntax, how to keep text selectable, what to do with sideways scans, and why a ZIP beats twenty downloads.</p>
+        </a>
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/freelance-invoice-kit/">
+          <span class="kit-tag">Sister tool · free</span>
+          <h3>Invoice &amp; Rate Kit</h3>
+          <p>Turn a finished project into a clean invoice PDF — for freelancers who would rather not upload the numbers either.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.6rem">
+          <span class="brand-mark" aria-hidden="true">PD</span>
+          <span>PDF Studio</span>
+        </a>
+        <p style="max-width:34ch">Free browser tools that keep your files on your device. No accounts, no uploads, no watermarks.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">Merge &amp; arrange PDFs</a></li>
+          <li><a href="index.html">Split &amp; extract pages</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/image-toolkit/">Image compressor</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="guide.html">How to merge and split</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> PDF Studio. Built for anyone with a PDF and no patience.</span>
+      <span>Your files never leave this browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/vendor/pdf-lib.min.js" defer></script>
+<script src="assets/vendor/pdf.min.js" defer></script>
+<script src="assets/vendor/fflate.min.js" defer></script>
+<script src="assets/js/pdf-core.js" defer></script>
+<script src="assets/js/pdf-app.js" defer></script>
+</body>
+</html>

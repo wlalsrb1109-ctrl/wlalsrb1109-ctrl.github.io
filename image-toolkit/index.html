@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Image Compressor &amp; Converter — Compress, Resize, HEIC to JPG</title>
+<meta name="description" content="Compress, resize and convert images in bulk — including iPhone HEIC to JPG. Runs in your browser, so photos are never uploaded. Free, no account.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/image-toolkit/">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Image Toolkit">
+<meta property="og:title" content="Image Toolkit — compress, resize and convert photos without uploading them">
+<meta property="og:description" content="Bulk compress, resize and convert JPG, PNG, WebP and HEIC in the browser. See the exact saving per photo and download a ZIP. No upload, no account.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/image-toolkit/">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/image-toolkit/assets/img/og-image-toolkit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image Toolkit — compress, resize and convert in your browser">
+<meta name="twitter:description" content="Bulk compress and convert JPG, PNG, WebP and HEIC without uploading a single photo.">
+<meta name="twitter:image" content="https://wlalsrb1109-ctrl.github.io/image-toolkit/assets/img/og-image-toolkit.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/toolkit.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Image Toolkit — free image compressor, resizer and converter",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "url": "https://wlalsrb1109-ctrl.github.io/image-toolkit/",
+  "description": "A free browser tool that compresses, resizes and converts images in bulk: JPEG, PNG, WebP and HEIC (iPhone) input, with JPEG, WebP and PNG output, per-file size savings and a ZIP download. Images are processed on the visitor's device and are never uploaded.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Bulk compress up to dozens of photos at once",
+    "Convert between JPG, PNG and WebP, and HEIC to JPG",
+    "Resize by longest side or to an exact width × height",
+    "See the original and new size of every file, plus the total saving",
+    "Download files one by one or as a single ZIP",
+    "Metadata including GPS location is stripped by re-encoding",
+    "No upload, no account, no watermark"
+  ],
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript and canvas support. Works in current Chrome, Edge, Firefox and Safari."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my photos uploaded anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Each photo is decoded by your browser, drawn onto a canvas at the size you chose, and encoded again by the same browser. There is no upload step, no account and no server-side copy — the tool even works if you disconnect after the page has loaded. That makes it safe for personal photos, ID documents and client material under NDA." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much smaller will my images get?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on the source. A 4 MB phone photo at 12 MP usually drops to 200–600 KB at 1920 px on the long side and quality 80 — a saving of 80–95 % with no visible difference on a screen. An already-optimised web image may barely change, and converting a JPEG to PNG will usually make it bigger, which is why the tool keeps the original file whenever re-encoding is not an improvement." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it convert HEIC photos from an iPhone?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. iPhone photos are often stored as HEIC, which Windows and most browsers cannot open. Drop the .heic files here and choose JPEG: the tool converts them locally in the browser, so nothing is uploaded to a conversion service. The converter library is only downloaded the first time a HEIC file is added." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does compressing remove the EXIF data?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, and that is usually what you want: re-encoding through the canvas drops EXIF, including the GPS coordinates, camera model and capture time. Orientation is applied to the pixels first, so a portrait photo stays upright even though the orientation tag is gone. If you need the metadata preserved, keep the original file and do not re-encode it." }
+    },
+    {
+      "@type": "Question",
+      "name": "What quality setting should I use?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For photos that will be looked at on a screen, 75–85 is the sweet spot: below 70 compression artefacts appear around edges and in skies, above 90 the file grows quickly for a difference nobody sees. Use WebP at 75–80 when you need the smallest file, and PNG only for screenshots, logos and anything with transparency." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did one file get bigger?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Converting a JPEG to PNG, or re-encoding an already highly compressed JPEG, can increase the size. The tool watches for this: when the settings would make a file larger and the dimensions are unchanged, it keeps the original bytes and labels the row “original kept”. Only an explicit format conversion overrides that." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a limit on how many images I can add?",
+      "acceptedAnswer": { "@type": "Answer", "text": "There is no limit in the tool, but every photo is held in memory while the batch is processed, so a phone will struggle past roughly 20–30 full-size photos and a desktop is comfortable into the low hundreds. The ZIP download is the practical limit for very large batches: browsers cap memory for the archive." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes — free, without an account, a watermark or a per-file charge. The site is supported by advertising, and because the work happens on your device there are no server costs to pass on." }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#tool">Skip to the tool</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">IM</span>
+      <span>Image Toolkit</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page" class="nav-hide">Tool</a>
+      <a href="guide.html" class="nav-hide">How to</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/" class="nav-hide" rel="noopener">PDF tools</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="tool">
+  <section class="hero" style="padding-bottom:.8rem">
+    <div class="wrap">
+      <p class="eyebrow">Free · No sign-up · Photos never leave your device</p>
+      <h1>Compress, resize and convert images<br>without uploading them.</h1>
+      <p class="lede">Drop in a folder of photos, pick a size and a format, and see exactly how much smaller each one gets. HEIC from an iPhone, PNG screenshots, oversized web images — all handled by this browser tab, with a ZIP at the end.</p>
+      <ul class="trust-row">
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M7 8.5V6.5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.8"/></svg>No upload, no server copy</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>HEIC → JPG included</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>GPS metadata removed</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bulk ZIP download</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tool-shell" aria-label="Image tool">
+    <div class="wrap">
+      <div class="ad-slot" data-ad-slot="top"><span class="ad-label">Advertisement</span></div>
+
+      <div class="studio">
+        <div class="tool-main">
+          <div class="card dropzone" id="dropzone" role="button" tabindex="0" aria-label="Add images">
+            <div class="dz-inner">
+              <div class="dz-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 17l4.8-4.6a1.6 1.6 0 012.2 0L20 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <p class="dz-title">Drop images here</p>
+              <p class="dz-sub">or <button type="button" class="btn btn-primary btn-sm" id="pickBtn">Choose images</button></p>
+              <p class="dz-note">JPG, PNG, WebP, HEIC, GIF · a whole folder at once · nothing is uploaded</p>
+              <input type="file" id="fileInput" class="visually-hidden" multiple accept="image/*,.heic,.heif">
+            </div>
+          </div>
+
+          <div class="card summary-card" id="summary" hidden>
+            <div class="sum-row">
+              <div class="sum-block">
+                <span class="rh-label">Total size</span>
+                <p class="sum-sizes"><span id="sumBefore">—</span><span class="sum-arrow" aria-hidden="true">→</span><strong id="sumAfter">—</strong></p>
+              </div>
+              <div class="sum-block sum-block-right">
+                <span class="rh-label">Smaller by</span>
+                <p class="sum-saved" id="sumSaved">—</p>
+              </div>
+            </div>
+            <p class="sum-count" id="sumCount"></p>
+            <p class="progress-line" id="progress" hidden></p>
+          </div>
+
+          <div class="card" id="listCard" hidden>
+            <div class="pages-head">
+              <div>
+                <h2 class="pages-title">Your images</h2>
+                <p class="pages-sub">Every row updates as soon as the settings change. Nothing is final until you download.</p>
+              </div>
+              <div class="pages-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="addMoreBtn">Add more</button>
+                <button type="button" class="btn btn-ghost btn-sm btn-danger" id="clearBtn">Clear all</button>
+              </div>
+            </div>
+            <ul class="img-list" id="imgList" aria-live="polite"></ul>
+          </div>
+
+          <div class="card privacy-strip">
+            <span class="lock-line"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M7 8.5V6.5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.8"/></svg>Nothing leaves this device</span>
+            <p>Photos are decoded and re-encoded by this tab — no upload, no account, no copy on a server. Re-encoding also drops EXIF, including GPS.</p>
+          </div>
+
+          <div class="zip-bar">
+            <button type="button" class="btn btn-primary btn-lg" id="zipBtn" disabled>Download all (ZIP)</button>
+            <p class="hint zip-hint">ZIP stores the files without re-compressing them, so it stays the same size as the images.</p>
+          </div>
+        </div>
+
+        <aside class="tool-side">
+          <div class="card card-pad">
+            <div class="editor-group">
+              <h3>Format</h3>
+              <div class="seg seg-big" id="formatSeg" role="group" aria-label="Output format">
+                <button type="button" class="seg-btn is-active" data-format="keep" aria-pressed="true">Keep</button>
+                <button type="button" class="seg-btn" data-format="jpeg" aria-pressed="false">JPEG</button>
+                <button type="button" class="seg-btn" data-format="webp" aria-pressed="false">WebP</button>
+                <button type="button" class="seg-btn" data-format="png" aria-pressed="false">PNG</button>
+              </div>
+              <p class="hint">Keep preserves each file's own format. HEIC always becomes JPEG, because browsers and Windows cannot display HEIC.</p>
+            </div>
+
+            <div class="editor-group" id="qualityRow">
+              <h3>Quality</h3>
+              <div class="quality-line">
+                <input type="range" id="qualityRange" min="40" max="95" value="80" step="1" aria-label="JPEG and WebP quality">
+                <output id="qualityValue" for="qualityRange">80</output>
+              </div>
+              <p class="hint">75–85 is invisible on screen and cuts file size the most.</p>
+            </div>
+
+            <div class="editor-group">
+              <h3>Resize</h3>
+              <div class="field">
+                <label for="resizeMode">How</label>
+                <select class="input" id="resizeMode">
+                  <option value="longest" selected>Longest side (keeps proportions)</option>
+                  <option value="exact">Exact size (fit inside)</option>
+                </select>
+              </div>
+              <div class="field" id="maxSideRow">
+                <label for="maxSide">Longest side (px)</label>
+                <input class="input" id="maxSide" type="number" min="16" step="1" value="1920" inputmode="numeric">
+                <div class="chips" id="maxSideChips">
+                  <button type="button" class="chip" data-maxside="3840">3840</button>
+                  <button type="button" class="chip is-on" data-maxside="1920">1920</button>
+                  <button type="button" class="chip" data-maxside="1280">1280</button>
+                  <button type="button" class="chip" data-maxside="800">800</button>
+                  <button type="button" class="chip" data-maxside="0">Original</button>
+                </div>
+              </div>
+              <div class="field" id="exactRow" hidden>
+                <div class="field-row">
+                  <div>
+                    <label for="widthInput">Width (px)</label>
+                    <input class="input" id="widthInput" type="number" min="1" step="1" value="1080" inputmode="numeric">
+                  </div>
+                  <div>
+                    <label for="heightInput">Height (px)</label>
+                    <input class="input" id="heightInput" type="number" min="1" step="1" value="1080" inputmode="numeric">
+                  </div>
+                </div>
+                <div class="chips">
+                  <button type="button" class="chip" data-exact="1080x1080">IG post</button>
+                  <button type="button" class="chip" data-exact="1080x1920">Story</button>
+                  <button type="button" class="chip" data-exact="1280x720">YouTube</button>
+                  <button type="button" class="chip" data-exact="1600x1600">Shop</button>
+                </div>
+                <p class="hint">Images are fitted inside the box — never cropped, never stretched, never upscaled.</p>
+              </div>
+            </div>
+
+            <div class="editor-group">
+              <h3>File name</h3>
+              <div class="field">
+                <label for="suffix">Suffix added to every file</label>
+                <input class="input" id="suffix" value="-compressed" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+
+            <div class="error-box" id="errorBox" hidden></div>
+          </div>
+
+        </aside>
+      </div>
+
+      <div class="ad-slot" data-ad-slot="bottom"><span class="ad-label">Advertisement</span></div>
+    </div>
+  </section>
+
+  <!-- ================= CONTENT ================= -->
+  <section class="section" style="padding-top:.6rem">
+    <div class="wrap">
+      <div class="grid-2" style="align-items:start;gap:2.2rem">
+        <div class="prose">
+          <h2>How to compress images</h2>
+          <ol>
+            <li><strong>Add the images.</strong> Drag a folder in, or choose files. HEIC, JPG, PNG, WebP and GIF all arrive in the same list.</li>
+            <li><strong>Pick a size.</strong> <em>Longest side 1920 px</em> is the safe default for a website or an email: sharp on a laptop, small enough to send. For a phone-only audience, 1280 px is plenty.</li>
+            <li><strong>Pick a format and quality.</strong> WebP at 80 gives the smallest file with modern browser support; JPEG at 80 works everywhere; PNG only for screenshots, logos and transparency.</li>
+            <li><strong>Download.</strong> Each row shows the new size and the percentage saved. Take files one at a time, or all of them as a ZIP.</li>
+          </ol>
+
+          <h2>How small can a photo go?</h2>
+          <p>File size grows roughly with the number of pixels, not with the “quality” number alone. Halving both dimensions removes about three quarters of the pixels, which is why resizing does more than any quality slider:</p>
+          <table class="mini-table">
+            <thead><tr><th>Photo</th><th>Pixels</th><th>Typical JPEG size</th></tr></thead>
+            <tbody>
+              <tr><td>Phone, full size</td><td>4032 × 3024</td><td>3–6 MB</td></tr>
+              <tr><td>1920 px long side</td><td>1920 × 1440</td><td>250–700 KB</td></tr>
+              <tr><td>1280 px long side</td><td>1280 × 960</td><td>120–350 KB</td></tr>
+              <tr><td>800 px long side</td><td>800 × 600</td><td>60–160 KB</td></tr>
+              <tr><td>Thumbnail</td><td>400 × 300</td><td>20–60 KB</td></tr>
+            </tbody>
+          </table>
+          <p class="muted"><small>Ranges are what a normal photograph produces at quality 80. A flat graphic or a screenshot compresses far better; a noisy night photo compresses worse.</small></p>
+
+          <h2>HEIC from an iPhone, on Windows</h2>
+          <p>iPhones save photos as HEIC to save space, and Windows, most browsers and many websites still cannot open them. Two fixes: on the phone, <em>Settings → Camera → Formats → Most Compatible</em> makes new photos JPEG; for photos you already have, drop the <code>.heic</code> files here and export JPEG. The conversion happens in the browser — the first HEIC file loads a converter library (about 1.3 MB) and after that the batch runs locally.</p>
+
+          <h2>What compression throws away</h2>
+          <p>Re-encoding through a canvas drops the EXIF block: GPS coordinates, camera model, capture time and the orientation flag. The pixels are rotated first, so a portrait photo still arrives upright. For a photo you are about to email or post, that is a privacy gain; for an archival copy, keep the original. Nothing here is a substitute for a RAW workflow.</p>
+        </div>
+
+        <div>
+          <div class="card card-pad" style="margin-bottom:1rem">
+            <h2 style="font-size:1.12rem">Which format should I choose?</h2>
+            <table class="mini-table">
+              <thead><tr><th>Format</th><th>Best for</th><th>Watch out</th></tr></thead>
+              <tbody>
+                <tr><td>JPEG</td><td>Photos, email, anything that must open everywhere</td><td>No transparency</td></tr>
+                <tr><td>WebP</td><td>Websites, smallest file at the same look</td><td>Older software may not open it</td></tr>
+                <tr><td>PNG</td><td>Screenshots, logos, transparency</td><td>Large for photographs</td></tr>
+                <tr><td>HEIC</td><td>iPhone storage</td><td>Not readable on Windows or most browsers</td></tr>
+              </tbody>
+            </table>
+            <p class="hint" style="margin-top:.6rem">“Keep” never makes a file bigger: if re-encoding would grow it, the original bytes are kept and marked as such.</p>
+          </div>
+          <div class="card card-pad">
+            <h2 style="font-size:1.12rem">Good to know</h2>
+            <ul style="margin-bottom:0;font-size:.93rem;color:var(--ink-2)">
+              <li><strong>No upscaling.</strong> A 900 px photo asked for 1920 px stays 900 px — enlarging only adds blur.</li>
+              <li><strong>No cropping.</strong> Exact-size mode fits the photo inside the box and leaves the rest as background.</li>
+              <li><strong>Transparency survives PNG and WebP.</strong> Converting to JPEG fills the transparent area with white, which is what printers expect.</li>
+              <li><strong>ZIP is stored, not compressed.</strong> Compressed images do not compress again; the archive is only a convenience.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap-narrow">
+      <h2>Frequently asked questions</h2>
+      <details class="faq" open>
+        <summary>Are my photos uploaded anywhere?</summary>
+        <p>No. Each photo is decoded by your browser, drawn onto a canvas at the size you chose, and encoded again by the same browser. There is no upload step, no account and no server-side copy — the tool even keeps working if you disconnect after the page has loaded. That makes it safe for personal photos, ID documents and client material under NDA.</p>
+      </details>
+      <details class="faq">
+        <summary>How much smaller will my images get?</summary>
+        <p>It depends on the source. A 4 MB phone photo at 12 MP usually drops to 200–600 KB at 1920 px on the long side and quality 80 — a saving of 80–95 % with no visible difference on a screen. An already-optimised web image may barely change, and converting a JPEG to PNG will usually make it bigger, which is why the tool keeps the original file whenever re-encoding is not an improvement.</p>
+      </details>
+      <details class="faq">
+        <summary>Can it convert HEIC photos from an iPhone?</summary>
+        <p>Yes. Drop the <code>.heic</code> files here and choose JPEG: the conversion happens locally in the browser, so nothing is uploaded to a conversion service. The converter library is only downloaded the first time a HEIC file is added.</p>
+      </details>
+      <details class="faq">
+        <summary>Does compressing remove the EXIF data?</summary>
+        <p>Yes, and that is usually what you want: re-encoding through the canvas drops EXIF, including GPS coordinates, camera model and capture time. Orientation is applied to the pixels first, so a portrait photo stays upright. If you need the metadata preserved, keep the original file and do not re-encode it.</p>
+      </details>
+      <details class="faq">
+        <summary>What quality setting should I use?</summary>
+        <p>For photos looked at on a screen, 75–85 is the sweet spot: below 70 artefacts appear around edges and in skies, above 90 the file grows quickly for a difference nobody sees. Use WebP at 75–80 for the smallest file, and PNG only for screenshots, logos and transparency.</p>
+      </details>
+      <details class="faq">
+        <summary>Why did one file get bigger?</summary>
+        <p>Converting a JPEG to PNG, or re-encoding an already highly compressed JPEG, can increase the size. The tool watches for this: when the settings would make a file larger and the dimensions are unchanged, it keeps the original bytes and labels the row “original kept”. Only an explicit format conversion overrides that.</p>
+      </details>
+      <details class="faq">
+        <summary>Is there a limit on how many images I can add?</summary>
+        <p>There is no limit in the tool, but every photo is held in memory while the batch is processed, so a phone will struggle past roughly 20–30 full-size photos and a desktop is comfortable into the low hundreds. For very large batches, download the ZIP before adding more.</p>
+      </details>
+      <details class="faq">
+        <summary>Is it free?</summary>
+        <p>Yes — free, without an account, a watermark or a per-file charge. The site is supported by advertising, and because the work happens on your device there are no server costs to pass on.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="kit-grid">
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">
+          <span class="kit-tag">Next step · free</span>
+          <h3>PDF Studio</h3>
+          <p>Turn the compressed photos into a PDF, merge it with a document, or split out the pages you need — all in the browser.</p>
+        </a>
+        <a class="kit-card" href="guide.html">
+          <span class="kit-tag">Guide</span>
+          <h3>Compress an image without ruining it</h3>
+          <p>Pixels versus quality, the right size for email, web and print, HEIC conversion, and what metadata you lose.</p>
+        </a>
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/">
+          <span class="kit-tag">More · free</span>
+          <h3>All free tools</h3>
+          <p>Invoices, contracts and quotes for freelancers, plus the PDF and image tools — all local, all free.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.6rem">
+          <span class="brand-mark" aria-hidden="true">IM</span>
+          <span>Image Toolkit</span>
+        </a>
+        <p style="max-width:34ch">Free browser tools that keep your photos on your device. No accounts, no uploads, no watermarks.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">Image compressor</a></li>
+          <li><a href="index.html">HEIC to JPG</a></li>
+          <li><a href="index.html">Image resizer</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">PDF merge &amp; split</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="guide.html">How to compress images</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Image Toolkit. Built for anyone whose photos are too big to send.</span>
+      <span>Your images never leave this browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/vendor/fflate.min.js" defer></script>
+<script src="assets/js/image-core.js" defer></script>
+<script src="assets/js/image-app.js" defer></script>
+</body>
+</html>

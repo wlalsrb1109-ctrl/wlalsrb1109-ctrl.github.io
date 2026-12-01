@@ -1,0 +1,350 @@
+/* ==========================================================================
+   PDF Studio — additions to the shared design system
+   Page grid, drop zone, split panel, result card.
+   ========================================================================== */
+
+/* ---------- mode bar ---------- */
+.mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+  margin: 0 0 1.1rem;
+}
+.mode-bar .tabbar { margin: 0; }
+.mode-hint { margin: 0; font-size: 0.88rem; color: var(--ink-3); max-width: 56ch; }
+
+/* ---------- two-column studio ---------- */
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 1.2rem;
+  align-items: start;
+  padding-bottom: 2rem;
+}
+@media (max-width: 980px) {
+  .studio { grid-template-columns: 1fr; }
+  .tool-side { order: 2; }
+  .tool-main { order: 1; }
+}
+.tool-side { display: grid; gap: 1rem; align-self: start; position: relative; }
+@media (max-width: 980px) { .tool-side { position: static; } }
+.tool-main { display: grid; gap: 1rem; min-width: 0; }
+
+/* ---------- drop zone ---------- */
+.dropzone {
+  border: 2px dashed var(--line-strong);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(5, 150, 105, 0.06), transparent 60%),
+    var(--card);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+.dropzone:hover { border-color: var(--emerald-mid); }
+.dropzone.is-over {
+  border-color: var(--emerald-mid);
+  background: var(--emerald-soft);
+}
+.dropzone.is-compact .dz-inner { padding: 1rem; display: flex; align-items: center; gap: 0.8rem; text-align: left; }
+.dropzone.is-compact .dz-icon { margin: 0; width: 36px; height: 36px; }
+.dropzone.is-compact .dz-title { font-size: 0.95rem; margin: 0; }
+.dropzone.is-compact .dz-sub { margin: 0; }
+.dropzone.is-compact .dz-note { display: none; }
+.dz-inner {
+  padding: 2.4rem 1.5rem 2.2rem;
+  text-align: center;
+}
+.dz-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 0.9rem;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+.dz-title { font-size: 1.12rem; font-weight: 650; margin-bottom: 0.25rem; letter-spacing: -0.01em; }
+.dz-sub { margin: 0 0 0.5rem; color: var(--ink-2); font-size: 0.94rem; }
+.dz-sub .btn { vertical-align: baseline; margin-left: 0.15rem; }
+.dz-note { margin: 0; font-size: 0.8rem; color: var(--ink-3); }
+.dz-note kbd { font-size: 0.72rem; }
+
+/* ---------- pages card ---------- */
+.pages-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.pages-title { font-size: 1rem; margin: 0; }
+.pages-sub { margin: 0.1rem 0 0; font-size: 0.82rem; color: var(--ink-3); }
+.pages-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.drag-help {
+  margin: 0;
+  padding: 0.55rem 1rem;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--line);
+  background: #fcfbf8;
+}
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 0.8rem;
+  padding: 1rem;
+}
+@media (max-width: 480px) {
+  .page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; padding: 0.7rem; }
+  .drag-help { display: none; }
+}
+.page-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+}
+.page-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+.page-card.is-dragging { opacity: 0.45; }
+.page-card.is-over { border-color: var(--emerald-mid); box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.22); }
+.page-card.just-moved { animation: pulse-move 0.7s ease; }
+@keyframes pulse-move {
+  0% { box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+}
+.page-thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+  max-height: 230px;
+  padding: 0.6rem;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.page-thumb img,
+.page-thumb canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 210px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(17, 24, 39, 0.16);
+  transition: transform 0.2s ease;
+}
+.page-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  min-width: 22px;
+  padding: 0.05rem 0.35rem;
+  border-radius: 6px;
+  background: rgba(17, 24, 39, 0.78);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  z-index: 2;
+}
+.page-rot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 0.05rem 0.3rem;
+  border-radius: 6px;
+  background: var(--emerald);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  z-index: 2;
+}
+.thumb-fallback {
+  font-size: 0.8rem;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.page-foot {
+  padding: 0.35rem 0.5rem 0.15rem;
+  border-top: 1px solid var(--line);
+}
+.page-label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.page-tools {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 0.15rem 0.3rem 0.35rem;
+}
+.page-tools .icon-btn { width: 24px; height: 24px; font-size: 0.92rem; color: var(--ink-3); }
+.page-tools .icon-btn:hover { background: var(--paper-2); color: var(--ink); }
+.page-tools .icon-btn-danger:hover { background: #fdecea; color: var(--danger); }
+
+/* ---------- file list ---------- */
+.file-list { list-style: none; padding: 0; margin: 0 0 0.2rem; display: grid; gap: 0.4rem; }
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.file-ico {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--paper-2);
+  color: var(--ink-3);
+  display: grid;
+  place-items: center;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.file-meta { min-width: 0; display: grid; }
+.file-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.file-sub { font-size: 0.72rem; color: var(--ink-3); }
+.file-item .icon-btn { margin-left: auto; flex: 0 0 auto; }
+
+/* ---------- split preview ---------- */
+.split-preview {
+  margin: 0.3rem 0 0.8rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fcfbf8;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+.split-preview.is-error {
+  border-color: #f3c7c3;
+  background: #fdf3f2;
+  color: #8f241a;
+}
+.sp-head { margin: 0 0 0.35rem; font-weight: 650; color: var(--ink); font-size: 0.8rem; }
+.sp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+.sp-list li { display: flex; justify-content: space-between; gap: 0.6rem; font-variant-numeric: tabular-nums; }
+.sp-list b { font-weight: 600; }
+.sp-list span { color: var(--ink-3); }
+.sp-list .sp-more { color: var(--ink-3); font-style: italic; }
+
+/* ---------- result card ---------- */
+.result-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #bfe6d3;
+  background: linear-gradient(180deg, #f2fbf6, #ffffff);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.result-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--emerald);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+.result-body { min-width: 0; flex: 1 1 220px; }
+.result-name {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.result-meta { margin: 0.1rem 0 0; font-size: 0.82rem; color: var(--ink-3); }
+
+/* ---------- small helpers ---------- */
+.btn-block { width: 100%; }
+.input-mono { font-family: var(--mono); font-size: 0.88rem; letter-spacing: 0.01em; }
+.error-box {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.8rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #f3c7c3;
+  background: #fdf3f2;
+  color: #8f241a;
+  border-radius: 9px;
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+.error-box strong { font-size: 0.85rem; }
+.progress-line {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+.is-busy .btn-primary { cursor: progress; }
+.privacy-card { font-size: 0.85rem; color: var(--ink-2); }
+.privacy-card h3 { font-size: 0.95rem; margin-bottom: 0.35rem; }
+.privacy-card p { margin: 0 0 0.5rem; }
+.privacy-card ul { margin: 0; padding-left: 1.05rem; }
+.privacy-card li { margin-bottom: 0.25rem; }
+.lock-line { display: flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--emerald); font-size: 0.82rem; margin-bottom: 0.45rem; }
+
+/* the tool area should not print as UI */
+@media print {
+  .studio, .mode-bar, .dropzone { display: none !important; }
+}
+
+/* ---------- quiet privacy strip under the work area ---------- */
+.privacy-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.9rem;
+  padding: 0.75rem 1rem;
+  background: #fcfbf8;
+  border-color: var(--line);
+  font-size: 0.83rem;
+  color: var(--ink-3);
+}
+.privacy-strip .lock-line { margin: 0; flex: 0 0 auto; }
+.privacy-strip p { margin: 0; flex: 1 1 320px; }
+
+/* the mode tabs are <button>s here, not links: reset the browser chrome */
+.tabbar button.tab {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  padding: 0.5rem 1.05rem;
+  border-radius: 9px;
+}
+.tabbar button.tab:hover { color: var(--ink); }
+.tabbar button.tab.is-active { background: #fff; color: var(--ink); box-shadow: var(--shadow-sm); }
+@media (max-width: 420px) {
+  .tabbar button.tab { padding: 0.45rem 0.6rem; font-size: 0.85rem; }
+}

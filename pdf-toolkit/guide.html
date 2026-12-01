@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to merge and split PDF files without uploading them — PDF Studio</title>
+<meta name="description" content="Step-by-step guide to merging PDFs in the right order, splitting a PDF by page range or into single pages, fixing sideways scans, and adding photos to a PDF — all in the browser.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/guide.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDF Studio">
+<meta property="og:title" content="How to merge and split PDF files without uploading them — PDF Studio">
+<meta property="og:description" content="Step-by-step guide to merging PDFs in the right order, splitting a PDF by page range or into single pages, fixing sideways scans, and adding photos to a PDF — all in the browser.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/guide.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/assets/img/og-pdf-studio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to merge and split PDF files — properly",
+  "description": "Merging, splitting, rotating and reorganising PDF pages in the browser.",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://wlalsrb1109-ctrl.github.io/pdf-toolkit/guide.html",
+  "author": { "@type": "Organization", "name": "PDF Studio" },
+  "publisher": { "@type": "Organization", "name": "PDF Studio" }
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">PD</span>
+      <span>PDF Studio</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nav-hide">Tool</a>
+      <a href="guide.html" aria-current="page" class="nav-hide">How to</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/image-toolkit/" class="nav-hide" rel="noopener">Image Toolkit</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section" style="padding-top:2.6rem">
+    <div class="wrap-narrow prose">
+      <p class="eyebrow">Guide</p>
+      <h1 style="font-size:clamp(1.9rem,1.4rem+1.8vw,2.6rem)">How to merge and split PDF files — properly</h1>
+      <p class="muted">Last updated: 2 December 2026 · 6 minute read</p>
+      <p class="lead-quote">Short version: put the pages in the order you want, then save once. Splitting is the same operation in reverse — choose the page ranges and each becomes its own file. Everything below happens in the browser; no file is uploaded.</p>
+
+      <h2 id="merge">Merging PDFs in the right order</h2>
+      <p>The order of the files you add is the order of the pages, and the page grid is the document. Nothing is decided by the file name or the folder — only by the cards you see.</p>
+      <ol>
+        <li><strong>Add every file first.</strong> Dragging ten PDFs at once is faster than one at a time, and the grid updates as each one is parsed.</li>
+        <li><strong>Check the first page of each file.</strong> Thumbnails are rendered by the browser at the moment you scroll to them, so a sideways scan or a blank cover page is visible before you commit.</li>
+        <li><strong>Move pages, not files.</strong> Dragging a page card moves that page. If a whole file is in the wrong place, move its pages one by one or delete and re-add it — the tool is page-level on purpose, because most real jobs are "put page 34 of the appendix after page 12".</li>
+        <li><strong>Name the result before saving.</strong> The name is used for the download and, if you split later, for each part (<code>contract-p1-3.pdf</code>).</li>
+      </ol>
+      <p>A merged PDF keeps each page exactly as it was: A4 stays A4, US Letter stays Letter, and mixed sizes in one file are normal and legal. Text is copied as text, not converted to an image, so it remains selectable and searchable in the result.</p>
+
+      <h2 id="split">The four ways to split</h2>
+      <table class="mini-table">
+        <thead><tr><th>You want</th><th>Choose</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td>Chapters as separate files</td><td>Page ranges</td><td><code>1-12, 13-40, 41-52</code></td></tr>
+          <tr><td>One page per file</td><td>Every single page</td><td>—</td></tr>
+          <tr><td>Email-sized chunks</td><td>Every N pages</td><td><code>40</code></td></tr>
+          <tr><td>Just pages 7 to 9</td><td>Page ranges</td><td><code>7-9</code></td></tr>
+        </tbody>
+      </table>
+      <p>The range syntax is the only thing to learn:</p>
+      <ul>
+        <li><code>3</code> — page 3 alone.</li>
+        <li><code>3-7</code> — pages 3, 4, 5, 6 and 7.</li>
+        <li><code>12-</code> — page 12 to the end, however long the document is.</li>
+        <li><code>-4</code> — pages 1 to 4.</li>
+        <li><code>all</code> — the whole document as one file (useful after you have deleted pages).</li>
+        <li>A comma starts a <strong>new output file</strong>. Semicolons work too, and stray commas are ignored.</li>
+      </ul>
+      <p>Every range is checked against the page count before anything is built: <code>99</code> in a 20-page file produces an error message, not a broken download. The preview above the button lists each part with its page count, so you can see the result before generating it.</p>
+
+      <h3>Why the ZIP matters</h3>
+      <p>When a split produces more than one file, the results are packed into a single ZIP. That is not cosmetic: browsers block the second or third automatic download from one click, so twenty separate PDFs would silently fail after the first two. The ZIP is stored without compression — PDFs are already compressed — so it costs nothing but a moment.</p>
+
+      <h2 id="fix">Sideways scans, blank pages, wrong order</h2>
+      <p>Three problems account for most of the PDFs people need to fix:</p>
+      <ul>
+        <li><strong>A page is sideways.</strong> Press ↻ on the card. Rotation is stored as a page flag, not re-rendered, so the file size does not change and the operation is reversible.</li>
+        <li><strong>A blank page between chapters.</strong> Press × on that card. Blank pages are common in scans where the back of a sheet was captured.</li>
+        <li><strong>The scan runs backwards.</strong> Reverse the order by moving pages: the arrows move one position at a time and the grid renumbers as you go. For a long document, it is quicker to split the file into single pages, rename the files in reverse, and merge them again.</li>
+      </ul>
+      <p>None of this changes your original files. The tool works on copies held in the tab's memory; reload the page and everything is back to the file on your disk.</p>
+
+      <h2 id="images">Photos and scanned pages into a PDF</h2>
+      <p>Adding images to the list makes them pages of the output. Two choices matter:</p>
+      <ul>
+        <li><strong>A4 or Letter</strong> — each photo is centred on a page with the margin you choose. This is what you want for a receipt, an ID copy or a signed page, because the result looks like a document rather than a photo album.</li>
+        <li><strong>Match the image</strong> — the page becomes exactly the size of the photo, with no margin. Best for comics, screenshots and anything where the page should not add white space.</li>
+      </ul>
+      <p>Resolution is preserved: the image is embedded as it is, not resampled. That also means a folder of phone photos can produce a very large PDF. If you need a small file, compress the photos first with the <a href="https://wlalsrb1109-ctrl.github.io/image-toolkit/">image toolkit</a> and then add them here.</p>
+      <p>For a printed A4 page at 300 dpi the photo needs to be about 2480 × 3508 pixels; anything larger is wasted for print but still fine on screen.</p>
+
+      <h2 id="quality">What is preserved, and what is not</h2>
+      <div class="grid-2" style="gap:1rem;margin:1.2rem 0">
+        <div class="card card-pad">
+          <h3 style="font-size:.98rem">Preserved</h3>
+          <ul style="margin-bottom:0;font-size:.93rem">
+            <li>Text as text — selectable and searchable</li>
+            <li>Vector graphics and embedded fonts</li>
+            <li>Original image resolution</li>
+            <li>Page size and orientation</li>
+            <li>Internal links, where the source stores them</li>
+          </ul>
+        </div>
+        <div class="card card-pad">
+          <h3 style="font-size:.98rem">Not preserved</h3>
+          <ul style="margin-bottom:0;font-size:.93rem">
+            <li>Document-level bookmarks and the outline tree</li>
+            <li>Form fields (they remain as their printed appearance)</li>
+            <li>Digital signatures — any edit invalidates them</li>
+            <li>AcroForm calculations and JavaScript</li>
+          </ul>
+        </div>
+      </div>
+      <p>A signature is worth calling out: signing a PDF binds the exact bytes of the file. Copying pages into a new document produces a different file, so a signed contract that is merged or split is no longer a signed contract. Keep the original if the signature matters.</p>
+
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <table class="mini-table">
+        <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>“Password-protected” message</td><td>The PDF is encrypted</td><td>Export an unprotected copy from a reader, then add it</td></tr>
+          <tr><td>Tab freezes on a big file</td><td>The whole file must fit in memory</td><td>Close other tabs; split a very large scan on a desktop</td></tr>
+          <tr><td>A thumbnail stays blank</td><td>Unusual page content, or a slow render</td><td>Scroll away and back; the page itself is still processed</td></tr>
+          <tr><td>Nothing downloads</td><td>Downloads blocked for the site</td><td>Allow downloads in the address bar and press the button again</td></tr>
+          <tr><td>Only some of the split files arrive</td><td>Browser limits multiple downloads</td><td>Keep “Download as one ZIP” ticked</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="privacy">Why do this in the browser at all?</h2>
+      <p>Most free PDF sites upload your file to a server, convert it, and send it back. That is a copy of your document on someone else's disk, subject to their retention policy and their security. It is also slower: a 20 MB file has to travel twice.</p>
+      <p>This tool has no upload step. The PDF is parsed by <a href="https://pdf-lib.js.org/" rel="noopener nofollow">pdf-lib</a>, thumbnails are drawn by <a href="https://mozilla.github.io/pdf.js/" rel="noopener nofollow">pdf.js</a>, and the output is assembled in the tab. There is no server that could keep a copy. The trade-off is memory — a document has to fit in the tab — which is why extremely large scans are better handled on a desktop than on a phone.</p>
+
+      <p class="muted" style="margin-top:2rem"><small>PDF Studio is a page-level tool: it does not edit the text inside a page, OCR a scan, or reduce file size. It is also not affiliated with Adobe; “PDF” is used descriptively.</small></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.6rem">
+          <span class="brand-mark" aria-hidden="true">PD</span>
+          <span>PDF Studio</span>
+        </a>
+        <p style="max-width:34ch">Free browser tools that keep your files on your device. No accounts, no uploads, no watermarks.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">Merge & arrange PDFs</a></li>
+          <li><a href="index.html">Split & extract pages</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/image-toolkit/">Image compressor</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="guide.html">How to merge and split</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> PDF Studio. Built for anyone with a PDF and no patience.</span>
+      <span>Your files never leave this browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
