@@ -740,7 +740,20 @@
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/vendor/pdf.worker.min.js';
     }
 
-    els.pickBtn.addEventListener('click', function () { els.fileInput.click(); });
+    els.pickBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      els.fileInput.click();
+    });
+    els.dropzone.addEventListener('click', function (e) {
+      if (e.target.closest('button')) return;
+      els.fileInput.click();
+    });
+    els.dropzone.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        els.fileInput.click();
+      }
+    });
     els.fileInput.addEventListener('change', function () {
       addFiles(els.fileInput.files).then(function () { els.fileInput.value = ''; });
     });
