@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Text Studio — a browser-only word counter</title>
+<meta name="description" content="Who builds Text Studio, why text is counted on your device instead of a server, how it is built, where it is approximate and how it is paid for.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/word-counter/about.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Text Studio">
+<meta property="og:title" content="About Text Studio — a browser-only word counter">
+<meta property="og:description" content="Who builds Text Studio, why text is counted on your device instead of a server, how it is built, where it is approximate and how it is paid for.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/word-counter/about.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/word-counter/assets/img/og-text-studio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/counter.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "All free tools",
+      "item": "https://wlalsrb1109-ctrl.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Text Studio — word counter",
+      "item": "https://wlalsrb1109-ctrl.github.io/word-counter/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "About",
+      "item": "https://wlalsrb1109-ctrl.github.io/word-counter/about.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "About",
+  "url": "https://wlalsrb1109-ctrl.github.io/word-counter/about.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Text Studio",
+    "url": "https://wlalsrb1109-ctrl.github.io/word-counter/"
+  },
+  "inLanguage": "en"
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">TS</span>
+      <span>Text Studio</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nav-hide">Word counter</a>
+      <a href="guide.html" class="nav-hide">How to</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/" class="nav-hide" rel="noopener">PDF Studio</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section">
+    <div class="wrap-narrow prose">
+      <p class="eyebrow">About</p>
+      <h1 style="font-size:clamp(1.9rem,1.4rem+1.8vw,2.6rem)">A text tool with no server to read your draft</h1>
+      <p class="lede">Text Studio is one of a small set of free browser tools built on a single rule: what the visitor pastes stays on the visitor's device.</p>
+
+      <h2>Why it exists</h2>
+      <p>Word counting is a solved problem, and yet most free counters solve it by sending the text to a server and counting it there. People paste cover letters with their address and phone number, unpublished drafts, client contracts and salary figures into those boxes. A count is a trivial calculation — it does not need a copy of the document, and it does not need an account.</p>
+      <p>So this one has no upload endpoint at all. The counting, the readability arithmetic and the keyword comparison are a few hundred lines of JavaScript in the tab.</p>
+
+      <h2>How it is built</h2>
+      <ul>
+        <li><strong>Static files only.</strong> HTML, CSS and JavaScript on GitHub Pages. No server, no framework, no build step, no database.</li>
+        <li><strong>One engine file.</strong> <code>assets/js/text-core.js</code> holds every calculation as a pure function: counting, sentence splitting, syllables, readability, word frequency, issues and the keyword match. The page code only paints its results.</li>
+        <li><strong>No third-party libraries.</strong> Nothing is bundled, so there is no supply chain to trust and nothing to update.</li>
+        <li><strong>Tests in the repository.</strong> Unit tests for the counting edge cases, a browser test that types into the page and checks the numbers, and a static validator for links, metadata and JSON-LD.</li>
+      </ul>
+      <p>The full source is public in the <a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">project repository</a>.</p>
+
+      <h2>Where it is deliberately approximate</h2>
+      <p>Honesty is more useful than a longer feature list. The reading score uses an English syllable heuristic, so it is a good comparison between drafts and a poor verdict on a single text. The adverb and passive-voice checks are pattern matches, not grammar. The keyword comparison reduces a job ad to its most frequent words and allows plurals, nothing more — it cannot know that “Kubernetes” and “container orchestration” are related, and it cannot see a portfolio.</p>
+      <p>Those limits are shown in the interface rather than hidden, because a number that pretends to be precise is worse than one that says what it measured.</p>
+
+      <h2>How it is paid for</h2>
+      <p>By advertising. There is no paid tier, no account and nothing to buy. Because the work happens in your browser, the running costs are close to zero, which is what makes an unlimited free tool possible.</p>
+
+      <h2>The rest of the toolkit</h2>
+      <div class="kit-grid" style="margin:1.2rem 0 1.6rem">
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">
+          <span class="kit-tag">Free</span>
+          <h3>PDF Studio</h3>
+          <p>Merge, split and reorder PDF pages, and turn photos into a PDF.</p>
+        </a>
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/image-toolkit/">
+          <span class="kit-tag">Free</span>
+          <h3>Image Toolkit</h3>
+          <p>Compress, resize and convert photos, including HEIC.</p>
+        </a>
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/quote-sow-kit/">
+          <span class="kit-tag">Free</span>
+          <h3>Quote &amp; SOW Kit</h3>
+          <p>A priced quote and a matching statement of work from one form.</p>
+        </a>
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/freelance-contract-kit/">
+          <span class="kit-tag">Free</span>
+          <h3>Contract &amp; NDA Kit</h3>
+          <p>A services agreement and a matching NDA, printed as PDF.</p>
+        </a>
+      </div>
+
+      <h2>Contact</h2>
+      <p>Bug reports, feature requests and licensing questions go to the <a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io/issues/new" rel="noopener">issue tracker</a>. There is no personal email published: a static tool does not need a mailbox, and the issue tracker keeps answers public for the next visitor.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.6rem">
+          <span class="brand-mark" aria-hidden="true">TS</span>
+          <span>Text Studio</span>
+        </a>
+        <p style="max-width:34ch">Free browser tools that keep your words on your device. No accounts, no uploads, no watermarks.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">Word counter</a></li>
+          <li><a href="index.html#match">Resume match</a></li>
+          <li><a href="index.html">Reading level</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">PDF Studio</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="guide.html">How to count words</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Text Studio. Built for anyone with a word limit and no patience.</span>
+      <span>Your text never leaves this browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

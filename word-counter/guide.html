@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How words, characters and reading levels are counted | Text Studio</title>
+<meta name="description" content="Why word counters disagree, the character limits worth knowing for X, Instagram, LinkedIn, SEO and ads, what a Flesch score measures, and how to compare a resume with a job ad without gaming it.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/word-counter/guide.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Text Studio">
+<meta property="og:title" content="Words, characters and reading levels — a practical guide">
+<meta property="og:description" content="Why word counters disagree, the character limits worth knowing for X, Instagram, LinkedIn, SEO and ads, what a Flesch score measures, and how to compare a resume with a job ad without gaming it.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/word-counter/guide.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/word-counter/assets/img/og-text-studio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/counter.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "All free tools",
+      "item": "https://wlalsrb1109-ctrl.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Text Studio — word counter",
+      "item": "https://wlalsrb1109-ctrl.github.io/word-counter/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to count words",
+      "item": "https://wlalsrb1109-ctrl.github.io/word-counter/guide.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "How to count words",
+  "url": "https://wlalsrb1109-ctrl.github.io/word-counter/guide.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Text Studio",
+    "url": "https://wlalsrb1109-ctrl.github.io/word-counter/"
+  },
+  "inLanguage": "en"
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">TS</span>
+      <span>Text Studio</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nav-hide">Word counter</a>
+      <a href="guide.html" class="nav-hide" aria-current="page">How to</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/" class="nav-hide" rel="noopener">PDF Studio</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section">
+    <div class="wrap-narrow prose">
+      <p class="eyebrow">Guide</p>
+      <h1 style="font-size:clamp(1.9rem,1.4rem+1.8vw,2.6rem)">Words, characters and reading levels:<br>which number each place actually wants</h1>
+      <p class="lede">A word count is not one fact. It is a definition, and every tool defines it slightly differently. This page explains the rules used by this counter, the limits that people are actually held to, and what a reading score can and cannot tell you.</p>
+
+      <h2>Why two counters never agree</h2>
+      <p>Open the same paragraph in three tools and you will get three answers, usually within a few words of each other. The differences come from the edge cases, and the edge cases are exactly what a word limit tests:</p>
+      <ul>
+        <li><strong>Hyphens.</strong> “Well-known” is one word in Microsoft Word and in this counter, but two tokens to a script that splits on punctuation.</li>
+        <li><strong>Apostrophes.</strong> “Don't” is one word, not “don” and “t” — a naive splitter gets this wrong and inflates every English text by a few per cent.</li>
+        <li><strong>Numbers.</strong> “1,000” is one word here; some counters split it at the comma.</li>
+        <li><strong>Dashes.</strong> A hyphen with spaces around it separates words: “the plan - which failed” is four words, not three.</li>
+        <li><strong>Chinese and Japanese.</strong> No spaces, so “count the words” has no obvious meaning. The convention is one word per character, which is what this counter does.</li>
+        <li><strong>Emoji.</strong> One emoji is two units in the browser’s string and one visible character. The count here is code points, so it is one.</li>
+      </ul>
+
+      <h2>The rules this counter uses</h2>
+      <table class="num-table" style="margin-bottom:1.2rem">
+        <thead><tr><th>You write</th><th>Counted as</th></tr></thead>
+        <tbody>
+          <tr><td>don't · well-known · COVID-19</td><td>1 word each</td></tr>
+          <tr><td>the plan - which failed</td><td>4 words</td></tr>
+          <tr><td>2026 · 1,000 · 3.5%</td><td>1 word each</td></tr>
+          <tr><td>你好世界</td><td>4 words</td></tr>
+          <tr><td>안녕하세요 여러분</td><td>2 words</td></tr>
+          <tr><td>PDFファイル</td><td>1 word</td></tr>
+          <tr><td>https://example.com/a/long/path</td><td>1 word</td></tr>
+          <tr><td>😀 👍</td><td>0 words, 2 characters</td></tr>
+        </tbody>
+      </table>
+      <p>Characters are counted twice: with spaces, which is how platform limits work, and without, which is the number typing tests and translators tend to use. Both counts include punctuation.</p>
+
+      <h2>The limits that actually apply</h2>
+      <p>These are the numbers worth knowing without looking them up. The live panel on the <a href="index.html">counter</a> tracks all of them against whatever you have pasted.</p>
+      <div class="limit-tables">
+        <div>
+          <h3>Social</h3>
+          <table class="num-table">
+            <tbody>
+              <tr><td>X / Twitter post</td><td>280</td></tr>
+              <tr><td>X bio</td><td>160</td></tr>
+              <tr><td>Instagram caption</td><td>2,200</td></tr>
+              <tr><td>Instagram bio</td><td>150</td></tr>
+              <tr><td>LinkedIn headline</td><td>220</td></tr>
+              <tr><td>LinkedIn post</td><td>3,000</td></tr>
+              <tr><td>TikTok caption</td><td>2,200</td></tr>
+              <tr><td>YouTube title</td><td>100</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Search and advertising</h3>
+          <table class="num-table">
+            <tbody>
+              <tr><td>Page title (SEO)</td><td>60</td></tr>
+              <tr><td>Meta description</td><td>155</td></tr>
+              <tr><td>Google Ads headline</td><td>30</td></tr>
+              <tr><td>Google Ads description</td><td>90</td></tr>
+              <tr><td>Email subject</td><td>60</td></tr>
+              <tr><td>SMS, one segment</td><td>160</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p style="margin-top:1.2rem">Two cautions. First, these are plain character counts: X weights Chinese, Japanese and Korean characters as two and counts every link as 23 characters, so its own counter can disagree. Second, a limit is not a target. A 60-character title that uses 42 characters and reads cleanly beats one that uses 59 and stops mid-thought.</p>
+
+      <h2>What a reading score measures</h2>
+      <p>Flesch reading ease combines two measurements: how many words a sentence averages, and how many syllables a word averages. Long sentences dominate the formula, which is why shortening them moves the score far more than replacing vocabulary.</p>
+      <table class="num-table" style="margin-bottom:1.2rem">
+        <thead><tr><th>Score</th><th>Reads like</th></tr></thead>
+        <tbody>
+          <tr><td>90–100</td><td>Very easy — 5th grade and below</td></tr>
+          <tr><td>80–89</td><td>Easy — around 6th grade</td></tr>
+          <tr><td>70–79</td><td>Fairly easy — around 7th grade</td></tr>
+          <tr><td>60–69</td><td>Plain English — 8th to 9th grade</td></tr>
+          <tr><td>50–59</td><td>Fairly difficult — 10th to 12th grade</td></tr>
+          <tr><td>30–49</td><td>Difficult — college</td></tr>
+          <tr><td>0–29</td><td>Very difficult — graduate</td></tr>
+        </tbody>
+      </table>
+      <p>For a homepage, a help article or a newsletter, 60 to 70 is the sensible band: clear without sounding childish. Three honest caveats:</p>
+      <ul>
+        <li><strong>It is an English measurement.</strong> The syllable rules do not transfer to other languages, so the panel asks for at least 20 English words before it shows a score.</li>
+        <li><strong>Low is not always bad.</strong> A lease clause, a methodology section or a safety notice is meant to be read slowly. The score tells you the reader will work hard; it does not say whether that is the right choice.</li>
+        <li><strong>It ignores structure.</strong> A short-sentence text can still be incoherent, and a beautiful essay can score in the fifties.</li>
+      </ul>
+
+      <h2>Comparing a resume with a job ad, honestly</h2>
+      <p>Applicant tracking systems are real, but they are not a single program with a single scoring rule. Most parse a file into fields, keep the text, and let a recruiter search it; some rank candidates against the posting with rules the employer never publishes. What can be checked from the outside is narrower and still useful: does your resume use the words the ad uses?</p>
+      <ol>
+        <li><strong>Paste the whole posting</strong> into the job-ad box, not just the requirements. Repetition is a signal: a word used five times is probably a real requirement.</li>
+        <li><strong>Read the missing list as a question.</strong> For each missing word, ask whether the experience exists. If it does, use the employer's word for it — “container orchestration” and “Kubernetes” may be the same work, and the ad asked for one of them.</li>
+        <li><strong>Leave the gaps that are real.</strong> A word list can be pasted into a resume in a minute, and an interviewer will find out in ten. Missing skills are worth naming honestly in a cover letter, not hiding in a keyword block.</li>
+        <li><strong>Then fix the shape.</strong> One page for under ten years of experience, the most relevant role first, dates in one format, no tables that a parser will scramble.</li>
+      </ol>
+
+      <h2>A five-minute proofreading pass</h2>
+      <p>The issues panel is deliberately mechanical, because those are the things a writer stops seeing after the third draft:</p>
+      <ol>
+        <li><strong>Double spaces and spaces before punctuation</strong> — usually paste damage, always worth clearing.</li>
+        <li><strong>A word repeated twice</strong> — “the the”, “that that”. Spell-check misses these; the eye does too.</li>
+        <li><strong>Filler and adverbs</strong> — “very”, “really”, “just”, and the “-ly” words propping up weak verbs. Cut one and reread the sentence.</li>
+        <li><strong>Passive voice</strong> — not a sin, but “the report was written” hides who wrote it. Name the actor where it matters.</li>
+        <li><strong>Sentences over 30 words</strong> — split at the first conjunction that carries a new idea.</li>
+      </ol>
+      <p>Then read it aloud once. That catches what no counter can: a sentence that is grammatically fine and simply does not sound like you.</p>
+
+      <div class="kit-grid" style="margin-top:2rem">
+        <a class="kit-card" href="index.html">
+          <span class="kit-tag">The tool</span>
+          <h3>Word counter</h3>
+          <p>Paste your text and see every number on this page at once.</p>
+        </a>
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">
+          <span class="kit-tag">Sister tool · free</span>
+          <h3>PDF Studio</h3>
+          <p>Merge, split and reorder PDF pages without uploading them.</p>
+        </a>
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/image-toolkit/">
+          <span class="kit-tag">Sister tool · free</span>
+          <h3>Image Toolkit</h3>
+          <p>Compress, resize and convert photos, including HEIC from an iPhone.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.6rem">
+          <span class="brand-mark" aria-hidden="true">TS</span>
+          <span>Text Studio</span>
+        </a>
+        <p style="max-width:34ch">Free browser tools that keep your words on your device. No accounts, no uploads, no watermarks.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">Word counter</a></li>
+          <li><a href="index.html#match">Resume match</a></li>
+          <li><a href="index.html">Reading level</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">PDF Studio</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="guide.html">How to count words</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Text Studio. Built for anyone with a word limit and no patience.</span>
+      <span>Your text never leaves this browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

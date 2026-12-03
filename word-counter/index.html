@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Counter — characters, readability, resume match</title>
+<meta name="description" content="Count words and characters as you type, check the reading level, see which characters a post or meta description allows, and compare your resume with a job ad. Free, in your browser, nothing uploaded.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/word-counter/">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Text Studio">
+<meta property="og:title" content="Word Counter — count words, check readability, match a job ad">
+<meta property="og:description" content="Live word and character count, reading level, platform limits and a resume-to-job-ad comparison. Everything runs in your browser.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/word-counter/">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/word-counter/assets/img/og-text-studio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Word Counter — words, characters and reading level">
+<meta name="twitter:description" content="Paste text and see the count, the reading level, the platform limits and the keywords a job ad repeats. Nothing is uploaded.">
+<meta name="twitter:image" content="https://wlalsrb1109-ctrl.github.io/word-counter/assets/img/og-text-studio.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/counter.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Text Studio — free word counter and readability checker",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "url": "https://wlalsrb1109-ctrl.github.io/word-counter/",
+  "description": "A free browser-based word counter: live word and character counts, sentences, paragraphs, reading time, Flesch reading ease and grade level, platform character limits, writing issues, and a comparison of a resume's vocabulary with a job ad. Text is processed on the visitor's device and is never uploaded.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Live word, character, sentence and paragraph counts",
+    "Reading time and speaking time",
+    "Flesch reading ease, Flesch-Kincaid grade and Gunning Fog",
+    "Character limits for X, Instagram, LinkedIn, YouTube, SEO titles, ads and SMS",
+    "Mechanical checks: double spaces, repeated words, filler, passive voice, long sentences",
+    "Most-used words with density",
+    "Resume and job-ad keyword comparison",
+    "No upload, no account, no limit on length"
+  ],
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript. Works in current Chrome, Edge, Firefox and Safari."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many words is 1,000 characters?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In English prose, 1,000 characters is roughly 150 to 170 words, because the average English word is about five characters plus a space. The exact number depends on the text: this page counts the real words rather than estimating, so paste the text and the count is whatever it is. The reverse estimate people use is 500 words per page of double-spaced A4, or about 3,000 characters per page." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a hyphenated word count as one word or two?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Here it counts as one: “well-known”, “state-of-the-art” and “COVID-19” are single words, which is how most word processors count them. A hyphen used as a dash with spaces — “the plan - which failed” — splits into separate words. Numbers count as words too, so “2026” is one word." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded to a server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The counting, readability calculations and keyword matching are JavaScript running in this tab. There is no upload endpoint and no server copy, which is why the tool is usable for a resume with your address and phone number, an unpublished draft, or a contract clause. Open your browser's network tab and you will see only the page's own files." }
+    },
+    {
+      "@type": "Question",
+      "name": "What reading level should my writing be?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For most business and web writing, a Flesch reading ease between 60 and 70 — roughly 8th to 9th grade — is the useful target. Help pages, newsletters and public notices read better at 70 to 80. A score below 50 is not wrong: a legal clause or an academic abstract is legitimately dense. The score is a warning light, not a grade to chase; long sentences move it far more than long words." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does matching a job ad's keywords get a resume past the applicant tracking system?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not by itself. An applicant tracking system parses your file, stores the fields it recognises and may rank candidates against the posting, but the ranking rules differ by employer and are usually not published. What this tool shows is vocabulary coverage: how many of the ad's most frequent meaningful terms appear in your text, and which are missing. Use it to catch a real gap — the ad says “Kubernetes” five times and your resume says “container orchestration” — not to stuff a list of words into a sentence." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is reading time calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "At 225 words per minute, the average for an adult reading English prose silently. Speaking time uses 130 words per minute, a calm presentation pace. Both are estimates: a technical document slows the reader down, and a script read aloud runs faster than a speech." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the character count differ from what X or Instagram shows?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because platforms do not count characters the same way. X gives most Latin characters a weight of 1 but counts Chinese, Japanese and Korean characters as 2, and links as 23, so its counter can be lower or higher than a plain count. Instagram and LinkedIn count characters, spaces included. The limits here are plain character counts — treat them as the shape of the limit, not the platform's exact meter." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it really free, and what is the catch?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is free with no account, no length limit and nothing to install. The site is supported by advertising, and because the work happens on your device there are no server costs to pass on. There is no paid tier and no watermark on a downloaded text file." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "All free tools", "item": "https://wlalsrb1109-ctrl.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Text Studio — word counter", "item": "https://wlalsrb1109-ctrl.github.io/word-counter/" }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#tool">Skip to the tool</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">TS</span>
+      <span>Text Studio</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page" class="nav-hide">Word counter</a>
+      <a href="guide.html" class="nav-hide">How to</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/" class="nav-hide" rel="noopener">PDF Studio</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="tool">
+  <section class="hero hero-tight">
+    <div class="wrap">
+      <p class="eyebrow">Free · No sign-up · Your text never leaves this device</p>
+      <h1>Count the words. Check the reading level.<br>See what the job ad is asking for.</h1>
+      <p class="lede">Paste anything — an essay, a cover letter, a post, a contract clause — and the numbers appear as you type: words, characters, sentences, reading time, reading level and the character limits that actually apply. Then paste a job ad underneath to see which of its words your resume is missing.</p>
+      <ul class="trust-row">
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M7 8.5V6.5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.8"/></svg>No upload, no server copy</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Counts as you type</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No account, no limit</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Works offline once loaded</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tool-shell" aria-label="Word counter">
+    <div class="wrap">
+      <div class="ad-slot" data-ad-slot="top"><span class="ad-label">Advertisement</span></div>
+
+      <div class="card editor-card">
+        <div class="editor-bar">
+          <span class="bar-label">Your text</span>
+          <button type="button" class="btn btn-outline" id="pasteBtn">Paste</button>
+          <button type="button" class="btn btn-ghost" id="sampleBtn">Try a sample</button>
+          <button type="button" class="btn btn-ghost" id="copyBtn" disabled>Copy text</button>
+          <button type="button" class="btn btn-ghost" id="reportBtn" disabled>Copy report</button>
+          <button type="button" class="btn btn-ghost" id="downloadBtn" disabled>Download .txt</button>
+          <button type="button" class="btn btn-ghost btn-danger" id="clearBtn" disabled>Clear</button>
+        </div>
+        <label class="visually-hidden" for="text">Text to analyse</label>
+        <textarea id="text" class="writing-area" spellcheck="true" autocomplete="off" placeholder="Paste an essay, a cover letter, a post, or a job ad here. Nothing you type is sent anywhere."></textarea>
+        <div class="editor-foot">
+          <span id="textStatus">Empty</span>
+          <span aria-hidden="true">·</span>
+          <span>Words are counted as you type</span>
+          <label class="remember"><input type="checkbox" id="rememberDraft"> Keep this draft in this browser</label>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <span class="k-label">Words</span>
+          <span class="k-value" id="kpiWords">0</span>
+          <span class="k-sub" id="kpiWordsSub">nothing yet</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="k-label">Characters</span>
+          <span class="k-value" id="kpiChars">0</span>
+          <span class="k-sub" id="kpiCharsSub">nothing yet</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="k-label">Sentences</span>
+          <span class="k-value" id="kpiSentences">0</span>
+          <span class="k-sub" id="kpiSentencesSub">nothing yet</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="k-label">Reading level</span>
+          <span class="k-value is-text" id="kpiLevel">—</span>
+          <span class="k-sub" id="kpiLevelSub">nothing yet</span>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="card panel">
+          <div class="panel-head">
+            <h2>Counting details</h2>
+            <p class="panel-note">live</p>
+          </div>
+          <table class="count-table">
+            <tbody>
+              <tr><td>Words</td><td id="cWords">0</td></tr>
+              <tr><td>Characters, spaces included</td><td id="cChars">0</td></tr>
+              <tr><td>Characters, spaces excluded</td><td id="cCharsNoSpace">0</td></tr>
+              <tr><td>Sentences</td><td id="cSentences">0</td></tr>
+              <tr><td>Paragraphs</td><td id="cParagraphs">0</td></tr>
+              <tr><td>Lines with text</td><td id="cLines">0</td></tr>
+              <tr><td>Different words</td><td id="cUnique">0</td></tr>
+              <tr><td>Average word length</td><td id="cAvgLen">—</td></tr>
+              <tr><td>Longest word</td><td id="cLongest" class="word-cell">—</td></tr>
+              <tr><td>Reading time <span class="unit">225 wpm</span></td><td id="cReadTime">—</td></tr>
+              <tr><td>Speaking time <span class="unit">130 wpm</span></td><td id="cSpeakTime">—</td></tr>
+              <tr><td>Words of 7+ letters</td><td id="cLongWords">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card panel">
+          <div class="panel-head">
+            <h2>Reading level</h2>
+            <p class="panel-note">English text only</p>
+          </div>
+          <div class="ease-figure">
+            <span class="ease-score" id="readScore">—</span>
+            <span class="ease-scale">Flesch reading ease</span>
+          </div>
+          <p class="read-level" id="readLevel">Waiting for English text</p>
+          <div class="ease-track" id="easeBar" role="meter" aria-label="Flesch reading ease" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <i class="ease-fill" id="easeFill"></i>
+          </div>
+          <div class="ease-ticks"><span>0 hard</span><span>50</span><span>60</span><span>100 easy</span></div>
+          <table class="read-table">
+            <tbody>
+              <tr><td>Flesch-Kincaid grade</td><td id="readGrade">—</td></tr>
+              <tr><td>Gunning Fog index</td><td id="readFog">—</td></tr>
+              <tr><td>Average sentence</td><td id="readAvg">—</td></tr>
+              <tr><td>Sentences over 30 words</td><td id="readLong">—</td></tr>
+            </tbody>
+          </table>
+          <p class="read-note" id="readNote">The reading level is calculated from English syllables and sentence length, so it needs at least 20 words of English.</p>
+        </div>
+
+        <div class="card panel">
+          <div class="panel-head">
+            <h2>Character limits</h2>
+            <p class="panel-note">this text</p>
+          </div>
+          <div id="limitList"></div>
+          <p class="mini-hint">Plain character counts, spaces included. Platforms can count differently — X weights CJK characters as 2 and counts every link as 23.</p>
+        </div>
+
+        <div class="card panel">
+          <div class="panel-head">
+            <h2>Most used words</h2>
+            <label class="freq-toggle"><input type="checkbox" id="freqCommon"> include common words</label>
+          </div>
+          <div id="freqList"></div>
+          <p class="mini-hint" id="freqNote"></p>
+        </div>
+
+        <div class="card panel panel-wide">
+          <div class="panel-head">
+            <h2>Things to look at</h2>
+            <p class="panel-note" id="issueSummary">Paste your text to check it.</p>
+          </div>
+          <div id="issueList"></div>
+          <p class="mini-hint">Mechanical checks only. They find typos and habits, not whether the writing is any good.</p>
+        </div>
+      </div>
+
+      <!-- Resume match -->
+      <div class="card panel match-card" id="match">
+        <div class="panel-head">
+          <h2>Resume and job ad</h2>
+          <button type="button" class="help-toggle" id="matchHelpBtn" aria-expanded="false" aria-controls="matchHelp">How this works</button>
+        </div>
+        <div class="match-inner">
+          <div>
+            <div class="match-job-label">
+              <label for="jobText">Paste the job ad</label>
+              <span class="hint">15 words or more</span>
+            </div>
+            <textarea id="jobText" class="job-area" spellcheck="false" placeholder="Paste the whole posting — responsibilities, requirements, the lot. Nothing is uploaded."></textarea>
+            <p class="mini-hint">Your text above is the resume side. This is compared with it word by word.</p>
+            <p><button type="button" class="btn btn-ghost btn-sm" id="clearJobBtn">Clear the job ad</button></p>
+          </div>
+          <div class="match-side">
+            <div class="match-score-row">
+              <div>
+                <p class="match-score" id="matchScore">—</p>
+                <p class="match-score-sub" id="matchScoreSub">paste a job ad to compare</p>
+              </div>
+              <div class="match-weight">weighted<b id="matchWeighted">—</b></div>
+            </div>
+            <div class="match-track"><i id="matchBarFill" class="match-fill"></i></div>
+            <p class="match-note" id="matchNote">Paste a job ad on the left. Your text above is compared with it, word by word, in this browser.</p>
+            <div class="kw-cloud" id="matchChips"></div>
+            <div class="match-list" id="matchList"></div>
+            <div class="match-help" id="matchHelp" hidden>
+              <ol>
+                <li>The ad is reduced to its 25 most frequent meaningful words, ignoring “the”, “and”, “with” and the like.</li>
+                <li>Each of those words is looked up in your text, allowing a plural (“reports” for “report”).</li>
+                <li>Coverage is how many of the 25 appear at least once. Weighted gives words the ad repeats more value.</li>
+                <li>Missing words are a prompt to check, not a list to paste. If the ad says “SQL” and your work never touched a database, leaving it out is the honest answer.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ad-slot" data-ad-slot="bottom"><span class="ad-label">Advertisement</span></div>
+    </div>
+  </section>
+
+  <!-- ================= CONTENT ================= -->
+  <section class="section" style="padding-top:.4rem">
+    <div class="wrap">
+      <div class="two-col">
+        <div class="prose">
+          <h2>How to use it</h2>
+          <ol>
+            <li><strong>Paste or type.</strong> The numbers update a fraction of a second after you stop typing. There is no button to press.</li>
+            <li><strong>Read the four numbers first.</strong> Words, characters, sentences and reading level are what most limits are written in.</li>
+            <li><strong>Scroll the panels.</strong> The limits panel shows what fits in an X post, a meta description or an SMS; the issues panel is the proofreading pass; the last panel compares your resume with a job ad.</li>
+            <li><strong>Take the report.</strong> <em>Copy report</em> puts every number on the clipboard as plain text — useful for a writing log or a client note.</li>
+          </ol>
+
+          <h2>What counts as a word here</h2>
+          <p>Word counters disagree, so this one states its rules. A word is a run of letters and digits. An apostrophe or a hyphen inside that run keeps it one word, so <code>don't</code>, <code>well-known</code> and <code>COVID-19</code> each count once. Numbers count, so <code>2026</code> is a word. A hyphen used as a dash with spaces around it separates words.</p>
+          <p>Chinese and Japanese are written without spaces, so each Han, Hiragana or Katakana character counts as one word — the convention used for those languages. Korean is written with spaces, so each Hangul word counts once. A token that mixes scripts counts once. A URL counts as one word however long it is.</p>
+
+          <h2>Reading level, without the mystique</h2>
+          <p>The score above the panel is the Flesch reading ease: sentence length and syllables per word, weighted so that long sentences cost the most. 60–70 is the usual target for business writing. A low score is not a failure — a lease clause is meant to be read slowly — but a low score on a homepage usually means the sentences are too long rather than the words too hard.</p>
+          <p>Grade level and Gunning Fog say the same thing in school years. They are useful for comparing two drafts of the same document, and nearly useless for comparing a novel with a safety notice.</p>
+        </div>
+
+        <div>
+          <div class="card card-pad" style="margin-bottom:1rem">
+            <h2 style="font-size:1.05rem">Limits worth memorising</h2>
+            <table class="num-table">
+              <thead><tr><th>Where</th><th>Characters</th></tr></thead>
+              <tbody>
+                <tr><td>X / Twitter post</td><td>280</td></tr>
+                <tr><td>Meta title</td><td>60</td></tr>
+                <tr><td>Meta description</td><td>155</td></tr>
+                <tr><td>Google Ads headline</td><td>30</td></tr>
+                <tr><td>Instagram bio</td><td>150</td></tr>
+                <tr><td>LinkedIn headline</td><td>220</td></tr>
+                <tr><td>YouTube title</td><td>100</td></tr>
+                <tr><td>SMS, one segment</td><td>160</td></tr>
+              </tbody>
+            </table>
+            <p class="hint" style="margin-top:.6rem">The panel above tracks all fourteen limits against the text you pasted.</p>
+          </div>
+          <div class="card card-pad">
+            <h2 style="font-size:1.05rem">Good to know</h2>
+            <ul style="margin-bottom:0;font-size:.93rem;color:var(--ink-2)">
+              <li><strong>Nothing is stored</strong> unless you tick “keep this draft”. Even then it stays in this browser's local storage, not on a server.</li>
+              <li><strong>Emoji count as one character</strong>, because the count uses Unicode code points rather than bytes.</li>
+              <li><strong>Abbreviations are protected</strong> when sentences are counted: “Dr. Smith” does not end a sentence.</li>
+              <li><strong>The keyword match only sees words.</strong> It cannot read a portfolio or judge whether you can do the job.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap-narrow">
+      <h2>Frequently asked questions</h2>
+      <details class="faq" open>
+        <summary>How many words is 1,000 characters?</summary>
+        <p>In English prose, roughly 150 to 170 words, because the average word is about five characters plus a space. The exact number depends on the text — this page counts real words rather than estimating. The other rule of thumb, 500 words per double-spaced page, is about 3,000 characters.</p>
+      </details>
+      <details class="faq">
+        <summary>Does a hyphenated word count as one word or two?</summary>
+        <p>One: “well-known”, “state-of-the-art” and “COVID-19” are single words here, which is how most word processors count them. A hyphen used as a dash with spaces — “the plan - which failed” — splits into separate words. Numbers count as words too.</p>
+      </details>
+      <details class="faq">
+        <summary>Is my text uploaded to a server?</summary>
+        <p>No. Counting, readability and keyword matching are JavaScript in this tab. There is no upload endpoint and no server copy, which is why the tool is usable for a resume with your address on it, an unpublished draft or a contract clause. Open the browser's network tab and you will see only the page's own files.</p>
+      </details>
+      <details class="faq">
+        <summary>What reading level should my writing be?</summary>
+        <p>For business and web writing, a Flesch score of 60 to 70 — about 8th to 9th grade — is the useful target. Help pages and newsletters read better at 70 to 80. Below 50 is not automatically wrong: a legal clause is legitimately dense. Long sentences move the score far more than long words.</p>
+      </details>
+      <details class="faq">
+        <summary>Does matching a job ad's keywords get a resume past the applicant tracking system?</summary>
+        <p>Not by itself. An ATS parses the file, stores the fields it recognises and may rank candidates against the posting, but the rules differ by employer and are usually unpublished. This tool shows vocabulary coverage: which of the ad's frequent terms appear in your text and which do not. Use it to catch a real gap — the ad says “Kubernetes” five times and your resume says “container orchestration” — not to stuff a list of words into a sentence.</p>
+      </details>
+      <details class="faq">
+        <summary>How is reading time calculated?</summary>
+        <p>At 225 words per minute, the average for an adult reading English prose silently. Speaking time uses 130 words per minute, a calm presentation pace. Both are estimates: technical material slows the reader, and a script read aloud runs faster than a speech.</p>
+      </details>
+      <details class="faq">
+        <summary>Why does the character count differ from what X or Instagram shows?</summary>
+        <p>Platforms count differently. X weights most Latin characters as 1 but counts Chinese, Japanese and Korean characters as 2, and every link as 23, so its counter can sit above or below a plain count. Instagram and LinkedIn count characters including spaces. Treat the limits here as the shape of the limit, not the platform's exact meter.</p>
+      </details>
+      <details class="faq">
+        <summary>Is it really free, and what is the catch?</summary>
+        <p>Free, with no account, no length limit and nothing to install. The site is supported by advertising, and because the work happens on your device there are no server costs to pass on. There is no paid tier and no watermark on the downloaded text file.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="kit-grid">
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">
+          <span class="kit-tag">Sister tool · free</span>
+          <h3>PDF Studio</h3>
+          <p>Merge, split and reorder PDF pages, or turn photos into one PDF — without uploading the file.</p>
+        </a>
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/image-toolkit/">
+          <span class="kit-tag">Sister tool · free</span>
+          <h3>Image Toolkit</h3>
+          <p>Compress, resize and convert photos in bulk, including HEIC from an iPhone.</p>
+        </a>
+        <a class="kit-card" href="guide.html">
+          <span class="kit-tag">Guide</span>
+          <h3>Counting words the way platforms count them</h3>
+          <p>The limits that matter, what a reading score really measures, and how to use a job ad without gaming it.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.6rem">
+          <span class="brand-mark" aria-hidden="true">TS</span>
+          <span>Text Studio</span>
+        </a>
+        <p style="max-width:34ch">Free browser tools that keep your words on your device. No accounts, no uploads, no watermarks.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">Word counter</a></li>
+          <li><a href="index.html#match">Resume match</a></li>
+          <li><a href="index.html">Reading level</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">PDF Studio</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="guide.html">How to count words</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Text Studio. Built for anyone with a word limit and no patience.</span>
+      <span>Your text never leaves this browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/text-core.js" defer></script>
+<script src="assets/js/text-app.js" defer></script>
+</body>
+</html>
