@@ -20,8 +20,7 @@
     view: 'text',
     baseName: 'data',
     last: null,
-    lastDetected: '',
-    fileName: ''
+    lastDetected: ''
   };
 
   var timer = null;
@@ -176,11 +175,9 @@
     paintOutput(result);
     paintIoMeta(result);
 
-    var status = detected === 'empty' ? 'Empty' : 'Ready';
     setText($('sourceStatus'), detected === 'empty'
       ? 'Empty'
-      : (detected === 'json' ? 'JSON' : 'CSV') + ' · ' + Core.formatBytes(Core.utf8Length(text)) + ' · ' + status);
-    void meta;
+      : (detected === 'json' ? 'JSON' : 'CSV') + ' · ' + Core.formatBytes(Core.utf8Length(text)) + ' ready');
   }
 
   function paintKpis(result) {
