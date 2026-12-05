@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Data Bench — free browser tools that stay local</title>
+<meta name="description" content="Why Data Bench exists: a JSON and CSV converter that runs entirely in the browser, states its rules, and never uploads the file you paste.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/data-toolkit/about.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Data Bench">
+<meta property="og:title" content="About Data Bench">
+<meta property="og:description" content="A browser-only JSON and CSV converter that states its rules and never uploads your file.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/data-toolkit/about.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/data-toolkit/assets/img/og-data-bench.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About Data Bench",
+  "url": "https://wlalsrb1109-ctrl.github.io/data-toolkit/about.html",
+  "isPartOf": { "@type": "WebSite", "name": "Data Bench", "url": "https://wlalsrb1109-ctrl.github.io/data-toolkit/" },
+  "inLanguage": "en"
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">DB</span>
+      <span>Data Bench</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nav-hide">Converter</a>
+      <a href="guide.html" class="nav-hide">How to</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/word-counter/" class="nav-hide" rel="noopener">Text Studio</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/" class="nav-hide" rel="noopener">PDF Studio</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section">
+    <div class="wrap-narrow legal prose">
+      <h1 style="font-size:2rem">About Data Bench</h1>
+      <p class="lede">A converter you can hand a customer export to without wondering where it went.</p>
+
+      <p>Converting JSON to CSV sounds like a solved problem, and it is — until a file has a nested address, a zip code with a leading zero, a note with a comma in it, or one object that is missing a key. Then the tool you found either drops a column silently or produces a file that opens as a single column in Excel.</p>
+      <p>Data Bench is a small answer to that. It is one page of HTML, CSS and JavaScript, with no build step, no framework and no server. All of the conversion code is in <code>data-core.js</code>, which is plain functions over strings so it can be tested outside a page.</p>
+
+      <h2>What it promises</h2>
+      <ul>
+        <li><strong>Nothing is uploaded.</strong> There is no endpoint to upload to. The file you drop is read with the browser's own File API, in the tab.</li>
+        <li><strong>The rules are stated.</strong> Nested objects are flattened with dots, arrays stay as text, types are decided per column. If a decision changes your data, the notes panel says so.</li>
+        <li><strong>An error is located.</strong> A broken file gets a line, a column and the offending text — not a shrug.</li>
+        <li><strong>No account, no limit beyond memory.</strong> 4 MB in, 8 MB out, because the data lives in the tab. Advertising pays for the hosting.</li>
+      </ul>
+
+      <h2>What it does not do</h2>
+      <ul>
+        <li>It does not split an array into extra rows. That would change the shape of the file, and it should be an explicit choice, not a side effect.</li>
+        <li>It does not add a byte-order mark that some versions of Excel like and most parsers dislike.</li>
+        <li>It does not sanitise spreadsheet formulas. If a cell starts with <code>=</code>, it stays that way — see the <a href="guide.html">guide</a> for why that matters with untrusted text.</li>
+        <li>It does not store your data. The optional draft is written to this browser's local storage only when you tick the box.</li>
+      </ul>
+
+      <h2>The other tools</h2>
+      <p>Data Bench is part of a small set of browser-only tools: <a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">PDF Studio</a> for merging and splitting PDFs, <a href="https://wlalsrb1109-ctrl.github.io/image-toolkit/">Image Toolkit</a> for compressing and converting photos, <a href="https://wlalsrb1109-ctrl.github.io/word-counter/">Text Studio</a> for word counts and reading levels, and the freelance paperwork kits for invoices, quotes and contracts. They share one rule: the file stays on your device.</p>
+
+      <h2>Contact</h2>
+      <p>The source is public at <a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io</a>. A bug report, a file that converts wrongly, or a rule you disagree with can go to the <a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io/issues/new" rel="noopener">issue tracker</a> — that is the support channel, and it is read.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.6rem">
+          <span class="brand-mark" aria-hidden="true">DB</span>
+          <span>Data Bench</span>
+        </a>
+        <p style="max-width:34ch">Free browser tools that keep your data on your device. No accounts, no uploads, no watermarks.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">JSON ↔ CSV converter</a></li>
+          <li><a href="index.html#faq">Questions</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/word-counter/">Text Studio</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">PDF Studio</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="guide.html">How to convert</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Data Bench. Built for anyone who has pasted a JSON file into a spreadsheet.</span>
+      <span>Your data never leaves this browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

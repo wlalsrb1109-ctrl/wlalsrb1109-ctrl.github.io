@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON to CSV Converter &amp; CSV to JSON — Data Bench</title>
+<meta name="description" content="Convert JSON to CSV and CSV to JSON in your browser. Nested objects become dotted columns, types are inferred per column, and a broken file is reported by line and column. Free, nothing uploaded.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/data-toolkit/">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Data Bench">
+<meta property="og:title" content="JSON to CSV and CSV to JSON — free in your browser">
+<meta property="og:description" content="Paste JSON or CSV and get the other one, cleanly quoted and typed, with the exact line and column when the input is broken. Nothing is uploaded.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/data-toolkit/">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/data-toolkit/assets/img/og-data-bench.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON to CSV, CSV to JSON — Data Bench">
+<meta name="twitter:description" content="Dotted columns for nested objects, per-column type inference, RFC 4180 quoting and an error that names the line. Free and browser-only.">
+<meta name="twitter:image" content="https://wlalsrb1109-ctrl.github.io/data-toolkit/assets/img/og-data-bench.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Data Bench — JSON to CSV and CSV to JSON converter",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (web browser)",
+  "url": "https://wlalsrb1109-ctrl.github.io/data-toolkit/",
+  "description": "A free browser-based converter between JSON and CSV: arrays of objects become a table with dotted columns for nested objects, CSV is parsed by an RFC 4180 state machine, types are inferred per column, and an invalid file is reported with its line and column. Data is processed on the visitor's device and is never uploaded.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "JSON to CSV with nested objects flattened into dotted columns",
+    "CSV to JSON and JSON Lines",
+    "RFC 4180 quoting: delimiters, quotes and line breaks inside fields",
+    "Delimiter detection for comma, semicolon, tab and pipe",
+    "Type inference per column, so leading zeros and long IDs stay text",
+    "Line and column of a JSON or CSV syntax error",
+    "Table preview, copy and download, no upload"
+  ],
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript. Works in current Chrome, Edge, Firefox and Safari."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert JSON to CSV?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Paste a JSON array of objects into the box on the left and the CSV appears as you type: one row per object, one column per key, and a header row built from the union of every object's keys. Press Download to save it as a .csv file, or Copy to put the text on your clipboard. A single JSON object works too — it becomes one row." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to a nested object, like address: { city: 'Seoul' }?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The nested object is flattened: its key is joined to the parent key with a dot, so the column is address.city. Turn off “Flatten nested objects” in Options to keep the whole object as JSON text in one cell instead. Arrays are never split across rows: an array stays as JSON text inside its cell, because splitting it would change the number of rows and break the one-row-per-item rule." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do zeros disappear from a zip code or an ID?",
+      "acceptedAnswer": { "@type": "Answer", "text": "They should not — this tool decides the type of a column, not of a single cell. A column becomes numeric only if every value in it is a plain number; if one value is 01234 (a leading zero) or a 19-digit ID, the whole column stays text. A column of prices such as 1.50 does become numeric, so trailing zeros are dropped: 1.5 is the same number. If exact formatting matters, leave type inference off and every value stays as written." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it read JSON Lines (one object per line)?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Plain JSON is tried first; if that fails, the page reads the input one line at a time. A file of newline-delimited JSON values therefore converts to CSV without being wrapped in an array, and the notes panel says it was read as JSON Lines." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which delimiter does it detect in a CSV file?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It counts commas, semicolons, tabs and pipes outside quoted fields in the first 20,000 characters and picks the one that produces the most consistent number of fields per line. If the guess is wrong, choose the delimiter yourself in Options; the parser then uses that character and quotes any field that contains it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data uploaded to a server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Parsing, converting, error reporting and file download all run as JavaScript in this tab. There is no upload endpoint and no server copy, which is why the tool is usable for a customer export with names and addresses or an API response with a token in it. Open the browser's network tab and you will see only the page's own files." }
+    },
+    {
+      "@type": "Question",
+      "name": "How large a file can it handle?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The editor refuses input over 4 MB and a result over 8 MB, because everything is held in the tab's memory. That is usually tens of thousands of rows. For anything larger, split the file first — or convert it with a command-line tool such as jq or csvkit, which do not need a browser." }
+    },
+    {
+      "@type": "Question",
+      "name": "Will Excel open the CSV correctly?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The file is written as UTF-8 with CRLF line breaks and RFC 4180 quoting, which Excel, Numbers, Google Sheets and LibreOffice read. Excel does not always detect UTF-8 from a plain .csv, so accented and non-Latin text can look wrong; importing through Data → From Text/CSV and choosing UTF-8 fixes it. A cell beginning with = or + is still a formula to Excel: this tool does not rewrite your values." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "All free tools", "item": "https://wlalsrb1109-ctrl.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Data Bench — JSON and CSV converter", "item": "https://wlalsrb1109-ctrl.github.io/data-toolkit/" }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#tool">Skip to the tool</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">DB</span>
+      <span>Data Bench</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page" class="nav-hide">Converter</a>
+      <a href="guide.html" class="nav-hide">How to</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/word-counter/" class="nav-hide" rel="noopener">Text Studio</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/" class="nav-hide" rel="noopener">PDF Studio</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="tool">
+  <section class="hero hero-tight">
+    <div class="wrap">
+      <p class="eyebrow">Free · No sign-up · Your data never leaves this device</p>
+      <h1>JSON to CSV, and CSV to JSON,<br>without the upload.</h1>
+      <p class="lede">Paste an API response, a database export or a spreadsheet, and the other format appears as you type. Nested objects become dotted columns, CSV quoting follows RFC 4180, and a broken file is reported at the exact line and column instead of “unexpected token”.</p>
+      <ul class="trust-row">
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M7 8.5V6.5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.8"/></svg>No upload, no server copy</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Converts as you type</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Error at line and column</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Works offline once loaded</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tool-shell" aria-label="JSON and CSV converter">
+    <div class="wrap">
+      <div class="ad-slot" data-ad-slot="top"><span class="ad-label">Advertisement</span></div>
+
+      <!-- ============ INPUT ============ -->
+      <div class="card pane-card">
+        <div class="pane-bar">
+          <span class="bar-label">Your data</span>
+          <button type="button" class="btn btn-outline" id="pasteBtn">Paste</button>
+          <button type="button" class="btn btn-ghost" id="sampleJsonBtn">JSON sample</button>
+          <button type="button" class="btn btn-ghost" id="sampleCsvBtn">CSV sample</button>
+          <button type="button" class="btn btn-ghost" id="fileBtn">Open a file</button>
+          <button type="button" class="btn btn-ghost btn-danger" id="clearBtn" disabled>Clear</button>
+          <input type="file" id="fileInput" accept=".json,.csv,.tsv,.txt,.jsonl,.ndjson,application/json,text/csv,text/plain" hidden>
+        </div>
+        <label class="visually-hidden" for="source">JSON or CSV to convert</label>
+        <textarea id="source" class="data-area" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Paste JSON like [{&quot;id&quot;:1,&quot;name&quot;:&quot;Ada&quot;}] or CSV with a header row. You can also drop a file here."></textarea>
+        <div class="pane-foot">
+          <span id="sourceStatus">Empty</span>
+          <span aria-hidden="true">·</span>
+          <span>Read in this tab; nothing is sent anywhere</span>
+          <label class="remember"><input type="checkbox" id="rememberDraft"> Keep this draft in this browser</label>
+        </div>
+      </div>
+
+      <!-- ============ FROM / TO ============ -->
+      <div class="card convert-bar">
+        <div class="io-pair">
+          <span class="io-badge">
+            <span class="io-label">From</span>
+            <b id="fromName">—</b>
+            <span class="io-kind" id="fromKind">waiting for input</span>
+          </span>
+          <button type="button" class="btn-swap" id="swapBtn" title="Make the result the new input" aria-label="Swap: make the result the new input">⇄</button>
+          <span class="io-badge">
+            <span class="io-label">To</span>
+            <label class="visually-hidden" for="toSelect">Output format</label>
+            <select id="toSelect" class="select">
+              <option value="csv">CSV, comma</option>
+              <option value="tsv">CSV, tab</option>
+              <option value="json">JSON, pretty</option>
+              <option value="jsonl">JSON Lines</option>
+              <option value="min">JSON, minified</option>
+            </select>
+          </span>
+        </div>
+
+        <details class="options" id="optionsPanel">
+          <summary>Options</summary>
+          <div class="options-body">
+            <label class="option-row" id="delimiterField">Delimiter
+              <select id="delimiterSelect">
+                <option value="auto">Detect</option>
+                <option value=",">Comma</option>
+                <option value="&#9;">Tab</option>
+                <option value=";">Semicolon</option>
+                <option value="|">Pipe</option>
+              </select>
+            </label>
+            <label class="option-row" id="indentField">Indent
+              <select id="indentSelect">
+                <option value="2">2 spaces</option>
+                <option value="4">4 spaces</option>
+                <option value="tab">Tab</option>
+              </select>
+            </label>
+            <label class="option-check" id="flattenField"><input type="checkbox" id="flattenChk" checked><span>Flatten nested objects<small>address.city becomes a column of its own</small></span></label>
+            <label class="option-check" id="sortKeysField"><input type="checkbox" id="sortKeysChk"><span>Sort keys<small>Alphabetical columns and JSON keys</small></span></label>
+            <label class="option-check" id="inferField"><input type="checkbox" id="inferChk" checked><span>Infer numbers and booleans<small>Decided per column, never per cell</small></span></label>
+            <label class="option-check" id="headerField"><input type="checkbox" id="headerChk" checked><span>The first row is a header<small>Its names become the JSON keys</small></span></label>
+            <label class="option-check" id="quoteAllField"><input type="checkbox" id="quoteAllChk"><span>Quote every CSV field<small>Verbose, but some importers prefer it</small></span></label>
+            <p class="options-hint">Options apply to the direction shown. The result updates the moment one changes.</p>
+          </div>
+        </details>
+
+        <p class="io-meta" id="ioMeta">Paste JSON or CSV above — the result appears as you type.</p>
+      </div>
+
+      <!-- ============ NUMBERS ============ -->
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <span class="k-label">Rows</span>
+          <span class="k-value" id="kpiRows">—</span>
+          <span class="k-sub" id="kpiRowsSub">nothing yet</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="k-label">Columns</span>
+          <span class="k-value" id="kpiColumns">—</span>
+          <span class="k-sub" id="kpiColumnsSub">nothing yet</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="k-label">Output</span>
+          <span class="k-value" id="kpiBytes">—</span>
+          <span class="k-sub" id="kpiBytesSub">nothing yet</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="k-label">Lines</span>
+          <span class="k-value" id="kpiLines">—</span>
+          <span class="k-sub" id="kpiLinesSub">nothing yet</span>
+        </div>
+      </div>
+
+      <!-- ============ OUTPUT ============ -->
+      <div class="card output-card">
+        <div class="pane-bar">
+          <span class="bar-label">Result</span>
+          <div class="view-toggle" role="group" aria-label="Result view">
+            <button type="button" id="textViewBtn" class="is-on" aria-pressed="true">Text</button>
+            <button type="button" id="tableViewBtn" aria-pressed="false" disabled>Table</button>
+          </div>
+          <button type="button" class="btn btn-outline" id="copyBtn" disabled>Copy</button>
+          <button type="button" class="btn btn-primary" id="downloadBtn" disabled>Download</button>
+        </div>
+        <div class="error-box" id="errorBox" role="alert" hidden>
+          <p class="error-title" id="errorTitle">Not converted</p>
+          <pre class="error-code" id="errorCode"></pre>
+          <p class="error-hint" id="errorHint"></p>
+        </div>
+        <pre class="output-pre is-empty" id="outputText" tabindex="0" aria-live="polite" aria-label="Converted result" data-placeholder="The converted data appears here."></pre>
+        <div class="table-wrap" id="outputTableWrap" hidden>
+          <table id="outputTable" aria-label="Converted result, first rows"></table>
+        </div>
+        <div class="pane-foot">
+          <span id="outputStatus">Waiting for input</span>
+          <span class="foot-right" id="outputNote"></span>
+        </div>
+      </div>
+
+      <!-- ============ PANELS ============ -->
+      <div class="panel-grid">
+        <div class="card panel">
+          <div class="panel-head">
+            <h2>What was read</h2>
+            <p class="panel-note">input side</p>
+          </div>
+          <table class="read-table">
+            <tbody id="readTableBody"></tbody>
+          </table>
+        </div>
+        <div class="card panel">
+          <div class="panel-head">
+            <h2>Conversion notes</h2>
+            <p class="panel-note">what changed</p>
+          </div>
+          <ul class="notes-list" id="notesList"></ul>
+        </div>
+      </div>
+
+      <div class="ad-slot" data-ad-slot="bottom"><span class="ad-label">Advertisement</span></div>
+    </div>
+  </section>
+
+  <!-- ================= CONTENT ================= -->
+  <section class="section" style="padding-top:.4rem">
+    <div class="wrap">
+      <div class="two-col">
+        <div class="prose">
+          <h2>How to use it</h2>
+          <ol>
+            <li><strong>Paste, drop or open a file.</strong> JSON, CSV, TSV and JSON Lines are recognised from the first character. A file dropped on the box is read locally by the browser.</li>
+            <li><strong>Check the direction.</strong> The badge on the left says what was detected; the menu on the right says what you will get. The ⇄ button makes the result the new input, which is how you round-trip a table through JSON and back.</li>
+            <li><strong>Look at the notes.</strong> They name what was flattened, which columns stayed text, and whether the delimiter was detected. Nothing is changed silently.</li>
+            <li><strong>Download or copy.</strong> The file is written UTF-8 with CRLF line breaks, named after the file you opened.</li>
+          </ol>
+
+          <h2>What a conversion actually does</h2>
+          <p>JSON is a tree and CSV is a rectangle, so the conversion is a series of decisions. Here is what this page decides, and why.</p>
+          <p><strong>One row per item.</strong> A JSON array of objects becomes a table with one row per object. The header is the union of every object's keys, in the order they are first seen, so an object that is missing a key leaves an empty cell rather than shifting the row.</p>
+          <p><strong>Objects are flattened, arrays are not.</strong> With flattening on, <code>{"address":{"city":"Seoul"}}</code> becomes the column <code>address.city</code>. An array — <code>{"tags":["a","b"]}</code> — stays as JSON text in one cell. Splitting it into rows would break the rule that a row is an item; splitting it into columns would create a different number of columns per row.</p>
+          <p><strong>Quoting follows RFC 4180.</strong> A field is quoted when it contains the delimiter, a double quote, a line break, or leading or trailing spaces, and a quote inside is doubled. That is why <code>Chen, Mira</code> survives as one field and a note spanning two lines stays in one cell.</p>
+
+          <h2>Small example</h2>
+<pre>[
+  {"id": 1, "name": "Ada", "address": {"city": "Seoul"}},
+  {"id": 2, "name": "Chen, Mira", "note": "line one\nline two"}
+]</pre>
+          <p>becomes</p>
+<pre>id,name,address.city,note
+1,Ada,Seoul,
+2,"Chen, Mira",,"line one
+line two"</pre>
+          <p>The second row has no <code>address.city</code>, so the cell before the note is empty — the note stays in its own column instead of sliding left.</p>
+        </div>
+
+        <div>
+          <div class="card card-pad" style="margin-bottom:1rem">
+            <h2 style="font-size:1.05rem">What stays as written</h2>
+            <table class="num-table">
+              <thead><tr><th>Value</th><th>Comes back as</th></tr></thead>
+              <tbody>
+                <tr><td>01234</td><td>text</td></tr>
+                <tr><td>1.50</td><td>number 1.5</td></tr>
+                <tr><td>12345678901234567890</td><td>text</td></tr>
+                <tr><td>true / false</td><td>boolean</td></tr>
+                <tr><td>(empty)</td><td>"" or null</td></tr>
+                <tr><td>2026-12-05</td><td>text</td></tr>
+              </tbody>
+            </table>
+            <p class="hint" style="margin-top:.6rem">A column is typed as a whole. One zip code with a leading zero keeps the whole column as text.</p>
+          </div>
+          <div class="card card-pad">
+            <h2 style="font-size:1.05rem">Good to know</h2>
+            <ul style="margin-bottom:0;font-size:.93rem;color:var(--ink-2)">
+              <li><strong>An error names the line.</strong> A trailing comma, a single quote or an unclosed brace is reported where it happens, with the offending line underneath.</li>
+              <li><strong>JSON Lines works.</strong> One object per line, no array wrapper — common in logs and exports — is read automatically.</li>
+              <li><strong>4 MB of input</strong> is the limit, because the data lives in this tab's memory.</li>
+              <li><strong>Excel formulas.</strong> A value starting with <code>=</code> is still a formula to a spreadsheet; this tool does not strip it.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap-narrow">
+      <h2>Frequently asked questions</h2>
+      <details class="faq" open>
+        <summary>How do I convert JSON to CSV?</summary>
+        <p>Paste a JSON array of objects on the left. The CSV appears as you type: one row per object, one column per key, and a header built from the union of every object's keys. Press <em>Download</em> for a .csv file or <em>Copy</em> for the text. A single object becomes a single row.</p>
+      </details>
+      <details class="faq">
+        <summary>What happens to a nested object, like address: { city: "Seoul" }?</summary>
+        <p>It is flattened, joining the keys with a dot: the column is <code>address.city</code>. Turn off “Flatten nested objects” to keep the object as JSON text in one cell instead. Arrays are never split across rows, because that would change how many rows a single item produces.</p>
+      </details>
+      <details class="faq">
+        <summary>Why do zeros disappear from a zip code or an ID?</summary>
+        <p>They should not. The type is decided for a whole column: if any value is <code>01234</code> with a leading zero, or a 19-digit number that cannot be held exactly, the entire column stays text. A column of prices does become numeric, so <code>1.50</code> comes back as <code>1.5</code> — the same number, without the formatting. Turn type inference off to keep every value exactly as written.</p>
+      </details>
+      <details class="faq">
+        <summary>Can it read JSON Lines (one object per line)?</summary>
+        <p>Yes. Plain JSON is tried first; if that fails, the input is read one line at a time. A newline-delimited export therefore converts without being wrapped in an array, and the notes panel says it was read as JSON Lines.</p>
+      </details>
+      <details class="faq">
+        <summary>Which delimiter does it detect in a CSV file?</summary>
+        <p>It counts commas, semicolons, tabs and pipes outside quoted fields in the first 20,000 characters and picks the one that gives the most consistent number of fields per line. If the guess is wrong, choose the delimiter yourself in Options.</p>
+      </details>
+      <details class="faq">
+        <summary>Is my data uploaded to a server?</summary>
+        <p>No. Parsing, converting, error reporting and the download all run as JavaScript in this tab. There is no upload endpoint and no server copy, so a customer export or an API response is safe here. The browser's network tab shows only the page's own files.</p>
+      </details>
+      <details class="faq">
+        <summary>How large a file can it handle?</summary>
+        <p>Up to 4 MB of input and 8 MB of output, because everything stays in the tab's memory — usually tens of thousands of rows. For more, split the file or use a command-line tool such as jq or csvkit.</p>
+      </details>
+      <details class="faq">
+        <summary>Will Excel open the CSV correctly?</summary>
+        <p>The result is UTF-8 with CRLF line breaks and RFC 4180 quoting, which Excel, Numbers, Google Sheets and LibreOffice read. Excel sometimes misses UTF-8 in a plain .csv, so accented and non-Latin text can look wrong; import through Data → From Text/CSV and pick UTF-8. A cell beginning with <code>=</code> is still treated as a formula by Excel.</p>
+      </details>
+      <details class="faq">
+        <summary>Is it really free?</summary>
+        <p>Free, with no account, no length limit beyond the memory cap and nothing to install. The page is supported by advertising, and because the work happens on your device there are no server costs to pass on.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="kit-grid">
+        <a class="kit-card" href="guide.html">
+          <span class="kit-tag">Guide</span>
+          <h3>JSON to CSV without losing data</h3>
+          <p>Nesting, quoting, types, encodings and the mistakes that quietly change a file.</p>
+        </a>
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/word-counter/">
+          <span class="kit-tag">Sister tool · free</span>
+          <h3>Text Studio</h3>
+          <p>Count words and characters, check a reading level and compare a resume with a job ad.</p>
+        </a>
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">
+          <span class="kit-tag">Sister tool · free</span>
+          <h3>PDF Studio</h3>
+          <p>Merge, split and reorder PDF pages, or turn photos into one PDF — without uploading the file.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.6rem">
+          <span class="brand-mark" aria-hidden="true">DB</span>
+          <span>Data Bench</span>
+        </a>
+        <p style="max-width:34ch">Free browser tools that keep your data on your device. No accounts, no uploads, no watermarks.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">JSON ↔ CSV converter</a></li>
+          <li><a href="index.html#faq">Questions</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/word-counter/">Text Studio</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">PDF Studio</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="guide.html">How to convert</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Data Bench. Built for anyone who has pasted a JSON file into a spreadsheet.</span>
+      <span>Your data never leaves this browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/data-core.js" defer></script>
+<script src="assets/js/data-app.js" defer></script>
+</body>
+</html>

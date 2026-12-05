@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON to CSV without losing data — the rules that matter</title>
+<meta name="description" content="How JSON and CSV actually map: nesting and key unions, RFC 4180 quoting, delimiters, per-column types, encodings, and the errors that quietly change a file.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/data-toolkit/guide.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Data Bench">
+<meta property="og:title" content="JSON to CSV without losing data — the rules that matter">
+<meta property="og:description" content="Nesting, key unions, quoting, delimiters, types and encodings: what a converter decides, and how to tell when it decided wrong.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/data-toolkit/guide.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/data-toolkit/assets/img/og-data-bench.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "JSON to CSV without losing data: the rules that matter",
+  "description": "Why JSON and CSV disagree, how nested objects and key unions are handled, RFC 4180 quoting, delimiter detection, per-column type inference, encoding, and the errors that quietly change a file.",
+  "author": { "@type": "Organization", "name": "Data Bench" },
+  "publisher": { "@type": "Organization", "name": "Data Bench" },
+  "mainEntityOfPage": "https://wlalsrb1109-ctrl.github.io/data-toolkit/guide.html",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "All free tools", "item": "https://wlalsrb1109-ctrl.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Data Bench — JSON and CSV converter", "item": "https://wlalsrb1109-ctrl.github.io/data-toolkit/" },
+    { "@type": "ListItem", "position": 3, "name": "Guide", "item": "https://wlalsrb1109-ctrl.github.io/data-toolkit/guide.html" }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">DB</span>
+      <span>Data Bench</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nav-hide">Converter</a>
+      <a href="guide.html" aria-current="page" class="nav-hide">How to</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/word-counter/" class="nav-hide" rel="noopener">Text Studio</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/" class="nav-hide" rel="noopener">PDF Studio</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section">
+    <div class="wrap-narrow legal prose">
+      <p class="eyebrow">Guide</p>
+      <h1 style="font-size:clamp(1.8rem,1.3rem+1.7vw,2.6rem)">JSON to CSV without losing data</h1>
+      <p class="lede">A converter is a set of decisions: which object becomes which row, what happens to a nested key, when a comma is a comma, and whether <code>01234</code> is a number. This page explains the decisions Data Bench makes, and how to notice when one of them is wrong for your file.</p>
+      <p class="muted">About 8 minutes. <a href="index.html">Open the converter</a> to try each example.</p>
+
+      <h2>1. A tree cannot become a rectangle unchanged</h2>
+      <p>JSON is a tree: values can hold objects and arrays to any depth. CSV is a rectangle: every row has the same number of fields, separated by one delimiter. A conversion therefore has to choose a projection, and every projection loses something — the only question is whether it loses something you need.</p>
+      <p>The useful default is <strong>one row per item</strong>. When the JSON is an array of objects, each object becomes a row and each key becomes a column. That matches how people read such a file: a list of orders, a list of users, a page of search results.</p>
+      <p>When the top level is a single object, it becomes a single row. When it is an array of arrays, the columns are named <code>column_1</code>, <code>column_2</code> and so on, because there are no keys to take names from. When it is an array of plain values, there is one column called <code>value</code>.</p>
+
+      <h2>2. The header is the union of every key</h2>
+      <p>Real data is uneven. The first object may have <code>phone</code> and the fourth may not; the seventh may add <code>vatNumber</code>. A converter that takes its columns from the first object alone silently drops the rest. This tool collects the union of keys across the whole array, in the order they first appear, so nothing is dropped.</p>
+      <p>The cost is empty cells. An object without <code>phone</code> leaves that column blank in its row — which is correct. The alternative, shifting the remaining values left to fill the gap, would corrupt every row after the first missing key. If you would rather see the columns alphabetically, turn on <em>Sort keys</em>.</p>
+
+      <h2>3. Nested objects: flatten, or keep as text</h2>
+      <p>Given <code>{"customer": {"name": "Ada", "country": "NG"}}</code>, flattening produces two columns, <code>customer.name</code> and <code>customer.country</code>. The dot is a convention, not a standard, but it is the one most tools, spreadsheets and BI importers assume, and it reads well in a header.</p>
+      <p>Two cautions. First, a dot in a real key now looks like nesting: if a source key is literally <code>a.b</code>, a flattened <code>a.b</code> column is ambiguous. Second, deep documents produce very long headers — decide before you convert whether you want forty columns of <code>line_items.0.sku</code> or one column of JSON.</p>
+      <p><strong>Arrays are never split.</strong> This tool keeps an array as JSON text inside its cell. Splitting <code>"tags": ["a","b"]</code> into two rows would break the one-row-per-item rule and change the row count of the file; splitting it into <code>tags.0</code>, <code>tags.1</code> columns would make the rectangle as wide as the longest array in the file. If you need one row per array element, that is a different transformation, and it should be stated explicitly rather than done quietly.</p>
+<pre>{"id": 7, "tags": ["new", "priority"]}
+
+id,tags
+7,"[""new"",""priority""]"</pre>
+
+      <h2>4. Quoting: when a comma is a comma</h2>
+      <p>RFC 4180, the closest thing CSV has to a specification, is short. Fields are separated by commas; a field may be wrapped in double quotes; a quote inside a quoted field is written twice; a quoted field may contain the separator and line breaks.</p>
+      <p>A field needs quotes when it contains the delimiter, a double quote, a carriage return or a line break — and, in practice, when it begins or ends with a space, because many importers strip those otherwise. This is why <code>Chen, Mira</code> travels as one field and a delivery note spanning two lines stays in one cell.</p>
+<pre>name,note
+"Chen, Mira","Ring twice.
+Flat 3B"</pre>
+      <p>The most common CSV corruption is not caused by quotes at all: it is caused by opening a comma-separated file in a locale where the decimal comma is the list separator. On a Korean or US system this is rare; on a German, French or Spanish system, Excel may expect semicolons. If every row lands in one column, change the delimiter to semicolon (or export again with semicolons) rather than editing by hand.</p>
+
+      <h2>5. Types are decided per column, not per cell</h2>
+      <p>CSV has no types. Everything is text, and the reader guesses. Guessing per cell produces the worst outcome: a column where <code>1</code> is a number and <code>007</code> is a string, so sorting and summing behave differently depending on the row.</p>
+      <p>Data Bench decides once per column. A column becomes numeric only if every non-empty value is a plain number that can be represented exactly. That keeps these safe:</p>
+      <ul>
+        <li><strong>Leading zeros.</strong> <code>01234</code> is a zip code or an account number, not the integer 1234. One such value keeps the whole column as text.</li>
+        <li><strong>Long identifiers.</strong> A 19-digit number cannot be held exactly by a double, so it stays text rather than ending in …000.</li>
+        <li><strong>Formatted numbers.</strong> <code>1.50</code> in a column of prices becomes <code>1.5</code>, because a numeric column means numeric values. If the written form matters, turn inference off.</li>
+        <li><strong>Dates.</strong> <code>2026-12-05</code> stays text. Converting it to a date would introduce a timezone and a format that the reader did not ask for.</li>
+        <li><strong>Booleans and nulls.</strong> A column of exactly <code>true</code> and <code>false</code> becomes booleans; a column of <code>null</code> becomes null. In a numeric or boolean column an empty cell becomes <code>null</code>; in a text column it stays an empty string.</li>
+      </ul>
+      <p>Deciding per column has a visible cost: a mixed column such as <code>1, 2, n/a</code> stays entirely text. That is the honest answer — the column really is text — but it means you may need to clean the source before the numbers behave as numbers.</p>
+
+      <h2>6. Encoding, line endings and Excel</h2>
+      <p>The output is UTF-8 without a byte-order mark, with CRLF line endings. UTF-8 handles every language and every emoji; CRLF is what RFC 4180 specifies and what Windows tools expect. macOS and Linux tools read CRLF without complaint.</p>
+      <p>Excel is the exception that needs a note. When you double-click a .csv, Excel sometimes assumes the system's legacy encoding and shows <code>Ã©</code> where <code>é</code> should be. The data is not corrupted — the reading is. Import through <em>Data → From Text/CSV</em> and choose UTF-8, or open the file in Google Sheets, which assumes UTF-8. A byte-order mark fixes Excel's guess but breaks other parsers, which is why this tool does not add one.</p>
+
+      <h2>7. When the input is broken</h2>
+      <p>A JSON error is nearly always one of five things, and the page names the line and column so you can find it:</p>
+      <ul>
+        <li><strong>A trailing comma</strong> before <code>}</code> or <code>]</code> — allowed in JavaScript, not in JSON.</li>
+        <li><strong>Single quotes</strong> instead of double quotes around a key or a string.</li>
+        <li><strong>An unquoted key</strong>, as in <code>{id: 1}</code>.</li>
+        <li><strong>A missing comma</strong> between two members, or a missing closing brace at the end.</li>
+        <li><strong>Two documents in one file</strong> — which is usually JSON Lines. That is detected and read one line at a time.</li>
+      </ul>
+      <p>On the CSV side the usual failure is a quoted field that is never closed: a note contains a double quote that was not doubled, so every following quote flips the parser's state and the rest of the file is swallowed. If the row count looks far too small, look for a stray quote.</p>
+
+      <h2>8. CSV to JSON: the reverse trip</h2>
+      <p>Going back is easier, but three details matter. The first row is treated as the header, and its names become keys; duplicate names are made unique (<code>name</code>, <code>name_2</code>) and an empty header becomes <code>column_3</code>, so no key is lost. Ragged rows are padded and extra fields get names rather than being dropped. And type inference follows the same per-column rule, so a round trip does not quietly turn a zip code into an integer.</p>
+      <p>A round trip is not lossless, and should not be sold as such: null becomes an empty cell and comes back as <code>""</code>; an array becomes JSON text and comes back as a string that contains JSON; a price written <code>1.50</code> comes back <code>1.5</code>. If you need exact fidelity, keep the JSON as the source of truth and treat CSV as a view for people who live in spreadsheets.</p>
+
+      <h2>9. One warning worth repeating</h2>
+      <p>A spreadsheet treats a cell that begins with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> as a formula. If a CSV is built from user-supplied text — a name field, a comment, a support ticket — a value like <code>=HYPERLINK("http://example.com","click")</code> becomes a live formula when someone opens the file. This is called CSV injection, and it is a real attack, not a theoretical one. This tool preserves your values as written, so sanitise untrusted text before exporting it to a spreadsheet, or open the file in an importer that treats everything as text.</p>
+      <p>The same caution applies to personal data. The conversion happens in your browser and nothing is uploaded, but the file you download is still a file: it may land in a shared drive, a chat attachment or a support ticket. Treat an export of customer rows like the customer list it is.</p>
+
+      <p style="margin-top:2rem"><a class="btn btn-primary" href="index.html">Open the converter</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.6rem">
+          <span class="brand-mark" aria-hidden="true">DB</span>
+          <span>Data Bench</span>
+        </a>
+        <p style="max-width:34ch">Free browser tools that keep your data on your device. No accounts, no uploads, no watermarks.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">JSON ↔ CSV converter</a></li>
+          <li><a href="index.html#faq">Questions</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/word-counter/">Text Studio</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">PDF Studio</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="guide.html">How to convert</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Data Bench. Built for anyone who has pasted a JSON file into a spreadsheet.</span>
+      <span>Your data never leaves this browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
