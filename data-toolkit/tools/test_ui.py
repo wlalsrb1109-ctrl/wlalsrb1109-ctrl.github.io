@@ -117,6 +117,8 @@ def main():
             ok(page.eval_on_selector("#tableViewBtn", "el => !el.disabled"), "sample: table disabled")
             ok(page.eval_on_selector("#fromName", "el => el.textContent") == "JSON",
                "sample: from badge is not JSON")
+            ok(not page.eval_on_selector("#clearBtn", "el => el.disabled"),
+               "sample: clear stayed disabled after loading a sample")
 
             # the screen agrees with the engine
             engine = page.evaluate("""() => {
@@ -188,6 +190,8 @@ def main():
             ok(page.eval_on_selector("#downloadBtn", "el => el.disabled"), "error: download is enabled")
             ok(page.eval_on_selector("#copyBtn", "el => el.disabled"), "error: copy is enabled")
             ok(text_of(page, "#kpiRows") == "—", "error: rows still shows a number")
+            ok(page.eval_on_selector("#tableViewBtn", "el => el.disabled"),
+               "error: the table view is still available after a failure")
 
             # ---- fixing it clears the error
             set_source(page, '{"a": 1}')

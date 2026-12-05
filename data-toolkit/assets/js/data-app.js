@@ -320,6 +320,7 @@
       setText($('outputStatus'), 'Waiting for input');
       setText($('outputNote'), '');
       disableOutput(true);
+      resetTableToggle();
       return;
     }
 
@@ -340,6 +341,7 @@
       setText($('outputStatus'), 'Not converted');
       setText($('outputNote'), '');
       disableOutput(true);
+      resetTableToggle();
       return;
     }
 
@@ -366,6 +368,15 @@
 
   function outputLabel(to) {
     return to === 'csv' ? 'CSV' : to === 'tsv' ? 'TSV' : to === 'jsonl' ? 'JSON Lines' : to === 'min' ? 'Minified JSON' : 'JSON';
+  }
+
+  function resetTableToggle() {
+    state.view = 'text';
+    $('tableViewBtn').disabled = true;
+    $('tableViewBtn').classList.remove('is-on');
+    $('textViewBtn').classList.add('is-on');
+    $('textViewBtn').setAttribute('aria-pressed', 'true');
+    $('tableViewBtn').setAttribute('aria-pressed', 'false');
   }
 
   function canTable(result) {
@@ -429,8 +440,13 @@
    * Running
    * ------------------------------------------------------------------ */
 
+  function syncClear() {
+    $('clearBtn').disabled = !$('source').value;
+  }
+
   function run() {
     var text = $('source').value;
+    syncClear();
     var detected = Core.detectFormat(text);
     updateControls(detected);
     var opts = collectOptions();
@@ -643,12 +659,7 @@
     $('source').value = draft;
     $('rememberDraft').checked = true;
   }
-  $('clearBtn').disabled = false;
   run();
-  $('clearBtn').disabled = !$('source').value;
-  $('source').addEventListener('input', function () {
-    $('clearBtn').disabled = !$('source').value;
-  });
 
   window.DATABENCH = {
     state: state,
