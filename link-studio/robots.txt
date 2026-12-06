@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wlalsrb1109-ctrl.github.io/link-studio/sitemap.xml

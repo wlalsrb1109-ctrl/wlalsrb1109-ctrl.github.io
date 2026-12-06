@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Link Studio — why the link and the code are made here</title>
+<meta name="description" content="Link Studio builds campaign links and QR codes in the browser, with no shortener and no upload. What it does, what it deliberately does not do, and how it is built.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/link-studio/about.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Link Studio">
+<meta property="og:title" content="About Link Studio">
+<meta property="og:description" content="A UTM builder and QR code generator that runs entirely in your browser — no shortener, no account, no upload.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/link-studio/about.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/link-studio/assets/img/og-link-studio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About Link Studio",
+  "url": "https://wlalsrb1109-ctrl.github.io/link-studio/about.html",
+  "isPartOf": { "@type": "WebSite", "name": "Link Studio", "url": "https://wlalsrb1109-ctrl.github.io/link-studio/" },
+  "inLanguage": "en"
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">LS</span>
+      <span>Link Studio</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nav-hide">Builder</a>
+      <a href="guide.html" class="nav-hide">How to</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/data-toolkit/" class="nav-hide" rel="noopener">Data Bench</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/word-counter/" class="nav-hide" rel="noopener">Text Studio</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section">
+    <div class="wrap-narrow legal">
+      <p class="eyebrow">About</p>
+      <h1 style="font-size:2rem">A link and a code, made in the tab</h1>
+      <p class="lede">Link Studio is two small tools that belong together: a campaign link builder that writes what Google Analytics 4 reads, and a QR code generator that encodes that link — or a network, a phone number, a contact card — without sending anything to a server.</p>
+
+      <h2>Why it exists</h2>
+      <p>Tagging a campaign link is a two-minute job that fails in ways nobody notices for a month. A capital letter splits a source in two. A missing medium parks the visit in Unassigned. A placeholder campaign name makes the report unreadable by the time anyone looks at it. The usual tools either hide these problems behind a form that only builds the URL, or put a paid redirect between your printed code and your page.</p>
+      <p>So this page does the boring checking out loud, and it encodes the URL itself. There is no shortener, which means there is no domain that has to stay alive for a poster to keep working, and no account that stops being free.</p>
+
+      <h2>What it deliberately does not do</h2>
+      <ul>
+        <li><strong>It does not shorten links.</strong> A QR code made here points straight at your page. If you want a short one, shorten the destination first — the code gets simpler as a result.</li>
+        <li><strong>It does not store or forward your links.</strong> The URL exists in this tab. Only campaigns you press “Save campaign” on are written to this browser's local storage.</li>
+        <li><strong>It does not guess your analytics.</strong> When it estimates a channel group from the medium, it says “estimate”, because GA4 applies its own rules to the session.</li>
+        <li><strong>It does not check that the destination exists.</strong> The page never makes a request to the address you type — that is the same rule that keeps your links private, and it means a typo shows up as a 404 when someone clicks, not here.</li>
+      </ul>
+
+      <h2>How it is built</h2>
+      <p>The whole site is static HTML, CSS and JavaScript served by GitHub Pages. The URL rules live in <code>link-core.js</code> as pure functions; the QR encoder in <code>qr-core.js</code> implements byte mode, versions 1–40 and all four error-correction levels, with every mask scored by the standard penalty rules. Those functions are tested against an independent encoder, module for module, and the finished image is decoded again in the test suite to prove that what is drawn is what was typed.</p>
+      <p>The source is public: <a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io</a>. Issues and corrections are welcome in the issue tracker.</p>
+
+      <h2>The other tools</h2>
+      <div class="kit-grid" style="margin:1.2rem 0 1.6rem">
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/data-toolkit/">
+          <span class="kit-tag">Free</span>
+          <h3>Data Bench</h3>
+          <p>JSON to CSV and back, with the campaign report you exported from GA4.</p>
+        </a>
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/word-counter/">
+          <span class="kit-tag">Free</span>
+          <h3>Text Studio</h3>
+          <p>Count characters before a link and a caption meet a platform's limit.</p>
+        </a>
+        <a class="kit-card" href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">
+          <span class="kit-tag">Free</span>
+          <h3>PDF Studio</h3>
+          <p>Merge the print-ready artwork and the QR sheet into one PDF.</p>
+        </a>
+      </div>
+
+      <h2>Contact</h2>
+      <p>Questions, corrections or a rule that should be checked differently: <a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io/issues/new" rel="noopener">open an issue</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.6rem">
+          <span class="brand-mark" aria-hidden="true">LS</span>
+          <span>Link Studio</span>
+        </a>
+        <p style="max-width:34ch">Campaign links and QR codes made in your browser. No shortener, no account, no upload.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">UTM builder</a></li>
+          <li><a href="index.html">QR code generator</a></li>
+          <li><a href="index.html#faq">Questions</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/data-toolkit/">Data Bench</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="guide.html">How to tag a link</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Link Studio. Built for people who have pasted a campaign link into a spreadsheet and wondered which row it was.</span>
+      <span>Your links never leave this browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
