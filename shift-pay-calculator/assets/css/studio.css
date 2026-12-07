@@ -701,15 +701,26 @@
 
 /* ---------------- print ---------------- */
 @media print {
+  html, body { height: auto !important; margin: 0 !important; }
+  #announcer, .sr-only { display: none !important; }
+  .tool-shell, main, .wrap { padding-bottom: 0 !important; margin-bottom: 0 !important; }
   .pay-grid { display: block !important; }
   .editor-stack, .payslip-actions, .faq-section,
   .kit-card, .explain, .kit-grid, .ad-slot, .no-print { display: none !important; }
   .result-col { position: static !important; display: block !important; }
+  @page { size: A4; margin: 10mm; }
+  .payslip { padding: 0.85rem 0.95rem !important; }
+  .split-card { padding: 0.8rem 0.9rem !important; }
+  .pay-table td { padding: 0.3rem !important; }
+  .payslip-figures { margin-top: 0.7rem !important; padding-top: 0.7rem !important; }
+  .payslip-net { font-size: 2.1rem !important; }
   .payslip { background: #fff !important; color: #111827 !important; border: 1px solid #111827 !important; box-shadow: none !important; break-inside: avoid; }
   .payslip-label, .payslip-sub, .payslip-currency, .payslip-figures dt, .payslip-figures dd small { color: #374151 !important; }
   .payslip-figures { border-top-color: #111827 !important; }
   .payslip-figures dd { color: #111827 !important; }
   .print-head { display: flex !important; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #111827; padding-bottom: 4pt; margin-bottom: 6mm; }
+  .result-col > *:last-child { margin-bottom: 0 !important; }
+  .split-card, .print-only { break-inside: avoid; }
 }
 
 .field-label { display: block; }
