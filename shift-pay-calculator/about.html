@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Shift Pay</title>
+<meta name="description" content="Who runs Shift Pay, how the calculator is built and tested, which rules the presets describe, and what it deliberately refuses to guess about your pay.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/shift-pay-calculator/about.html">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">SP</span><span>Shift Pay</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nav-hide">Calculator</a>
+      <a href="guide.html" class="nav-hide">How it works</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main class="section">
+  <div class="wrap-narrow legal prose">
+    <p class="eyebrow">About</p>
+    <h1 style="font-size:clamp(1.7rem,1.3rem+1.4vw,2.3rem)">About Shift Pay</h1>
+    <p class="lede">One week of shifts, six paid lines, and the arithmetic shown instead of a number you have to trust.</p>
+
+    <h2>Why it exists</h2>
+    <p>Shift pay is the part of payroll most people cannot check. The payslip arrives with a total, an overtime line that does not explain its multiplier, and a deduction block that looks nothing like the 9.4% or 7.65% anyone quotes. Online calculators tend to be worse: one box for "overtime hours" with no night premium, no holiday rate and no weekly holiday allowance, which is to say they model a job nobody has.</p>
+    <p>This page takes the six lines a payslip actually uses, lets you set each multiplier, and shows the split — so the answer can be argued with line by line rather than accepted or rejected as a whole.</p>
+
+    <h2>What the presets mean</h2>
+    <p>Each preset is a starting position, not a legal opinion. <strong>Korea</strong> sets overtime 1.5×, night +0.5× for 22:00–06:00, holiday 1.5×, the weekly holiday allowance on, a 52-hour cap and 209 hours for a monthly salary, which is what the Labour Standards Act and ordinary payroll practice produce together. <strong>US · FLSA</strong> starts at 1.5× past forty hours a week and zero for night and holiday, because federal law requires neither. <strong>UK</strong> models a typical contract rather than a statute, since the UK has no general statutory overtime premium. <strong>Global default</strong> is a plain 40-hour contract for anywhere else.</p>
+    <p>Every field stays editable, and it should: your contract, your collective agreement and your workplace's size decide what you are actually owed. The guide explains where the law stops and the contract starts.</p>
+
+    <h2>How it is built</h2>
+    <p>Static HTML, one stylesheet and about four hundred lines of JavaScript with no framework and no build step. The arithmetic lives in <code>assets/js/shift-core.js</code> as pure functions — normalise the inputs, multiply each line, total the week, divide into a month and a year, subtract the rates you entered. The page (<code>assets/js/shift-app.js</code>) only reads the form and paints the result.</p>
+    <p>There is no server component, no database and no third-party API. The advertising script and the link to Gumroad are the only external requests on the page, and neither receives your numbers.</p>
+
+    <h2>How it is tested</h2>
+    <p>The engine has a unit suite that runs in a real browser and asserts worked cases: a plain week and a night week, the weekly holiday allowance at 40, 20 and 10 hours, a night premium that must not double-count hours, a salary converted to an hourly rate over 209 hours, the 52-hour warning, the deduction rates and the currency formatting for currencies with no minor unit. The page has a UI test at 390&nbsp;px and 1440&nbsp;px covering the presets, the live recalculation, the print path, the copy button, the draft, and checks for console errors, failed requests and horizontal overflow. Both live in <code>tools/</code> in the public repository:</p>
+    <p><code>python3 shift-pay-calculator/tools/test_core.py</code><br><code>python3 shift-pay-calculator/tools/test_ui.py</code></p>
+
+    <h2>What it deliberately does not do</h2>
+    <ul>
+      <li><strong>Calculate your income tax.</strong> Progressive brackets, dependants, allowances and the year-end settlement are a filing, not a line. The deduction fields take the rates your payslip shows.</li>
+      <li><strong>Guess your contract.</strong> It will not tell you that you are owed overtime; it tells you what the hours you entered would pay under the multipliers you set.</li>
+      <li><strong>Track your attendance.</strong> No account, no roster, no history. The draft of the form stays in your own browser so a reload does not lose your numbers, and nothing else is kept.</li>
+    </ul>
+
+    <h2>The kit, and why a free tool has one</h2>
+    <p>The page answers one week. The <a href="index.html#what-is-in-the-kit">Shift &amp; Overtime Pay Tracker Kit</a> is for the year: a calculator workbook that recomputes as you type, a rota planner that totals each week's night and holiday hours, and a payslip verification guide with the line-by-line checks and the wording for a query to payroll. It costs $9 once. Every calculation on this page stays free, with no account and no watermark, whether or not anyone buys anything.</p>
+
+    <h2>Who runs it</h2>
+    <p>An independent publisher in Seoul, running the same small collection of free browser tools at <a href="https://wlalsrb1109-ctrl.github.io/">wlalsrb1109-ctrl.github.io</a>. Corrections and bug reports go through the <a href="https://wlalsrb1109-ctrl.github.io/contact.html">contact page</a> or the <a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">public repository</a>; the source of this page is part of it.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Shift Pay</span>
+      <span><a href="index.html">Calculator</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

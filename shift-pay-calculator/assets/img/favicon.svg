@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Shift Pay">
+  <rect width="64" height="64" rx="13" fill="#111827"/>
+  <path d="M20 40.5 31 17h4L24 44.5h-4z" fill="#f7f6f2"/>
+  <path d="M31 40.5 42 17h4L35 44.5h-4z" fill="#6ee7b7"/>
+  <path d="M16 50h32" stroke="#a9a498" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

@@ -54,7 +54,7 @@
   <div class="hub-wrap page-narrow">
     <div class="page-head">
       <p class="kicker">About</p>
-      <h1>Ten small tools, one rule: your files stay on your device</h1>
+      <h1>Eleven small tools, one rule: your files stay on your device</h1>
       <p class="lede">This site is a set of free utilities for everyday document work — merging a PDF, shrinking a photo, counting the words in a cover letter, turning an API response into a spreadsheet, writing an invoice. Every one of them runs inside the browser tab you opened. Nothing is sent to a server, because there is no server to send it to.</p>
       <p class="page-meta">Maintained since November 2026 · Last reviewed 7 December 2026</p>
     </div>
@@ -67,13 +67,14 @@
       <p>The second reason is simpler. The alternatives that do run locally are often buried under sign-up walls, watermarks, page limits or a “Pro” button that appears halfway through the job. These tools have no account, no watermark and no page limit, and where a paid extra exists it is a separate, optional download rather than a locked feature of the free tool.</p>
 
       <h2 id="what">What is on the site</h2>
-      <p>Ten tools, grouped by the kind of work they do. Each has a tool page, a how-to guide that explains the decisions behind it, and a short about page.</p>
+      <p>Eleven tools, grouped by the kind of work they do. Each has a tool page, a how-to guide that explains the decisions behind it, and a short about page.</p>
       <table>
         <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
         <tbody>
           <tr><td><a href="/pdf-toolkit/">PDF Studio</a></td><td>Merge PDFs, split by page range, rotate, delete and reorder pages, add photos as pages, and export a new PDF.</td></tr>
           <tr><td><a href="/image-toolkit/">Image Toolkit</a></td><td>Compress JPG, PNG and WebP, resize to an exact pixel size, and convert iPhone HEIC photos to JPG, with the saving shown per file.</td></tr>
           <tr><td><a href="/word-counter/">Text Studio</a></td><td>Count words and characters, check reading level and platform limits, and compare a résumé against a job advert.</td></tr>
+          <tr><td><a href="/shift-pay-calculator/">Shift Pay</a></td><td>Split a week of regular, overtime, night and holiday hours into the six lines a payslip uses, with editable multipliers and deduction rates, gross and net, printable.</td></tr>
           <tr><td><a href="/data-toolkit/">Data Bench</a></td><td>Convert JSON to CSV and CSV back to JSON, with nested objects flattened, RFC 4180 quoting and line-level error reports.</td></tr>
           <tr><td><a href="/link-studio/">Link Studio</a></td><td>Build UTM-tagged campaign links that GA4 reads correctly, validate them, and save the matching QR code as SVG or PNG.</td></tr>
           <tr><td><a href="/freelance-contract-kit/">Contract &amp; NDA generator</a></td><td>A fourteen-clause services agreement and a mutual or one-way NDA, filled from one form and printed as a clean PDF.</td></tr>
@@ -95,7 +96,7 @@
       <p>Image resizing, text measurement, JSON parsing, QR encoding and PDF previews use the browser's own APIs. The licence text for each bundled library ships next to it in the <code>assets/vendor</code> folder, and the full source of every page is public in the <a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">GitHub repository</a>.</p>
 
       <h2 id="tested">How the tools are tested</h2>
-      <p>Each of the eight tools that run code in the page ships an automated test script in its <code>tools</code> folder: unit tests over the core logic (page-range parsing, CSV quoting, character counting, UTM normalisation, quote totals), a structural check over the HTML, and a browser test that drives the interface and compares the output with a known-good result. The file tools are checked against real ones — a generated multi-page PDF, a transparent PNG, a HEIC photo, a malformed CSV, a QR code decoded back to its text.</p>
+      <p>Each of the nine tools that run code in the page ships an automated test script in its <code>tools</code> folder: unit tests over the core logic (page-range parsing, CSV quoting, character counting, UTM normalisation, quote totals), a structural check over the HTML, and a browser test that drives the interface and compares the output with a known-good result. The file tools are checked against real ones — a generated multi-page PDF, a transparent PNG, a HEIC photo, a malformed CSV, a QR code decoded back to its text.</p>
       <p>Tests do not prove a tool is pleasant to use, so the pages are also laid out for a phone-sized screen — where most of them are actually used — and a change that breaks the layout is treated as a bug. When a defect reaches a published page it is fixed in the open: the commit, the test that would have caught it, and the change are all visible in the repository history.</p>
 
       <h2 id="writing">How the guides are written</h2>
