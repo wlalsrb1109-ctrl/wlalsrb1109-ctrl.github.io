@@ -809,7 +809,7 @@
     if (score >= 82) return { id: 'excellent', label: 'Strong match', note: 'The ad would find this resume and a recruiter would keep reading.' };
     if (score >= 68) return { id: 'strong', label: 'Good match', note: 'It clears the screen; a few missing terms and one formatting fix would make it safer.' };
     if (score >= 50) return { id: 'fair', label: 'Partly matched', note: 'Roughly half of what the ad asks for is visible. The missing list is the work.' };
-    return { id: 'weak', label: 'Weak match', note: 'Most of what the ad asks for is not in the text — or the text is too short to hold it.' };
+    return { id: 'weak', label: 'Needs work', note: 'Most of what the ad asks for is not in the text — or the text is too short to hold it.' };
   }
 
   function stuffers(keywords, resumeText) {
