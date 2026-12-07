@@ -547,7 +547,9 @@
   }
   .print-brand { font-weight: 700; font-size: 12pt; letter-spacing: -0.01em; }
   .print-meta { font-size: 8pt; color: #6b7280; }
-  .report-card { border: 1px solid #ddd !important; break-inside: avoid; margin-bottom: 8mm; }
+  .report-card { border: 1px solid #ddd !important; break-inside: auto; margin-bottom: 8mm; }
+  .kw-table tr, .fix-item { break-inside: avoid; }
+  .kw-table thead { display: table-header-group; }
   .score-card { background: #fff !important; color: #111827 !important; border: 1px solid #111827 !important; box-shadow: none !important; }
   .score-band { border-color: #111827 !important; color: #111827 !important; background: #fff !important; }
   .score-note, .score-summary, .report-meta { color: #374151 !important; }
