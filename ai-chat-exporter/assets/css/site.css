@@ -147,6 +147,10 @@ td.no { color: #8b5a4a; }
 .price li::before { content: "✓"; position: absolute; left: 0; color: var(--emerald); font-weight: 700; font-size: 12px; }
 .price li.off { color: var(--ink-3); }
 .price li.off::before { content: "—"; color: var(--line-strong); }
+.btn-buy { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+.btn-buy:hover { background: #036c4e; border-color: #036c4e; }
+.price-cta { display: flex; width: 100%; margin-top: 18px; }
+.price-note { font-size: 12.5px; color: var(--ink-3); margin: 9px 0 0; text-align: center; }
 
 /* ---- faq ---- */
 .faq details { border-bottom: 1px solid var(--line); padding: 14px 0; }
