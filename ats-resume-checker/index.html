@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATS Resume Checker — keyword match against a job ad | Resume Lens</title>
+<meta name="description" content="Paste your resume and the job ad. See which of the ad's requirements are missing from your text, what a parser may misread, and the fixes in priority order. Free, browser-only, nothing uploaded.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/ats-resume-checker/">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Resume Lens">
+<meta property="og:title" content="Read your resume the way the screening software does">
+<meta property="og:description" content="A keyword match against the actual job ad, the formatting that breaks parsing, and a fix list in priority order. No account, no upload.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/ats-resume-checker/">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/ats-resume-checker/assets/img/og-resume-lens.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ATS Resume Checker — Resume Lens">
+<meta name="twitter:description" content="Which requirements the ad asks for and your resume never mentions — plus what a parser misreads. Free and browser-only.">
+<meta name="twitter:image" content="https://wlalsrb1109-ctrl.github.io/ats-resume-checker/assets/img/og-resume-lens.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Resume Lens — ATS resume and job-ad match checker",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "url": "https://wlalsrb1109-ctrl.github.io/ats-resume-checker/",
+  "description": "A free browser tool that compares a resume with a job description: it extracts the terms the ad requires and prefers, shows which ones the resume never mentions, checks the contact block, section headings, dates and bullet quality that applicant tracking systems and recruiters depend on, and prints a report. Nothing is uploaded.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Job-ad keyword extraction with required and preferred terms separated",
+    "Per-term match table: occurrences in the ad, in the resume, and the section it was found in",
+    "Parsing checks: contact block, standard section headings, date formats, tables and spacer alignment",
+    "Reading checks: quantified bullets, weak verbs, bullet length, first person, length",
+    "Weighted score with the four components shown separately",
+    "Fix list in priority order",
+    "Printable report and a plain-text copy",
+    "Everything runs in the browser tab; no upload and no account"
+  ],
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript. Works in current Chrome, Edge, Firefox and Safari."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does an ATS actually do with my resume?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It stores the file, converts it to plain text, tries to place that text into fields — name, contact, employer, job title, dates, education, skills — and then, when a recruiter searches or a knockout question runs, matches the words in the posting against the words it stored. It does not judge quality. The two things that break applications are a parse that lands text in the wrong field, and a posting whose vocabulary never appears in the resume." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this the same score the employer's system will give me?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No, and no public tool can give you that. Vendors score differently, weight recency differently and many systems rank by recruiter search rather than by a number. What this page measures is what a parser can read from the text you paste, compared with the words the ad uses — the part you can control before you apply." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I paste the PDF or the text?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Paste the text. Select all inside the document and copy; the result is close to what a parser extracts. Pasting from a PDF that was exported from Word keeps the reading order; scanning a printed page or pasting from a two-column layout is where the order breaks, and this tool then shows you the breakage." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many keywords should I add?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only the ones that are true of you, and once or twice each, where a human would naturally write them: the summary, the skills block, and the most recent role. A term repeated eight times reads as stuffing to a recruiter and does not improve the match, because the parser counts presence, not enthusiasm." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does it say my dates are inconsistent?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because two formats appear in the same document — for example 03/2022 in one role and Mar 2022 in the next. Parsers handle each format, but mixing them in one file is the most common cause of a date landing in the wrong field. Pick one and apply it to every role." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a table or a text box really break my application?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Often, yes. Text inside a table cell, a header, a footer or a text box can be dropped entirely or read across the columns, joining two jobs into one paragraph. The same content laid out as ordinary paragraphs and bullet lines survives every parser. This page cannot see your layout, so it looks for the copied-text symptoms: vertical bars, tab runs and spacer alignment." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my resume uploaded anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Both texts are read by JavaScript in this tab and never leave it; there is no upload endpoint and no analytics on the content. Closing the tab discards them. If you load a .txt file it is read with the browser's File API, in memory." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between this and Text Studio's resume comparison?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Text Studio has a small word-overlap box for a quick check while you write. This page is the full report: it separates required from preferred terms, shows where each term was found, scores four components separately, and checks the things that make a parse fail." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "All free tools", "item": "https://wlalsrb1109-ctrl.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Resume Lens — ATS resume checker", "item": "https://wlalsrb1109-ctrl.github.io/ats-resume-checker/" }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#tool">Skip to the tool</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">RL</span>
+      <span>Resume Lens</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page" class="nav-hide">Checker</a>
+      <a href="guide.html" class="nav-hide">How to use it</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/word-counter/" class="nav-hide" rel="noopener">Text Studio</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/learn/" class="nav-hide" rel="noopener">Guides</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="tool">
+  <section class="hero hero-tight">
+    <div class="wrap">
+      <p class="eyebrow">Free · No sign-up · Both documents stay in this tab</p>
+      <h1>See your resume the way<br class="hero-br">the <em>screening software</em> does.</h1>
+      <p class="lede">Paste your resume and the job ad. You get the ad's requirements as a list, the ones your text never mentions, the formatting a parser will misread, and a fix list in the order that matters. No account, no upload, no score you cannot trace.</p>
+      <ul class="trust-row">
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M7 8.5V6.5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.8"/></svg>Nothing uploaded</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Required and preferred terms, separated</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Every warning names the evidence</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Printable report</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tool-shell" aria-label="Resume and job ad checker">
+    <div class="wrap">
+      <div class="ad-slot" data-ad-slot="top"><span class="ad-label">Advertisement</span></div>
+
+      <div class="studio-grid">
+        <div class="card panel-card">
+          <div class="panel-bar">
+            <span class="step-no" aria-hidden="true">01</span>
+            <h2 class="panel-title">Your resume</h2>
+            <span class="panel-count" id="resumeCount">0 words</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="loadFileBtn">Load a .txt</button>
+          </div>
+          <div class="panel-body">
+            <label class="sr-only" for="resumeText">Resume text</label>
+            <textarea class="input doc-input" id="resumeText" spellcheck="false" autocomplete="off"
+              placeholder="Select all inside your document, copy, and paste it here.&#10;&#10;JORDAN AVERY&#10;jordan.avery@example.com | (415) 555-0138&#10;&#10;SUMMARY&#10;Marketing manager with six years in demand generation…"></textarea>
+            <p class="field-hint">Copy from the document itself, not from a screenshot: the point is to see the text a parser receives. A PDF exported from Word keeps its reading order; a scan does not.</p>
+            <input type="file" id="resumeFile" accept=".txt,.md,.markdown,text/plain" hidden>
+          </div>
+        </div>
+
+        <div class="card panel-card">
+          <div class="panel-bar">
+            <span class="step-no" aria-hidden="true">02</span>
+            <h2 class="panel-title">The job ad</h2>
+            <span class="panel-count" id="jobCount">0 words</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="sampleBtn">Load an example</button>
+          </div>
+          <div class="panel-body">
+            <label class="sr-only" for="jobText">Job description</label>
+            <textarea class="input doc-input" id="jobText" spellcheck="false" autocomplete="off"
+              placeholder="Paste the whole posting — responsibilities, requirements and the “nice to have” list. Keeping those headings is what lets the report separate required from preferred terms."></textarea>
+            <p class="field-hint">Leave it empty to run the formatting checks only. With the ad, you also get the keyword match.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="run-bar">
+        <button type="button" class="btn btn-accent btn-lg" id="checkBtn">Check my resume</button>
+        <button type="button" class="btn btn-outline" id="clearBtn">Clear</button>
+        <p class="run-note" id="formNote" role="status" aria-live="polite">Ctrl / ⌘ + Enter runs the check. Nothing you paste leaves this page.</p>
+      </div>
+
+      <div id="reportEmpty" class="report-empty">
+        <p><b>The report appears here.</b> Two runs are worth doing: one with the ad you are applying to now, and one with the ad you were rejected from — the second usually explains why.</p>
+      </div>
+
+      <section id="report" class="report" hidden aria-label="Match report">
+        <div class="score-card">
+          <div class="score-main">
+            <div class="score-figure">
+              <span class="score-value" id="scoreValue">0</span>
+              <span class="score-max">/ 100</span>
+            </div>
+            <p class="score-band" id="scoreBand">—</p>
+            <p class="score-note" id="scoreNote"></p>
+            <p class="score-summary" id="summaryLine"></p>
+            <p class="report-meta" id="reportMeta"></p>
+          </div>
+          <div class="score-bars" id="scoreBars" aria-label="What the score is made of"></div>
+          <div class="score-actions">
+            <button type="button" class="btn btn-primary" id="printBtn" disabled>Print / save as PDF</button>
+            <button type="button" class="btn btn-outline" id="copyBtn" disabled>Copy as text</button>
+          </div>
+        </div>
+
+        <div class="card report-card">
+          <div class="panel-bar panel-bar-plain">
+            <span class="step-no" aria-hidden="true">03</span>
+            <h2 class="panel-title">What the ad asks for</h2>
+            <span class="panel-count" id="kwCounts"></span>
+          </div>
+          <div class="panel-body">
+            <div class="kw-filters" id="kwFilters" role="group" aria-label="Filter the keyword table">
+              <button type="button" class="chip" data-filter="all" data-label="All terms" aria-pressed="true">All terms</button>
+              <button type="button" class="chip" data-filter="missing" data-label="Missing">Missing</button>
+              <button type="button" class="chip" data-filter="required" data-label="Required, missing">Required, missing</button>
+              <button type="button" class="chip" data-filter="matched" data-label="Found">Found</button>
+            </div>
+            <div class="kw-table-wrap">
+              <table class="kw-table">
+                <colgroup>
+                  <col class="c-term"><col class="c-num"><col class="c-res"><col class="c-where">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col">Term</th>
+                    <th scope="col" class="num">In ad</th>
+                    <th scope="col" class="num">In resume</th>
+                    <th scope="col">Where found</th>
+                  </tr>
+                </thead>
+                <tbody id="kwBody"></tbody>
+              </table>
+            </div>
+            <p class="kw-empty" id="kwEmpty" hidden></p>
+            <p class="stuffing-note" id="stuffingNote" hidden></p>
+            <p class="method-note">Terms come from a curated list of about 200 skills and from words the ad repeats. Synonyms are matched, inflections are matched, and a term is only marked “found” when it appears as a whole word — a substring inside another word does not count.</p>
+          </div>
+        </div>
+
+        <div class="card report-card">
+          <div class="panel-bar panel-bar-plain">
+            <span class="step-no" aria-hidden="true">04</span>
+            <h2 class="panel-title">Fix these first</h2>
+            <span class="panel-count">In priority order</span>
+          </div>
+          <div class="panel-body">
+            <ol class="fix-list" id="fixList"></ol>
+          </div>
+        </div>
+
+        <div class="card report-card">
+          <div class="panel-bar panel-bar-plain">
+            <span class="step-no" aria-hidden="true">05</span>
+            <h2 class="panel-title">Every check</h2>
+            <span class="panel-count" id="checksSummary"></span>
+          </div>
+          <div class="panel-body" id="checksBody"></div>
+        </div>
+
+        <div class="cant-see">
+          <h3>What a text check cannot see</h3>
+          <p>Whether the file is a PDF, a DOCX or a scan; whether headings are real Word styles; whether text sits in a table cell, a header, a footer or a text box; the font, the colours and the page count; and how the employer's own system ranks you. Those still matter — the guide covers each one — but they need the file, not the text, and this page never asks for the file.</p>
+        </div>
+      </section>
+
+      <div class="kit-card" id="kit">
+        <div class="kit-text">
+          <p class="kit-tag">Optional · $9 one-time</p>
+          <h2>The ATS Resume Kit</h2>
+          <p>This checker tells you what is missing. The kit is the rewrite: a single-column Word template that parses cleanly, five cover letters, a keyword workbook with 380 terms by role family and 60 before/after bullets, and a 30-page playbook on how the screen actually works.</p>
+          <p class="kit-links"><a class="btn btn-accent" data-kit-link href="https://wlalsrb.gumroad.com/l/ats-resume-kit" rel="noopener">Get the kit — $9</a> <a class="btn btn-ghost" href="#what-is-in-the-kit">What is inside</a></p>
+        </div>
+        <div class="kit-figure" aria-hidden="true">
+          <div class="kit-sheet">
+            <span class="kit-line w70"></span><span class="kit-line w40"></span>
+            <span class="kit-line w90 dim"></span><span class="kit-line w80 dim"></span>
+            <span class="kit-line w60 dim"></span><span class="kit-line w85 dim"></span>
+          </div>
+          <p class="kit-caption">One column. Standard headings.<br>Numbers in the bullets.</p>
+        </div>
+      </div>
+
+      <section class="explain" id="how">
+        <h2>How the number is built</h2>
+        <p class="explain-lede">The score is a weighted average of four things, and each one is shown separately above so you can argue with it. Nothing is generated by a language model: the same two documents always produce the same report.</p>
+        <div class="explain-grid">
+          <div class="explain-item">
+            <span class="explain-num">55%</span>
+            <h3>Keyword coverage</h3>
+            <p>Every term the ad asks for is weighted by how it is asked for — a line under “Requirements” counts three times a line under “Nice to have” — and by how often it appears. The score is the share of that weight your resume covers.</p>
+          </div>
+          <div class="explain-item">
+            <span class="explain-num">10%</span>
+            <h3>Job title match</h3>
+            <p>The title in the ad, compared with the words in your resume. Recruiters search by title, so an application for “Demand Generation Manager” that only ever says “Marketing Manager” is harder to find.</p>
+          </div>
+          <div class="explain-item">
+            <span class="explain-num">20%</span>
+            <h3>Parsing and layout</h3>
+            <p>Contact block, the three headings every parser looks for, one date format, bullets, and the copied-text symptoms of tables and spacer alignment. A pass is 1, a warning 0.5, a must-fix 0.</p>
+          </div>
+          <div class="explain-item">
+            <span class="explain-num">15%</span>
+            <h3>How it reads</h3>
+            <p>Share of bullets with a number, “responsible for” phrasing, bullet length, first person and overall length — the five things a recruiter judges in the first pass.</p>
+          </div>
+        </div>
+        <p class="explain-foot">Two limits worth knowing: an ad shorter than about 120 words cannot support a keyword score, so the page falls back to the format checks; and the match is textual. If the ad says “customer success” and your resume says “client retention”, only a human sees that — which is why the missing list is a prompt to check whether you have the thing, not an instruction to paste the word.</p>
+      </section>
+
+      <section class="section" id="what-is-in-the-kit">
+        <div class="wrap">
+          <h2>What is in the kit</h2>
+          <div class="kit-grid">
+            <div class="kit-item">
+              <span class="kit-item-tag">Word · .docx</span>
+              <h3>Resume template</h3>
+              <p>Single column, 11 pt, standard headings, no table, no text box, no header — the layout that survives every parser. Two worked variants: chronological and career change.</p>
+            </div>
+            <div class="kit-item">
+              <span class="kit-item-tag">Word · .docx</span>
+              <h3>Five cover letters</h3>
+              <p>Standard application, referral, career change, remote or contract, and the follow-up after an interview — each with the sentences that carry a number.</p>
+            </div>
+            <div class="kit-item">
+              <span class="kit-item-tag">Excel · .xlsx</span>
+              <h3>Keyword workbook</h3>
+              <p>380 terms by role family, 60 before/after bullets, a job-scan sheet that scores an ad, an application tracker and a formatting checklist.</p>
+            </div>
+            <div class="kit-item">
+              <span class="kit-item-tag">PDF · 30 pages</span>
+              <h3>The playbook</h3>
+              <p>How a parser reads a file, the six things that break it, the 20-minute tailoring routine, the bullet formula, and what recruiters do in the seven seconds before they decide.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section" id="faq">
+        <h2>Questions</h2>
+        <details class="faq">
+          <summary>What does an ATS actually do with my resume?</summary>
+          <p>It stores the file, converts it to plain text, tries to place that text into fields — name, contact, employer, job title, dates, education, skills — and then matches the words in the posting against the words it stored, when a recruiter searches or a knockout question runs. It does not judge quality. The two things that break applications are a parse that lands text in the wrong field, and a posting whose vocabulary never appears in the resume.</p>
+        </details>
+        <details class="faq">
+          <summary>Is this the same score the employer's system will give me?</summary>
+          <p>No, and no public tool can give you that. Vendors score differently, weight recency differently, and many systems rank by recruiter search rather than by a number. What this page measures is what a parser can read from the text you paste, compared with the words the ad uses — the part you control before you apply.</p>
+        </details>
+        <details class="faq">
+          <summary>Should I paste the PDF or the text?</summary>
+          <p>Paste the text: select all inside the document and copy. That is close to what a parser extracts. A PDF exported from Word keeps its reading order; a scan, or a two-column layout, is where the order breaks — and the report then shows the breakage.</p>
+        </details>
+        <details class="faq">
+          <summary>How many keywords should I add?</summary>
+          <p>Only the ones that are true of you, and once or twice each, where a human would naturally write them: the summary, the skills block, and the most recent role. A term repeated eight times reads as stuffing to a recruiter and does not improve the match, because the parser counts presence.</p>
+        </details>
+        <details class="faq">
+          <summary>Why does it say my dates are inconsistent?</summary>
+          <p>Because two formats appear in the same document — 03/2022 in one role and Mar 2022 in the next, for example. Parsers handle each format, but mixing them in one file is the most common cause of a date landing in the wrong field. Pick one and apply it to every role.</p>
+        </details>
+        <details class="faq">
+          <summary>Does a table or a text box really break my application?</summary>
+          <p>Often. Text inside a table cell, a header, a footer or a text box can be dropped entirely or read across the columns, joining two jobs into one paragraph. The same content as ordinary paragraphs and bullet lines survives every parser. This page cannot see your layout, so it looks for the copied-text symptoms: vertical bars, tab runs and spacer alignment.</p>
+        </details>
+        <details class="faq">
+          <summary>Is my resume uploaded anywhere?</summary>
+          <p>No. Both texts are read by JavaScript in this tab and never leave it; there is no upload endpoint and no analytics on the content. Closing the tab discards them. A .txt file you load is read with the browser's File API, in memory.</p>
+        </details>
+        <details class="faq">
+          <summary>What is the difference between this and Text Studio's resume comparison?</summary>
+          <p>Text Studio has a small word-overlap box for a quick check while you write. This page is the full report: required and preferred terms separated, where each term was found, four components scored separately, and the checks that determine whether a parse succeeds at all.</p>
+        </details>
+      </section>
+
+      <div class="wrap">
+        <div class="kit-grid" style="margin-top:1.4rem">
+          <a class="kit-card-sm" href="guide.html">
+            <span class="kit-tag">Guide</span>
+            <h3>How to tailor a resume to one ad in 20 minutes</h3>
+            <p>The routine, the order of edits, and the two things never to change.</p>
+          </a>
+          <a class="kit-card-sm" href="https://wlalsrb1109-ctrl.github.io/word-counter/">
+            <span class="kit-tag">Sister tool · free</span>
+            <h3>Text Studio</h3>
+            <p>Count characters against an application field's limit while you rewrite.</p>
+          </a>
+          <a class="kit-card-sm" href="https://wlalsrb1109-ctrl.github.io/">
+            <span class="kit-tag">Free tools</span>
+            <h3>All the tools</h3>
+            <p>PDF, images, data, links and freelance paperwork — all in the browser.</p>
+          </a>
+          <a class="kit-card-sm" data-kit-link href="https://wlalsrb.gumroad.com/l/ats-resume-kit" rel="noopener">
+            <span class="kit-tag">Paid bundle · $9</span>
+            <h3>ATS Resume Kit</h3>
+            <p>Templates, cover letters, keyword workbook and the 30-page playbook.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.6rem">
+          <span class="brand-mark" aria-hidden="true">RL</span>
+          <span>Resume Lens</span>
+        </a>
+        <p style="max-width:34ch">A keyword, parsing and readability check for one job ad at a time. Your resume is read in this tab and nowhere else.</p>
+      </div>
+      <div>
+        <h4>Tool</h4>
+        <ul>
+          <li><a href="index.html">The checker</a></li>
+          <li><a href="guide.html">How to use it</a></li>
+          <li><a href="index.html#how">How the score is built</a></li>
+          <li><a href="index.html#faq">Questions</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/learn/">Guides &amp; articles</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/contact.html">Contact</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Resume Lens. Named after the thing it does: looking at a resume as text, before a person does.</span>
+      <span>Your resume never leaves this browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/ats-core.js" defer></script>
+<script src="assets/js/ats-app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Resume Lens</title>
+<meta name="description" content="Who runs Resume Lens, how the checker is built and tested, what it deliberately does not do, and how the free tool relates to the paid kit.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/ats-resume-checker/about.html">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">RL</span><span>Resume Lens</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nav-hide">Checker</a>
+      <a href="guide.html" class="nav-hide">How to use it</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main class="section">
+  <div class="wrap-narrow legal prose">
+    <p class="eyebrow">About</p>
+    <h1 style="font-size:clamp(1.7rem,1.3rem+1.4vw,2.3rem)">About Resume Lens</h1>
+    <p class="lede">One job ad at a time, one honest report: what the ad asks for, what your resume says, and what a parser may fail to read.</p>
+
+    <h2>Why it exists</h2>
+    <p>Most “ATS resume checkers” ask for an email address, upload the file to a server, and answer with a number that cannot be traced back to anything. The number is the product; the method is hidden. This one works the other way: it never takes the file, it shows every term it found, and the four components of the score are printed next to it so a claim can be checked against the text.</p>
+
+    <h2>How it is built</h2>
+    <p>Static HTML, one stylesheet, and about 900 lines of JavaScript with no framework and no build step. The checking engine (<code>assets/js/ats-core.js</code>) is pure functions over strings: normalisation, section parsing, a curated vocabulary of roughly 200 skills with their synonyms, phrase matching with word boundaries, and a fixed set of formatting checks. The page (<code>ats-app.js</code>) only renders what the engine returns.</p>
+    <p>There is no server component, no database and no third-party API. The advertising script and the link to Gumroad are the only external requests on the page.</p>
+
+    <h2>How it is tested</h2>
+    <p>The engine has a unit suite that runs in a real browser and asserts named cases — a synonym matches, “sql” does not match “mysql”, a table row is detected, a mixed date format is caught, an empty ad falls back to format-only. The page has a UI test at 390&nbsp;px and 1440&nbsp;px covering the example, the filters, the print path, the copy button and the empty states, with a check for console errors, failed requests and horizontal overflow. The tests live in <code>tools/</code> in the public repository and can be run by anyone:</p>
+    <p><code>python3 ats-resume-checker/tools/test_core.py</code><br><code>python3 ats-resume-checker/tools/test_ui.py</code></p>
+
+    <h2>What it deliberately does not do</h2>
+    <ul>
+      <li><strong>Read the file.</strong> It reads text, because that is what a parser produces. A screenshot of a beautiful layout tells neither of us anything about the parse.</li>
+      <li><strong>Invent a score for an employer.</strong> No public tool can reproduce a vendor's ranking, and this one does not pretend to.</li>
+      <li><strong>Rewrite the resume with a language model.</strong> Bullets you cannot defend are worse than plain ones. The kit gives a formula and examples; you supply the facts.</li>
+      <li><strong>Keep anything.</strong> No account, no history, no draft to recover — the trade is that the content never leaves the tab.</li>
+    </ul>
+
+    <h2>The kit, and why a free tool has one</h2>
+    <p>The checker finds the gap; the <a href="index.html#what-is-in-the-kit">ATS Resume Kit</a> is the rewrite: a Word template that parses cleanly, five cover letters, a keyword workbook by role family, and a 30-page playbook. It costs $9 once. The free tool is not a demo of it — every check is available without paying, and the kit is for the person who wants the finished document rather than the diagnosis. Advertising and the kit pay for the domain and the time.</p>
+
+    <h2>Who runs it</h2>
+    <p>An independent publisher in Seoul, running the same kind of small tool collection at <a href="https://wlalsrb1109-ctrl.github.io/">wlalsrb1109-ctrl.github.io</a>. Corrections and bug reports go through the <a href="https://wlalsrb1109-ctrl.github.io/contact.html">contact page</a> or the <a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">public repository</a>; the source of this page is part of it.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Resume Lens</span>
+      <span><a href="index.html">Checker</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

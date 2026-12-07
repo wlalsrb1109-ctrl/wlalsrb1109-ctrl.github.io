@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Resume Lens">
+  <rect width="64" height="64" rx="13" fill="#111827"/>
+  <circle cx="28" cy="28" r="12.5" fill="none" stroke="#f7f6f2" stroke-width="4"/>
+  <path d="M37.4 37.4 48 48" stroke="#f7f6f2" stroke-width="4" stroke-linecap="round"/>
+  <path d="M22 24h12M22 29h9M22 34h6" stroke="#6ee7b7" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
