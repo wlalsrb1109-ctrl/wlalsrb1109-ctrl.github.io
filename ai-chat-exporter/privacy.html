@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — AI Chat Exporter</title>
+<meta name="description" content="AI Chat Exporter's privacy policy: conversations are processed only in your browser and never collected, stored or transmitted. What the extension stores locally, the one network request it makes, and the permissions it asks for.">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/ai-chat-exporter/privacy.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Chat Exporter">
+<meta property="og:title" content="Privacy policy — AI Chat Exporter">
+<meta property="og:description" content="No conversation data is collected. Processing happens in your browser; the only network request is an optional Gumroad licence check.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/ai-chat-exporter/privacy.html">
+<link rel="icon" href="assets/img/icon128.png" type="image/png">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div class="wrap narrow">
+
+  <nav class="nav">
+    <a class="brand" href="./"><img src="assets/img/icon128.png" alt=""> AI Chat Exporter</a>
+    <div class="nav-links">
+      <a href="./">Home</a>
+      <a href="guide.html">Guide</a>
+      <span class="chip"><span class="dot"></span> v1.0.0</span>
+    </div>
+  </nav>
+
+  <article class="prose">
+    <h1>Privacy policy</h1>
+    <p class="meta">Effective 7 December 2026 · Applies to the AI Chat Exporter Chrome extension and this website</p>
+
+    <div class="box">
+      <p><b>In one paragraph.</b> AI Chat Exporter exports the ChatGPT or Claude conversation you are looking at into a file. All of that work happens inside your browser. The extension does not collect, transmit, sell or share your conversations, your prompts, your account details or your browsing history. There is no analytics and no server that receives conversation content. The only request the extension makes outside your computer is an optional licence check with Gumroad, which sends a licence key and a product identifier — never the conversation.</p>
+    </div>
+
+    <h2>1. Who we are</h2>
+    <p>AI Chat Exporter ("the extension") is an independent product published by an individual developer. It is not affiliated with, endorsed by or sponsored by OpenAI or Anthropic. In this policy, "we" and "us" mean the publisher of the extension. Contact: use the <b>Support</b> tab of the extension's Chrome Web Store listing.</p>
+
+    <h2>2. The single purpose of the extension</h2>
+    <p>The extension has one purpose: to take the conversation that is currently open in a supported chat site and produce a document from it (PDF, Markdown, HTML or plain text) on the user's request. Everything the extension does is in service of that purpose. It does not browse, crawl, index or monitor chats that the user has not opened, and it does not run in the background on chat sites.</p>
+
+    <h2>3. What we do not collect</h2>
+    <p>We do not collect, receive, store on a server, sell, rent or share any of the following:</p>
+    <ul>
+      <li>the content of your conversations, prompts, answers, code, tables or files;</li>
+      <li>your ChatGPT, OpenAI or Anthropic account details, email address or identifiers;</li>
+      <li>your browsing history, the list of chats you have, or which chats you export;</li>
+      <li>your name, address, phone number or payment card details;</li>
+      <li>device fingerprints, advertising identifiers, or usage analytics.</li>
+    </ul>
+    <p>We do not use or transfer this data for advertising, profiling, creditworthiness, lending or any purpose unrelated to exporting the conversation you asked for. We do not allow humans to read it, because we never receive it.</p>
+
+    <h2>4. What is stored on your device</h2>
+    <p>The extension uses Chrome's local extension storage (<code>chrome.storage.local</code>). This data stays on the computer where the extension is installed and is not synced to us or to any cloud service:</p>
+    <ul>
+      <li><b>Settings</b> — the last filter, whether the title, contents and date are included, and any custom header text.</li>
+      <li><b>Saved conversations</b> — only the chats you press <b>Save</b> on, with their message text and source URL, so they can be re-exported later. They are stored because you asked for them to be stored.</li>
+      <li><b>Licence</b> — if you activate Pro, the licence key, the email address on the Gumroad purchase, and the date it was checked.</li>
+      <li><b>Print hand-off</b> — a one-time copy of the document being printed, deleted as soon as the print preview loads.</li>
+    </ul>
+    <p>You can delete this data at any time: delete individual chats in the <b>Library</b> tab, press <b>Remove from this browser</b> on the Pro tab to drop the licence, or uninstall the extension, which removes all of its storage. Exported files are ordinary files on your disk and are yours to keep or delete.</p>
+
+    <h2>5. The one network request</h2>
+    <p>When — and only when — you paste a licence key and press <b>Activate</b>, the extension sends a POST request to Gumroad's public licence API at <code>https://api.gumroad.com/v2/licenses/verify</code>. That request contains:</p>
+    <ul>
+      <li>the licence key you entered;</li>
+      <li>the product identifier of AI Chat Exporter Pro (a fixed string, not about you).</li>
+    </ul>
+    <p>Gumroad returns whether the key is valid and the email address associated with the purchase, which is shown to you on the Pro tab. Gumroad processes that request as an independent company under its own privacy policy. No conversation content, page URL or browsing data is included. If you never activate a licence, the extension makes no network requests at all.</p>
+    <p>The extension contains no analytics libraries, no crash reporting, no remote configuration, no advertising SDK and no remotely hosted code. Its code is entirely inside the installed package.</p>
+
+    <h2>6. Permissions and why each is needed</h2>
+    <ul>
+      <li><b>storage</b>, <b>unlimitedStorage</b> — keep your settings, licence and saved conversations locally. Saved conversations can be large; unlimitedStorage avoids a quota failure in the middle of a save.</li>
+      <li><b>activeTab</b>, <b>scripting</b> — read the conversation in the tab you are viewing when you press the extension icon, including tabs that were open before installation. Access is granted by your click, not in advance.</li>
+      <li><b>Host access to chatgpt.com, chat.openai.com and claude.ai</b> — the pages the extension reads. It has no access to any other website.</li>
+      <li><b>Host access to api.gumroad.com</b> — the licence check described above.</li>
+    </ul>
+    <p>The extension does not request the <code>tabs</code> permission, cannot read other tabs, and does not use cookies, webRequest or remote debugging.</p>
+
+    <h2>7. This website</h2>
+    <p>This site is a set of static pages hosted on GitHub Pages. It sets no cookies, runs no analytics and loads no third-party fonts or scripts. GitHub, as the host, may log standard request information (such as IP address) under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>; we do not receive or keep those logs.</p>
+    <p>If you write to us through that Support tab, we receive your email address and whatever you send. We use it only to answer you and delete it when the issue is closed, unless you ask us to keep it. Licence and payment questions can also be answered from the reply address on your Gumroad receipt.</p>
+
+    <h2>8. Children</h2>
+    <p>The extension is not directed at children under 13 and does not knowingly collect information from them. It collects no personal information from anyone, so there is nothing to delete on request beyond what is described in section 4.</p>
+
+    <h2>9. Your rights</h2>
+    <p>Because we do not hold your personal data, there is no server-side record to access, correct, export or erase. The data the extension keeps is on your own device and under your control as described in section 4. If you believe we hold something about you — for example an email you sent to support — write to us through the <b>Support</b> tab of the extension's Chrome Web Store listing and we will answer, correct or delete it.</p>
+
+    <h2>10. Changes to this policy</h2>
+    <p>If the extension starts doing something that touches data differently — for example a future version that syncs saved chats — this page will be updated before that version ships, and the effective date at the top will change. The current version, 1.0.0, collects nothing.</p>
+
+    <h2>11. Contact</h2>
+    <p>Questions about this policy: use the <b>Support</b> tab of the extension's Chrome Web Store listing. For a bug in an export, the <a href="guide.html#problems">guide</a> lists what to include.</p>
+  </article>
+
+  <footer class="site">
+    <div class="row">
+      <a href="./">Home</a>
+      <a href="guide.html">Guide</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/">More free browser tools</a>
+    </div>
+    <p class="fine">AI Chat Exporter is an independent product, not affiliated with OpenAI or Anthropic. ChatGPT and Claude are trademarks of their respective owners.</p>
+  </footer>
+</div>
+</body>
+</html>

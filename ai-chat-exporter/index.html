@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Chat Exporter — ChatGPT &amp; Claude to PDF, Markdown, HTML</title>
+<meta name="description" content="A Chrome extension that saves a ChatGPT or Claude conversation as a clean PDF, Markdown or HTML. Code blocks, tables, formulas and links stay intact. Everything is built in your browser; the chat is never uploaded.">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/ai-chat-exporter/">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Chat Exporter">
+<meta property="og:title" content="AI Chat Exporter — the conversation, out of the chat">
+<meta property="og:description" content="Save a ChatGPT or Claude thread as a clean PDF, Markdown or HTML. Code, tables and formulas kept. Local, no account, $9 once.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/ai-chat-exporter/">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/ai-chat-exporter/assets/img/document.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon128.png" type="image/png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AI Chat Exporter",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Google Chrome (Manifest V3)",
+  "url": "https://wlalsrb1109-ctrl.github.io/ai-chat-exporter/",
+  "description": "A Chrome extension that exports the ChatGPT or Claude conversation on screen to PDF, Markdown or HTML with code, tables and formulas intact. The document is built inside the browser.",
+  "softwareVersion": "1.0.0",
+  "offers": [
+    { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Pro", "price": "9", "priceCurrency": "USD" }
+  ],
+  "featureList": [
+    "Export to PDF through Chrome's print engine",
+    "Markdown and single-file HTML export",
+    "Code blocks keep their language",
+    "GFM tables and LaTeX formulas preserved",
+    "Filter to answers only or questions only",
+    "Saved conversations and folders on your own device"
+  ],
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does AI Chat Exporter send my conversations anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The extension reads the chat from the page you already have open and builds the PDF, Markdown or HTML inside your browser. There is no server that receives conversations. The only network request in the extension is the optional licence check with Gumroad, which sends a licence key and a product id — never the chat." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which sites does it support?",
+      "acceptedAnswer": { "@type": "Answer", "text": "chatgpt.com, chat.openai.com and claude.ai. It reads the conversation that is currently on screen; it does not sign in, crawl your history, or click through chats on its own." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Pro cost?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Pro is $9 as a one-time payment, not a subscription. It removes the six-message limit, unlocks PDF export with no daily cap, folders in the saved list, and a custom header on every document. Markdown and HTML of the last six messages stay free." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens with very long conversations?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The extension reads the messages the page has loaded and tells you how many it found. ChatGPT loads long threads in parts, so scroll up until the start of the conversation is visible before exporting. The popup shows the message count it will export, so an incomplete read is visible before you save the file." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the PDF a screenshot?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The extension lays the conversation out as an A4 document and hands it to Chrome's own print engine, so the text is selectable and searchable and the file stays sharp at any zoom. Code blocks and tables are kept from splitting across a page break." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it affiliated with OpenAI or Anthropic?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. AI Chat Exporter is an independent tool. ChatGPT is a trademark of OpenAI and Claude is a trademark of Anthropic; the names are used only to say which pages the extension works on." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="./"><img src="assets/img/icon128.png" alt=""> AI Chat Exporter</a>
+    <div class="nav-links">
+      <a href="guide.html">Guide</a>
+      <a href="#pricing" class="hide-sm">Pricing</a>
+      <a href="privacy.html">Privacy</a>
+      <span class="chip"><span class="dot"></span> v1.0.0 · Chrome</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Chrome extension · ChatGPT &amp; Claude</p>
+      <h1>The conversation,<br>out of the chat.</h1>
+      <p class="hero-lede">Save a ChatGPT or Claude thread as a clean PDF, Markdown or HTML. Code blocks keep their language, tables stay tables, formulas stay formulas. The document is built in your browser — the text never leaves it.</p>
+      <div class="hero-actions">
+        <span class="btn btn-primary" aria-disabled="true">Add to Chrome <small>— coming soon</small></span>
+        <a class="btn" href="guide.html">See how it works</a>
+      </div>
+      <p class="hero-note">Free to use · Pro $9 once, not monthly · No account</p>
+    </div>
+    <div class="hero-shot">
+      <img src="assets/img/popup.png" alt="The AI Chat Exporter popup: a ChatGPT thread titled Python CSV cleaning help, filters for All, Answers and Questions, and buttons for Markdown, HTML and PDF." width="736" height="690">
+    </div>
+  </header>
+
+  <div class="strip">
+    <div><b>Runs on your device</b><span>No upload, no server copy to leak or delete.</span></div>
+    <div><b>No account, no sign-in</b><span>Install, open a chat, press export.</span></div>
+    <div><b>Paid once</b><span>$9 for Pro. No subscription, no daily PDF quota.</span></div>
+  </div>
+
+  <section class="block">
+    <p class="eyebrow">What it does</p>
+    <h2>A file you can actually send someone</h2>
+    <p class="section-lede">Most exporters give you a wall of text or a screenshot. This one reads the page the way a person does — who said what, which part is code, which part is a table — and writes a document with that structure.</p>
+    <div class="grid grid-3">
+      <div class="card">
+        <span class="num">01 · PDF</span>
+        <h3>Print-quality, selectable text</h3>
+        <p>Laid out for A4 with a fixed measure, then handed to Chrome's print engine. Text stays searchable, and code blocks or tables never get cut in half across a page.</p>
+      </div>
+      <div class="card">
+        <span class="num">02 · Markdown</span>
+        <h3>Built for Obsidian and Notion</h3>
+        <p>YAML front matter with the title, source URL and date; fenced code with the language; GFM tables; LaTeX for maths. Paste it into a note and it renders.</p>
+      </div>
+      <div class="card">
+        <span class="num">03 · Filter</span>
+        <h3>Answers only, or questions only</h3>
+        <p>Turn a long Q&amp;A into a clean reference of the answers, or keep just your own prompts as a record of how you asked. One click, no manual deleting.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Fidelity</p>
+        <h2>Nothing quietly dropped</h2>
+        <p class="section-lede">The complaints in this category are specific: code loses its indentation, a table becomes a paragraph, a formula comes out blank, the “Copy” buttons end up in the file. These are the cases the parser is built around.</p>
+        <ul class="checklist">
+          <li><b>Code</b> keeps its language label and every line break, even when the code block ships with a copy widget.</li>
+          <li><b>Tables</b> become real tables in HTML and GFM in Markdown, with header alignment.</li>
+          <li><b>Formulas</b> keep the LaTeX source in Markdown and native MathML in the document.</li>
+          <li><b>Lists</b> keep their nesting; links keep their href; images keep their address.</li>
+          <li><b>UI text</b> — Copy, Regenerate, “ChatGPT can make mistakes” — is left behind.</li>
+        </ul>
+      </div>
+      <figure style="margin:0">
+        <img src="assets/img/document.png" alt="An exported page: the title, a contents list, the question in a tinted block, and the answer with inline code, a numbered list and a table." width="1320" height="1400">
+      </figure>
+    </div>
+  </section>
+
+  <section class="block">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps, about five seconds</h2>
+    <div class="grid grid-3">
+      <div class="card"><span class="num">Step 1</span><h3>Open the chat</h3><p>Any conversation on chatgpt.com, chat.openai.com or claude.ai, with the part you want already loaded on screen.</p></div>
+      <div class="card"><span class="num">Step 2</span><h3>Press the icon</h3><p>The popup shows the title, how many messages it found, and the filters. Pick answers only, add a contents page, or leave it as it is.</p></div>
+      <div class="card"><span class="num">Step 3</span><h3>Pick a format</h3><p>PDF opens the print dialog with “Save as PDF” ready. Markdown and HTML download straight away.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="compare">
+    <p class="eyebrow">The category, plainly</p>
+    <h2>How it compares</h2>
+    <p class="section-lede">Based on the listings, prices and review analyses of eight ChatGPT/Claude exporter extensions in December 2026. Individual products differ; the pattern does not.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>&nbsp;</th><th>AI Chat Exporter</th><th>Common in the category</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Price</td><td class="yes">$9 once</td><td class="no">$2.99–6 per month, or $19–79 lifetime</td></tr>
+          <tr><td>PDF limit on a paid plan</td><td class="yes">None</td><td class="no">Free tiers cap PDF at 1–3 a day, and reviewers complain about it</td></tr>
+          <tr><td>Where the chat goes</td><td class="yes">Nowhere — built in the tab</td><td class="no">Several ship a remote API and broad host permissions</td></tr>
+          <tr><td>Account</td><td class="yes">None</td><td class="no">Some require an email login before exporting</td></tr>
+          <tr><td>Code block language</td><td class="yes">Kept</td><td class="no">A recurring bug report</td></tr>
+          <tr><td>Questions-only / answers-only</td><td class="yes">Both</td><td class="no">Usually “pick messages” only</td></tr>
+          <tr><td>Long chats</td><td class="yes">Shows the count before export</td><td class="no">“Missing 30% of the history” is a common review</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="pricing">
+    <p class="eyebrow">Pricing</p>
+    <h2>Pay for the tool, not the month</h2>
+    <p class="section-lede">The free tier is not a trial that expires. Pro is one payment and your key keeps working.</p>
+    <div class="price-grid">
+      <div class="price">
+        <p class="plan">Free</p>
+        <div class="amount"><strong>$0</strong><span>forever</span></div>
+        <ul>
+          <li>Export the last 6 messages</li>
+          <li>Markdown and HTML</li>
+          <li>Answers-only and questions-only</li>
+          <li>Copy Markdown to the clipboard</li>
+          <li>Save up to 20 conversations on this device</li>
+        </ul>
+      </div>
+      <div class="price is-pro">
+        <p class="plan">Pro</p>
+        <div class="amount"><strong>$9</strong><span>one time</span></div>
+        <ul>
+          <li>The whole conversation, however long</li>
+          <li>PDF with no daily cap</li>
+          <li>Folders in the saved list</li>
+          <li>A custom header on every document</li>
+          <li>Works on up to 5 devices with the same key</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="callout">
+      <p><b>Privacy is the product, not a footnote.</b> The extension asks for storage, the active tab, and permission to read three chat domains. It has no analytics, no tracking, and no server that receives conversations. The <a href="privacy.html">privacy policy</a> says the same thing in legal language.</p>
+    </div>
+  </section>
+
+  <section class="block faq">
+    <p class="eyebrow">Questions</p>
+    <h2>Short answers</h2>
+    <details>
+      <summary>Does it send my conversations anywhere?</summary>
+      <p>No. It reads the page you already have open and builds the file in your browser. The only request it ever makes is the optional licence check with Gumroad, which sends a key and a product id — never the conversation.</p>
+    </details>
+    <details>
+      <summary>Which sites are supported?</summary>
+      <p>chatgpt.com, chat.openai.com and claude.ai. It does not sign in or crawl your chat history; it exports the conversation on screen.</p>
+    </details>
+    <details>
+      <summary>What if the page changes and something breaks?</summary>
+      <p>The parser tries several known page structures before giving up, and the popup says when it cannot find messages instead of saving an empty file. Chat sites change their markup often; if an export looks wrong, reload the tab and try again — and please write to the address on the privacy page so it can be fixed.</p>
+    </details>
+    <details>
+      <summary>Do I need an account to use it?</summary>
+      <p>No. There is no sign-up, no email login and no cloud sync. Your saved chats and settings live in the extension's own storage on that computer.</p>
+    </details>
+    <details>
+      <summary>Is the PDF a screenshot?</summary>
+      <p>No. The conversation is laid out as an A4 document and printed by Chrome, so the text is selectable and stays sharp. Code and tables are kept whole across page breaks.</p>
+    </details>
+    <details>
+      <summary>Is it affiliated with OpenAI or Anthropic?</summary>
+      <p>No. It is an independent tool. ChatGPT and Claude are trademarks of their owners and are named only to say which pages it works on.</p>
+    </details>
+  </section>
+
+  <footer class="site">
+    <div class="row">
+      <a href="guide.html">Guide</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/">More free browser tools</a>
+    </div>
+    <p class="fine">AI Chat Exporter is an independent product. It is not affiliated with, endorsed by, or sponsored by OpenAI or Anthropic. ChatGPT is a trademark of OpenAI; Claude is a trademark of Anthropic. Product details and prices last updated December 2026.</p>
+  </footer>
+</div>
+</body>
+</html>

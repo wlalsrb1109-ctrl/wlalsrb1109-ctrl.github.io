@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to export a ChatGPT or Claude chat — AI Chat Exporter guide</title>
+<meta name="description" content="Step by step: install the extension, export a ChatGPT or Claude conversation to PDF, Markdown or HTML, keep code and tables intact, filter to answers only, and fix an incomplete export.">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/ai-chat-exporter/guide.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Chat Exporter">
+<meta property="og:title" content="How to export a ChatGPT or Claude chat">
+<meta property="og:description" content="Install, export to PDF, Markdown or HTML, keep code and tables, filter answers only, and fix an incomplete export.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/ai-chat-exporter/guide.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/ai-chat-exporter/assets/img/popup.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon128.png" type="image/png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to export a ChatGPT or Claude conversation",
+  "description": "Save the AI conversation on screen as a clean PDF, Markdown or HTML file with AI Chat Exporter.",
+  "totalTime": "PT2M",
+  "tool": [{ "@type": "HowToTool", "name": "Google Chrome with the AI Chat Exporter extension" }],
+  "step": [
+    { "@type": "HowToStep", "name": "Open the conversation", "text": "Open the ChatGPT or Claude thread you want to keep and scroll to the beginning so the whole conversation has loaded." },
+    { "@type": "HowToStep", "name": "Open the popup", "text": "Click the AI Chat Exporter icon in the Chrome toolbar. The popup shows the title and how many messages it found." },
+    { "@type": "HowToStep", "name": "Choose what to include", "text": "Pick All, Answers or Questions, and switch on the title, contents or date." },
+    { "@type": "HowToStep", "name": "Export", "text": "Press PDF, Markdown or HTML. PDF opens Chrome's print dialog with Save as PDF ready." }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap narrow">
+
+  <nav class="nav">
+    <a class="brand" href="./"><img src="assets/img/icon128.png" alt=""> AI Chat Exporter</a>
+    <div class="nav-links">
+      <a href="./">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <span class="chip"><span class="dot"></span> v1.0.0</span>
+    </div>
+  </nav>
+
+  <article class="prose">
+    <h1>How to export a ChatGPT or Claude chat</h1>
+    <p class="meta">Updated 7 December 2026 · 4 minute read</p>
+    <p class="lead">A conversation is a bad place to keep something you need later: it scrolls, it gets buried under new chats, and copying it by hand loses the code formatting. This guide covers getting the thread out as a file that still looks like the conversation — and the handful of cases where an export comes out short.</p>
+
+    <div class="toc">
+      <p>On this page</p>
+      <a href="#install">Install</a>
+      <a href="#export">Export</a>
+      <a href="#formats">PDF, Markdown or HTML</a>
+      <a href="#filters">Filters and options</a>
+      <a href="#library">Saved chats and folders</a>
+      <a href="#pro">Free and Pro</a>
+      <a href="#problems">If something is missing</a>
+      <a href="#permissions">Permissions</a>
+    </div>
+
+    <h2 id="install">1. Install</h2>
+    <p>AI Chat Exporter is a Chrome extension (Manifest V3) for desktop Chrome. It also works in Edge and other Chromium browsers that accept Chrome Web Store items.</p>
+    <ol>
+      <li>Open the Chrome Web Store listing (linked from the <a href="./">home page</a> once it is published).</li>
+      <li>Press <b>Add to Chrome</b>, then <b>Add extension</b>.</li>
+      <li>Pin it: click the puzzle-piece icon in the toolbar and press the pin next to <b>AI Chat Exporter</b>.</li>
+    </ol>
+    <p>There is no sign-up and no email to confirm. A new install starts on the free tier.</p>
+
+    <h2 id="export">2. Export the conversation on screen</h2>
+    <figure>
+      <img src="assets/img/popup.png" alt="Popup with the title, message count, filters and three format buttons">
+      <figcaption>The popup after reading a four-message ChatGPT thread. It always names the site and counts what it found before you save anything.</figcaption>
+    </figure>
+    <ol>
+      <li>Open the conversation on <code>chatgpt.com</code>, <code>chat.openai.com</code> or <code>claude.ai</code>.</li>
+      <li><b>Scroll to the top of the thread</b> if it is long. Chat sites load old messages as you scroll; the extension can only export what the page has loaded.</li>
+      <li>Wait until the current answer has finished (the stop button becomes a send button). A half-streamed answer is exported as it stands.</li>
+      <li>Click the AI Chat Exporter icon. The popup shows the conversation title, the site, and a count such as <i>24 messages · 12 questions, 12 answers</i>.</li>
+      <li>Check that the count matches the conversation you see. If it is much lower, go back to step 2.</li>
+      <li>Press <b>Markdown</b>, <b>HTML</b> or <b>PDF</b>.</li>
+    </ol>
+    <p>The file is named after the conversation title, for example <code>python-csv-cleaning-help.md</code>. Nothing is uploaded; there is no progress bar because there is nothing to wait for beyond the page itself.</p>
+
+    <h2 id="formats">3. Which format to use</h2>
+    <h3>PDF</h3>
+    <p>PDF is printed by Chrome, not drawn by a library, so the text is real text: selectable, searchable, and sharp at any zoom. The extension opens a preview tab and the print dialog with <b>Destination: Save as PDF</b>. Press <b>Save</b> and choose a folder.</p>
+    <ul>
+      <li>Page size is A4 with 17&nbsp;mm top and bottom, 15&nbsp;mm left and right.</li>
+      <li>Code blocks, tables and quotes are marked <code>break-inside: avoid</code>, so they move to the next page whole instead of splitting.</li>
+      <li>Your questions are set in a tinted block, the answers full width — the same hierarchy as the chat, minus the interface.</li>
+      <li>If the dialog does not appear, press <b>Ctrl+P</b> (<b>Cmd+P</b> on macOS) in the preview tab. The page can also be opened as a normal tab for other print settings.</li>
+    </ul>
+
+    <h3>Markdown (.md)</h3>
+    <p>Use Markdown for Obsidian, Notion, Logseq, Bear or a repository. The file starts with YAML front matter:</p>
+    <pre style="overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13px;line-height:1.55"><code>---
+title: "Python CSV cleaning help"
+source: "https://chatgpt.com/c/..."
+site: "ChatGPT"
+exported: "2026-12-07T09:00:00+09:00"
+messages: 4
+---</code></pre>
+    <p>Then a heading per turn (<code>## You</code>, <code>## ChatGPT</code>), fenced code with the language, GFM tables and <code>$…$</code> for formulas. The Contents option adds a numbered list of turns below the title.</p>
+
+    <h3>HTML (.html)</h3>
+    <p>One self-contained file with the print CSS inside it. Useful when you want the layout without opening a print dialog: send it as an attachment, keep it in a shared folder, or open it in any browser and print from there. Images stay linked to their original address rather than being embedded.</p>
+
+    <h2 id="filters">4. Filters and options</h2>
+    <ul>
+      <li><b>All</b> — the conversation as it happened.</li>
+      <li><b>Answers</b> — drops your prompts. Good for turning a long back-and-forth into a reference document.</li>
+      <li><b>Questions</b> — keeps only what you asked. Good as a record of prompts that worked.</li>
+      <li><b>Title</b> — include the H1 and the front-matter title (on by default).</li>
+      <li><b>Contents</b> — add a numbered list of turns. It lists the first line of each message, with the link addresses stripped so it stays readable.</li>
+      <li><b>Date &amp; source</b> — add the export time and the conversation URL, so a file found later can be traced back to the thread.</li>
+    </ul>
+    <p>The filter you last used is remembered for the next export.</p>
+
+    <h2 id="library">5. Saved chats and folders</h2>
+    <p><b>Save</b> stores the conversation in the extension's own storage on this computer, with the full message list, so you can re-export it later in a different format without opening the site again. <b>Save</b> on the same conversation twice updates that copy instead of adding a duplicate.</p>
+    <ul>
+      <li>Search the saved list by title or by words inside the conversation.</li>
+      <li>Pro adds folders; pick a folder from the dropdown on each saved chat.</li>
+      <li><b>Delete</b> removes only the saved copy. The original conversation on the chat site is untouched.</li>
+      <li>Nothing is synced to a cloud. Removing the extension removes the saved list with it, so keep the exported files you care about.</li>
+    </ul>
+
+    <h2 id="pro">6. Free and Pro</h2>
+    <div class="box">
+      <p><b>Free:</b> the last 6 messages, Markdown and HTML, both filters, copy to clipboard, up to 20 saved conversations.<br>
+      <b>Pro ($9, one payment):</b> the whole conversation, PDF with no daily cap, folders, a custom header on every document, up to 5 devices with the same key.</p>
+    </div>
+    <p>Activate on the <b>Pro</b> tab of the popup: paste the key from the Gumroad receipt and press <b>Activate</b>. The key is checked once with Gumroad and kept on the device; the conversation is never part of that request. If you change computers, paste the same key again.</p>
+
+    <h2 id="problems">7. If something is missing from the export</h2>
+    <h3>The count is lower than the conversation</h3>
+    <p>The page has not loaded the earlier messages. Scroll up through the thread until you reach the first message, then reopen the popup. Some very long threads load in pages; repeat scrolling and export once the count stops rising.</p>
+    <h3>“Could not read this chat”</h3>
+    <p>The tab was open before the extension was installed, so the reader is not in the page yet. Reload the tab and press <b>Try again</b>. The popup also injects the reader itself when Chrome allows it; a reload covers the cases where it cannot.</p>
+    <h3>A code block lost its language</h3>
+    <p>The extension reads the language from the code element or the label above the block. If the site shows a label the parser does not know, the code is still exported, just without the language tag. Send the page structure to the support address and it can be added.</p>
+    <h3>An image is a link, not a picture</h3>
+    <p>Images generated or uploaded in a chat are often served from a signed address that expires, or only exist in the page. The document keeps the address it had; if the picture matters long-term, save the image itself as well.</p>
+    <h3>The PDF dialog does not open</h3>
+    <p>Chrome may block a print dialog opened without a click. Use the <b>Save as PDF</b> button in the preview tab, or press Ctrl/Cmd+P. Nothing is lost; the preview tab stays open.</p>
+
+    <h2 id="permissions">8. What the permissions are for</h2>
+    <ul>
+      <li><b>storage / unlimitedStorage</b> — keep your settings, licence and saved conversations on this device.</li>
+      <li><b>activeTab, scripting</b> — read the chat in the tab you are looking at when you press the icon, including tabs opened before install.</li>
+      <li><b>Host access to chatgpt.com, chat.openai.com, claude.ai</b> — run the reader on those pages and nowhere else.</li>
+      <li><b>api.gumroad.com</b> — check a licence key when you press Activate.</li>
+    </ul>
+    <p>There is no analytics, no advertising identifier, no remote API for conversations. Read the <a href="privacy.html">privacy policy</a> for the exact wording.</p>
+
+    <div class="callout" style="margin-top:36px">
+      <p>Questions or a page that does not export properly? Use the <b>Support</b> tab of the extension's Chrome Web Store listing and include the site, the date and what came out wrong. A screenshot of the popup helps more than a description.</p>
+    </div>
+  </article>
+
+  <footer class="site">
+    <div class="row">
+      <a href="./">Home</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/">More free browser tools</a>
+    </div>
+    <p class="fine">AI Chat Exporter is an independent product, not affiliated with OpenAI or Anthropic. ChatGPT and Claude are trademarks of their respective owners.</p>
+  </footer>
+</div>
+</body>
+</html>

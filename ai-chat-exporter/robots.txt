@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wlalsrb1109-ctrl.github.io/ai-chat-exporter/sitemap.xml
