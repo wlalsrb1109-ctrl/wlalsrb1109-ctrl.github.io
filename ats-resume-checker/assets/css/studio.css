@@ -527,6 +527,8 @@
 .prose ol li, .prose ul li { margin-bottom: 0.55rem; line-height: 1.6; }
 
 /* ---------------- print: the report only ---------------- */
+.print-head { display: none; }
+
 @media print {
   @page { size: A4; margin: 14mm; }
   html, body { background: #fff !important; }
@@ -535,13 +537,23 @@
   .tool-shell, .wrap { width: 100% !important; margin: 0 !important; padding: 0 !important; }
   .studio-grid { display: none !important; }
   .report { display: block !important; }
+  .print-head {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid #111827;
+    padding-bottom: 4pt;
+    margin-bottom: 8mm;
+  }
+  .print-brand { font-weight: 700; font-size: 12pt; letter-spacing: -0.01em; }
+  .print-meta { font-size: 8pt; color: #6b7280; }
   .report-card { border: 1px solid #ddd !important; break-inside: avoid; margin-bottom: 8mm; }
   .score-card { background: #fff !important; color: #111827 !important; border: 1px solid #111827 !important; box-shadow: none !important; }
   .score-band { border-color: #111827 !important; color: #111827 !important; background: #fff !important; }
   .score-note, .score-summary, .report-meta { color: #374151 !important; }
   .bar-label, .bar-value { color: #374151 !important; }
-  .bar-track { background: #e5e7eb !important; }
-  .bar-fill { background: #111827 !important; }
+  .bar-track { background: #fff !important; border: 1px solid #111827; }
+  .bar-fill { background: #111827 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .score-actions, .kw-filters { display: none !important; }
   .kw-row.is-missing td { background: #fff !important; }
   .check-list li, .fix-item { break-inside: avoid; }
