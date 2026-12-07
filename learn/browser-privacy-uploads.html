@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What “processed in your browser” really means | Learn</title>
+<meta name="description" content="How a browser reads a file without sending it anywhere, how to prove a site is not uploading yours using the developer tools, where the approach hits its limits, and when a server is the honest choice.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/learn/browser-privacy-uploads.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Free browser tools">
+<meta property="og:title" content="What “processed in your browser” really means">
+<meta property="og:description" content="How local processing works, how to verify a site is not uploading your file, and where the limits are.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/learn/browser-privacy-uploads.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/assets/img/og-pdf-studio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/hub.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What “processed in your browser” really means",
+  "description": "The mechanics of client-side file processing, how to verify it, its limits, and when a server is the honest choice.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://wlalsrb1109-ctrl.github.io/learn/browser-privacy-uploads.html",
+  "author": { "@type": "Organization", "name": "Free browser tools" },
+  "publisher": { "@type": "Organization", "name": "Free browser tools" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="hub-wrap topbar-inner">
+    <a class="topbar-brand" href="/"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+    <nav class="topbar-nav" aria-label="Site">
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/pdf-toolkit/">PDF Studio</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="hub-wrap page-narrow">
+    <div class="page-head">
+      <p class="kicker">Privacy</p>
+      <h1>What “processed in your browser” really means</h1>
+      <p class="lede">It is the most common claim on tool websites and the least often explained. Here is the machinery underneath it, how to check it yourself in two minutes, and the cases where a browser genuinely cannot do the job.</p>
+      <p class="page-meta">Last reviewed 7 December 2026 · 8 minute read</p>
+    </div>
+
+    <div class="toc">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#path">The path a file takes</a></li>
+        <li><a href="#requests">What requests still happen</a></li>
+        <li><a href="#verify">Verifying it yourself</a></li>
+        <li><a href="#limits">Where the approach hits a wall</a></li>
+        <li><a href="#claims">Reading a privacy claim critically</a></li>
+        <li><a href="#when">When a server is the honest choice</a></li>
+      </ol>
+    </div>
+
+    <div class="prose">
+
+      <h2 id="path">The path a file takes</h2>
+      <p>When you choose a file in a browser, the operating system hands the page a reference, and the page reads it through a standard interface — the File API. Nothing about that step involves a network.</p>
+      <ol>
+        <li><b>Selection.</b> An <code>&lt;input type="file"&gt;</code> or a drop zone produces a <code>File</code> object. It is a <code>Blob</code> with a name, a size and a type, and it points at data the browser already has.</li>
+        <li><b>Reading.</b> The page asks for the bytes: <code>file.arrayBuffer()</code> or a <code>FileReader</code>. Those bytes exist in the tab's memory, not on a server.</li>
+        <li><b>Work.</b> JavaScript — often a library compiled to WebAssembly — parses the bytes, rearranges them, and produces a new result in memory. Merging a PDF, decoding a HEIC image, parsing JSON and drawing a QR code all happen here.</li>
+        <li><b>Output.</b> The result becomes a new <code>Blob</code>, is given a temporary URL with <code>URL.createObjectURL()</code>, and is attached to a download link. Clicking it asks the browser to save those bytes to your disk.</li>
+        <li><b>Clean-up.</b> Reload or close the tab and the memory is released. Nothing was written anywhere else.</li>
+      </ol>
+      <p>That is the whole mechanism. A tool built this way has no endpoint to send a file to, which is a stronger guarantee than a promise: there is no code path that writes your document to a network connection.</p>
+
+      <h2 id="requests">What requests still happen</h2>
+      <p>“No upload” does not mean “no network”. A page like this one still loads itself:</p>
+      <ul>
+        <li>the HTML of the page, its stylesheet, its scripts and any fonts served from the same domain;</li>
+        <li>the libraries the tool needs — ideally from the same domain rather than a third-party CDN;</li>
+        <li>advertising scripts, if the page carries them, which request ads from the ad network;</li>
+        <li>nothing else. A well-built tool makes no analytics call, no font request to another company and no error-reporting ping.</li>
+      </ul>
+      <p>Those requests are about the <em>page</em>, not your file. The distinction matters: an ad network can learn which page you opened and can set a cookie, while still never receiving a byte of the document you are working on. Both facts belong in an honest privacy policy, and this site's policy states them separately for exactly that reason.</p>
+
+      <h2 id="verify">Verifying it yourself</h2>
+      <p>You do not have to take the claim on trust. Two checks settle it in a couple of minutes.</p>
+      <h3>1. Watch the network</h3>
+      <ol>
+        <li>Open the tool page, then open the browser's developer tools (F12, or <b>Inspect</b> in the context menu).</li>
+        <li>Go to the <b>Network</b> tab and clear it.</li>
+        <li>Add a large file — a 10 MB PDF is ideal, because an upload would be impossible to miss.</li>
+        <li>Do the work and save the result.</li>
+        <li>Look at the requests. You should see none — or only small ones for ad scripts. A request carrying your file would be uploaded as a POST with a body roughly the size of the file.</li>
+      </ol>
+      <p>If a page uploads, you see it: a request appears the moment the file is dropped, its size tracks the file, and the tool usually shows a progress bar. The absence of such a request over a 10 MB file is strong evidence.</p>
+
+      <h3>2. Pull the network cable</h3>
+      <ol>
+        <li>Load the tool page fully.</li>
+        <li>Turn off Wi-Fi and mobile data — or set the browser to offline mode in the developer tools.</li>
+        <li>Use the tool.</li>
+      </ol>
+      <p>A browser-based tool keeps working. A server-based one fails immediately with a network error. This test is crude but conclusive, and it is the reason “works offline” is a feature rather than a slogan.</p>
+      <p>A third check applies to any open-source tool: read the source. Search the repository for <code>fetch(</code>, <code>XMLHttpRequest</code> and <code>navigator.sendBeacon</code>. In a tool that only processes files locally, those appear at most for loading the libraries.</p>
+
+      <h2 id="limits">Where the approach hits a wall</h2>
+      <p>Client-side processing is not magic, and a tool that pretends otherwise is lying to you about something else too.</p>
+      <ul>
+        <li><b>Memory.</b> A tab can hold a few hundred megabytes comfortably; a 200-page, 300 MB scan may exhaust it, and mobile browsers are stricter and quicker to discard a background tab.</li>
+        <li><b>Speed.</b> A phone does the work with its own processor. A batch of 200 photos takes minutes where a server with many cores would take seconds.</li>
+        <li><b>Heavy transforms.</b> OCR, video transcoding, advanced PDF compression that re-encodes images, and anything that needs a large model are slow or unavailable in a tab.</li>
+        <li><b>Persistence.</b> If the tab closes, the work is gone. Server-based tools can offer a history because they kept a copy — which is precisely the trade you are avoiding.</li>
+        <li><b>Sharing.</b> A link to “my processed file” cannot exist, because no copy was kept. That is a limitation and a guarantee at the same time.</li>
+      </ul>
+
+      <h2 id="claims">Reading a privacy claim critically</h2>
+      <p>“Your files are never uploaded” appears on sites that upload. Some ways to tell the difference before you trust one with a passport scan:</p>
+      <table>
+        <thead><tr><th>Signal</th><th>What it suggests</th></tr></thead>
+        <tbody>
+          <tr><td>A progress bar while the file is “processing”, with network activity at the same time</td><td>Upload in progress</td></tr>
+          <tr><td>A result delivered by email or a shareable link</td><td>The file was stored somewhere</td></tr>
+          <tr><td>A privacy policy that talks about “retention periods” for uploaded files</td><td>They are uploaded</td></tr>
+          <tr><td>A sign-up requirement</td><td>An account, a session and an audit trail exist</td></tr>
+          <tr><td>The tool keeps working with the network off</td><td>Local processing, as claimed</td></tr>
+          <tr><td>Public source code, with no upload call in it</td><td>Claim can be checked, which is the point</td></tr>
+        </tbody>
+      </table>
+      <p>A site can be honest and still upload — that is a legitimate design with real advantages. The problem is only when the wording implies otherwise. “Processed on our servers and deleted after one hour” is a claim you can evaluate; “bank-grade security” is not.</p>
+
+      <h2 id="when">When a server is the honest choice</h2>
+      <p>There are jobs a browser should not attempt: OCR of a 300-page archive, converting a 4 GB video, batch-processing thousands of photos, or anything that must survive closing the tab. In those cases a server is the right tool, and the questions to ask are the ones that matter for any service holding your file:</p>
+      <ul>
+        <li>How long is the file kept, and is it deleted automatically or on request?</li>
+        <li>Is it encrypted in transit and at rest, and who can access it?</li>
+        <li>Is it used to train anything, or shared with third parties?</li>
+        <li>Can you delete it yourself, and is the deletion confirmed?</li>
+      </ul>
+      <p>For a document you would not email to a stranger, the simplest rule is the one this site is built on: if the work can be done in the browser, do it there, and check that it really is.</p>
+      <p>Related: the <a href="/privacy.html">privacy policy</a> describes exactly what this site receives, and the <a href="/pdf-toolkit/">PDF Studio</a> page is a good place to try the offline test described above.</p>
+    </div>
+
+    <div class="article-foot">
+      <p><b>Written and checked by</b> the site's editors · Describes the File API, Blob and WebAssembly behaviour of current Chrome, Firefox and Safari; the developer-tools steps use the same names in all three.</p>
+      <div class="next-read">
+        <a href="/privacy.html"><b>Privacy policy</b><span>What this site receives.</span></a>
+        <a href="/learn/document-scanning.html"><b>Scanning documents</b><span>Capture that a tool can use.</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="hub-wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="topbar-brand" href="/" style="margin-bottom:8px"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+        <p style="max-width:36ch;margin:6px 0 0">Free tools that run in your browser. No account, no upload, no watermark — your files never leave the tab.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/pdf-toolkit/">PDF Studio</a></li>
+          <li><a href="/image-toolkit/">Image Toolkit</a></li>
+          <li><a href="/word-counter/">Text Studio</a></li>
+          <li><a href="/data-toolkit/">Data Bench</a></li>
+          <li><a href="/link-studio/">Link Studio</a></li>
+          <li><a href="/freelance-invoice-kit/">Invoice &amp; Rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="/learn/">All guides</a></li>
+          <li><a href="/learn/pdf-file-size.html">Shrinking a PDF</a></li>
+          <li><a href="/learn/heic-to-jpg.html">HEIC to JPG</a></li>
+          <li><a href="/learn/document-scanning.html">Scanning documents</a></li>
+          <li><a href="/learn/utm-campaign-naming.html">UTM naming</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms of use</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Free browser tools</span>
+      <span>Your files never leave this browser.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

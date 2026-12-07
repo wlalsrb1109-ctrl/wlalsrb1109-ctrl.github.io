@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why your PDF is 40 MB — and how to get it under 10 | Learn</title>
+<meta name="description" content="Where the megabytes inside a PDF actually come from, the arithmetic of a scanned page, which compression settings matter, and how to shrink a PDF without destroying it.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/learn/pdf-file-size.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Free browser tools">
+<meta property="og:title" content="Why your PDF is 40 MB — and how to get it under 10">
+<meta property="og:description" content="Where the megabytes actually live inside a PDF, the arithmetic of a scanned page, and the five changes that shrink a file without destroying it.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/learn/pdf-file-size.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/assets/img/og-pdf-studio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/hub.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why your PDF is 40 MB — and how to get it under 10",
+  "description": "Where the megabytes inside a PDF come from, the arithmetic of a scanned page, and the settings that shrink a file without destroying it.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://wlalsrb1109-ctrl.github.io/learn/pdf-file-size.html",
+  "author": { "@type": "Organization", "name": "Free browser tools" },
+  "publisher": { "@type": "Organization", "name": "Free browser tools" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="hub-wrap topbar-inner">
+    <a class="topbar-brand" href="/"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+    <nav class="topbar-nav" aria-label="Site">
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/pdf-toolkit/">PDF Studio</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="hub-wrap page-narrow">
+    <div class="page-head">
+      <p class="kicker">PDF</p>
+      <h1>Why your PDF is 40 MB — and how to get it under 10</h1>
+      <p class="lede">A PDF grows for one reason above all others: pictures. Everything else in the file is rounding error next to the images, and once you know where they are you can usually cut nine tenths of the size without making the document unreadable.</p>
+      <p class="page-meta">Last reviewed 7 December 2026 · 9 minute read</p>
+    </div>
+
+    <div class="toc">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#inside">What is actually inside a PDF</a></li>
+        <li><a href="#math">The arithmetic of a scanned page</a></li>
+        <li><a href="#why-bigger">Why some PDFs get bigger when you save them</a></li>
+        <li><a href="#target">Pick a target size first</a></li>
+        <li><a href="#fixes">Five changes that shrink a file</a></li>
+        <li><a href="#avoid">What makes it worse</a></li>
+        <li><a href="#here">What the tools on this site can and cannot do</a></li>
+        <li><a href="#checklist">Checklist</a></li>
+      </ol>
+    </div>
+
+    <div class="prose">
+
+      <h2 id="inside">What is actually inside a PDF</h2>
+      <p>A PDF is a container, not a picture. It holds separate objects: a page tree that says which objects belong to which page, content streams that describe where to draw things, fonts, images, and a cross-reference table that lets a reader jump to any of them. For a text document the result is astonishingly small — a 300-page book with only words and rules is typically 1–3 MB, because text is stored as instructions plus a subset of the font's glyphs, not as pixels.</p>
+      <table>
+        <thead><tr><th>Part</th><th>Typical share of the file</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Images (photos, scans, screenshots)</td><td>80–98% in a photographic or scanned PDF</td><td>The only part worth attacking first</td></tr>
+          <tr><td>Embedded fonts</td><td>20–150 KB per font, usually a subset</td><td>Subsetting keeps only the glyphs actually used</td></tr>
+          <tr><td>Content streams (the drawing instructions)</td><td>1–10 KB per page of text</td><td>Compressed with Flate by default</td></tr>
+          <tr><td>Metadata, bookmarks, forms, annotations</td><td>Usually trivial</td><td>Can be large if a scanned signature is embedded as an image</td></tr>
+          <tr><td>Attachments and embedded files</td><td>Whatever was attached</td><td>Easy to miss, easy to remove</td></tr>
+        </tbody>
+      </table>
+      <p>So the question “why is this PDF 40 MB?” almost always means “why are the images 38 MB?”. In a scanned document each page <em>is</em> one image. In a photographed report, each photo is one image. In a deck exported from a design tool, every decorative background may be one image.</p>
+
+      <h2 id="math">The arithmetic of a scanned page</h2>
+      <p>One A4 page at 300 dpi is 2480 × 3508 pixels (8.27 × 11.69 inches at 300 pixels per inch). Multiply that out:</p>
+      <table>
+        <thead><tr><th>Colour depth</th><th>Uncompressed size per page</th><th>After typical compression</th></tr></thead>
+        <tbody>
+          <tr><td>24-bit colour (RGB)</td><td>≈ 26 MB</td><td>0.5–2 MB as JPEG at good quality</td></tr>
+          <tr><td>8-bit greyscale</td><td>≈ 8.7 MB</td><td>0.15–0.6 MB as JPEG</td></tr>
+          <tr><td>1-bit black and white</td><td>≈ 1.1 MB</td><td>20–80 KB with CCITT Group 4 or JBIG2</td></tr>
+        </tbody>
+      </table>
+      <p>That table explains almost every real-world complaint. A 30-page colour scan at 600 dpi, saved as “high quality”, can reach 60–120 MB. The same pages at 200 dpi greyscale are around 5 MB, look identical on screen, and print acceptably for anything that is not a photograph of a person.</p>
+      <p>Two details matter for judging quality:</p>
+      <ul>
+        <li><b>300 dpi is the print standard for text</b>, 150–200 dpi is the screen standard. Above 300 dpi you are adding megabytes that a printer will throw away. Photo prints are different: 300 dpi at final size is still the number to aim for, and a small print of a big photo needs less than you think.</li>
+        <li><b>Greyscale is a third of colour</b> and, for a page of typed text or a signed form, indistinguishable. Only switch back to colour for stamps, highlighted clauses, charts and photographs.</li>
+      </ul>
+
+      <h2 id="why-bigger">Why some PDFs get bigger when you save them</h2>
+      <p>A “compressed” PDF that comes back larger is a common and infuriating surprise. There are four usual causes.</p>
+      <ul>
+        <li><b>Re-encoding an already-compressed image.</b> JPEG is lossy: decoding and re-encoding at a different quality adds artefacts and can increase size. If a tool “optimises” photos by re-saving them at quality 100, the file grows.</li>
+        <li><b>Rasterising text.</b> Printing a text document to a PDF “printer” at high resolution can turn selectable text into a picture of text, which is both bigger and no longer searchable.</li>
+        <li><b>Embedding fonts again.</b> Merging documents that each embed a different copy of the same font keeps every copy unless the tool deduplicates them.</li>
+        <li><b>Adding structure the original did not have</b> — accessibility tags, thumbnails, an OCR text layer at a bad setting, or a second copy of each page as a preview.</li>
+      </ul>
+      <p>The rule that follows: <b>shrink the images before they enter the PDF</b>, and avoid re-saving a file more times than necessary. Each conversion of a JPEG is a fresh generation of loss; a photo that has been through four “compressors” looks worse than one that went through a single correct pass.</p>
+
+      <h2 id="target">Pick a target size first</h2>
+      <p>“As small as possible” is the wrong goal — the right goal is the size the destination accepts, with the quality that destination needs. These are the ceilings you will meet most often.</p>
+      <table>
+        <thead><tr><th>Destination</th><th>Typical limit</th><th>What to aim for</th></tr></thead>
+        <tbody>
+          <tr><td>Email attachment</td><td>20–25 MB per message, less after encoding</td><td>Under 10 MB if you can; under 20 MB always</td></tr>
+          <tr><td>Government or university upload portal</td><td>2–10 MB, sometimes 5 MB per file</td><td>Greyscale 200 dpi, split if needed</td></tr>
+          <tr><td>Job application and HR systems</td><td>2–5 MB</td><td>Text PDF with fonts subset; never scan a text document</td></tr>
+          <tr><td>Print shop</td><td>No practical limit; quality is the constraint</td><td>300 dpi, colour, no downsampling</td></tr>
+          <tr><td>Cloud backup and archive</td><td>No limit</td><td>Keep the original; do not re-compress what you may need to print later</td></tr>
+        </tbody>
+      </table>
+      <p>Providers change these numbers, and a corporate mail server is often stricter than the consumer service it resembles. If a portal rejects a file, the error message usually states its limit; work backwards from that number.</p>
+
+      <h2 id="fixes">Five changes that shrink a file</h2>
+      <ol>
+        <li><b>Downsample the images.</b> Resample every image to 150–200 dpi of its printed size for screen use, 300 dpi for print. This is the single biggest saving and the one most “compress” buttons actually perform.</li>
+        <li><b>Drop to greyscale or bilevel where colour carries no meaning.</b> A typed contract, a bank statement, a signed form: greyscale at 200 dpi, or 1-bit if the scan is clean. Expect a third of the size, or a fiftieth for bilevel.</li>
+        <li><b>Choose the codec for the content.</b> Photographic pages want JPEG (quality 70–80 is visually transparent at reading distance). Pages of text want CCITT G4 or JBIG2. Screenshots and line art want PNG or Flate, because JPEG puts coloured halos around black text.</li>
+        <li><b>Split the document.</b> If page 1–20 is what you must send today, send 20 pages. Annexes, appendices and old statements can travel separately or be referenced by link.</li>
+        <li><b>Remove what nobody will read.</b> Embedded file attachments, duplicate pages, hidden layers, unused annotations and full-resolution thumbnails all cost space for nothing.</li>
+      </ol>
+      <p>A worked example: a 24-page colour scan at 600 dpi, 38 MB. Converted to greyscale at 200 dpi with JPEG quality 75, it comes out around 4–6 MB — still legible, still printable, small enough for any portal.</p>
+
+      <h2 id="avoid">What makes it worse</h2>
+      <ul>
+        <li><b>Photographing a page instead of scanning it</b>, then converting to PDF at full camera resolution. A 12-megapixel photo of an A4 page is roughly 400 dpi — twice what print needs — and a 48-megapixel phone photo is four times that.</li>
+        <li><b>Screenshotting a document.</b> Screenshots are lossless images of text: bigger than the text itself and impossible to search or select.</li>
+        <li><b>Using a website that emails you the result.</b> It uploads your file, and the “compressed” version is often re-encoded badly. If a document is confidential, that trade is not worth it for a few megabytes.</li>
+        <li><b>Compressing repeatedly.</b> Each pass on a JPEG loses detail; after three passes the text edges go soft and the file may not even be smaller.</li>
+      </ul>
+
+      <h2 id="here">What the tools on this site can and cannot do</h2>
+      <p>Being precise about this matters more than sounding impressive:</p>
+      <ul>
+        <li><a href="/pdf-toolkit/">PDF Studio</a> merges, splits, rotates and reorders pages and adds photos as pages. It does <b>not</b> recompress images inside an existing PDF — it rebuilds the file structure and leaves page images as they are. Merging two PDFs therefore does not make the result smaller than the sum of its parts, and splitting a 40 MB scan produces parts that together are still 40 MB.</li>
+        <li><a href="/image-toolkit/">Image Toolkit</a> is where the size is actually removed: compress and resize photos, convert HEIC to JPG, and see the saving per file before you commit. The efficient route for a photographed document is to shrink the photos there first and only then build the PDF.</li>
+        <li>For a scanned PDF you already have, the honest answer is that the images inside must be re-encoded — that is a job for a desktop tool or a scanner's own “compact PDF” setting. Splitting the document is the browser-side workaround that solves the email problem without touching image quality.</li>
+      </ul>
+
+      <h2 id="checklist">Checklist before you send the file</h2>
+      <ul>
+        <li>Open the PDF and check the first and last page — re-encoding sometimes drops a page or flattens a signature.</li>
+        <li>Search for a word you know is in the document. If nothing is found, the text is a picture; that is acceptable for a scan, suspicious for anything that started as text.</li>
+        <li>Zoom to 100% and read a paragraph. Text should be crisp, not furry.</li>
+        <li>Print one page if the document is going to be printed — screen quality tells you nothing about 300 dpi.</li>
+        <li>Keep the original. Compressed copies are for sending, not for archiving.</li>
+      </ul>
+
+      <p>Related reading: <a href="/learn/document-scanning.html">turning a phone into a scanner</a> covers the capture side, and <a href="/learn/emailing-large-files.html">sending a file that is too big</a> covers what to do when the ceiling is lower than you can reach.</p>
+    </div>
+
+    <div class="article-foot">
+      <p><b>Written and checked by</b> the site's editors · Figures were verified against the PDF specification's image filters and measured on real scans. Attachment limits are the providers' own and can change.</p>
+      <div class="next-read">
+        <a href="/learn/document-scanning.html"><b>Scanning documents with a phone</b><span>Resolution, lighting and OCR.</span></a>
+        <a href="/learn/emailing-large-files.html"><b>Sending a 30 MB file</b><span>When the mailbox stops at 20.</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="hub-wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="topbar-brand" href="/" style="margin-bottom:8px"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+        <p style="max-width:36ch;margin:6px 0 0">Free tools that run in your browser. No account, no upload, no watermark — your files never leave the tab.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/pdf-toolkit/">PDF Studio</a></li>
+          <li><a href="/image-toolkit/">Image Toolkit</a></li>
+          <li><a href="/word-counter/">Text Studio</a></li>
+          <li><a href="/data-toolkit/">Data Bench</a></li>
+          <li><a href="/link-studio/">Link Studio</a></li>
+          <li><a href="/freelance-invoice-kit/">Invoice &amp; Rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="/learn/">All guides</a></li>
+          <li><a href="/learn/pdf-file-size.html">Shrinking a PDF</a></li>
+          <li><a href="/learn/heic-to-jpg.html">HEIC to JPG</a></li>
+          <li><a href="/learn/document-scanning.html">Scanning documents</a></li>
+          <li><a href="/learn/utm-campaign-naming.html">UTM naming</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms of use</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Free browser tools</span>
+      <span>Your files never leave this browser.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

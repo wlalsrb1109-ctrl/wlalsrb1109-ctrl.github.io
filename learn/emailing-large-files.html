@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sending a 30 MB file when the mailbox stops at 20 | Learn</title>
+<meta name="description" content="Why email attachment limits exist, why your file grows on the way out, four routes that actually deliver a large document, and the security you trade for a download link.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/learn/emailing-large-files.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Free browser tools">
+<meta property="og:title" content="Sending a 30 MB file when the mailbox stops at 20">
+<meta property="og:description" content="Why attachments grow in transit, four routes that deliver, and what a download link costs you.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/learn/emailing-large-files.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/assets/img/og-pdf-studio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/hub.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Sending a 30 MB file when the mailbox stops at 20",
+  "description": "Why email limits exist, why attachments grow, four working routes and the security trade of a download link.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://wlalsrb1109-ctrl.github.io/learn/emailing-large-files.html",
+  "author": { "@type": "Organization", "name": "Free browser tools" },
+  "publisher": { "@type": "Organization", "name": "Free browser tools" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="hub-wrap topbar-inner">
+    <a class="topbar-brand" href="/"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+    <nav class="topbar-nav" aria-label="Site">
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/pdf-toolkit/">PDF Studio</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="hub-wrap page-narrow">
+    <div class="page-head">
+      <p class="kicker">Documents</p>
+      <h1>Sending a 30 MB file when the mailbox stops at 20</h1>
+      <p class="lede">The attachment limit is not the size of your file — it is the size of your file after the mail system has encoded it, which is roughly a third bigger. Knowing that turns a mysterious bounce into arithmetic, and usually into a smaller file.</p>
+      <p class="page-meta">Last reviewed 7 December 2026 · 6 minute read</p>
+    </div>
+
+    <div class="toc">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#why">Why the limit is lower than your file</a></li>
+        <li><a href="#shrink">Try the file first, not the route</a></li>
+        <li><a href="#routes">Four routes that deliver</a></li>
+        <li><a href="#links">What a download link costs you</a></li>
+        <li><a href="#recipient">Making sure the recipient can open it</a></li>
+        <li><a href="#checklist">Checklist</a></li>
+      </ol>
+    </div>
+
+    <div class="prose">
+
+      <h2 id="why">Why the limit is lower than your file</h2>
+      <p>Email was designed for text. Binary files are carried inside it as base64 text — every three bytes become four characters — so an attachment of 20 MB travels as roughly 27 MB of message. Mail servers also add headers, MIME boundaries and sometimes a second copy in the sent folder. That is why a 20 MB PDF bounces from a mailbox that claims 20 MB.</p>
+      <p>Typical consumer limits, before encoding:</p>
+      <table>
+        <thead><tr><th>Service</th><th>Send limit (encoded message)</th><th>Practical attachment</th></tr></thead>
+        <tbody>
+          <tr><td>Gmail</td><td>25 MB</td><td>About 18 MB</td></tr>
+          <tr><td>Outlook.com / Microsoft 365</td><td>20–25 MB by default (administrators can raise it)</td><td>About 15–18 MB</td></tr>
+          <tr><td>Naver Mail</td><td>10 MB per message for standard attachments</td><td>About 7 MB</td></tr>
+          <tr><td>Corporate mail (Exchange, Google Workspace)</td><td>Set by the administrator; often 10–25 MB, sometimes 50 MB</td><td>Ask, do not guess</td></tr>
+        </tbody>
+      </table>
+      <p>These numbers change, and a corporate gateway can be much stricter than the consumer service it resembles. The important point is the ratio: <b>your usable attachment size is roughly three quarters of the advertised limit.</b></p>
+
+      <h2 id="shrink">Try the file first, not the route</h2>
+      <p>Most “too big to email” files are documents that were never compressed at all: a phone scan at full camera resolution, a PDF made by screenshotting pages, or a slide deck with unoptimised photos. Three fixes solve the majority of cases without changing how you send anything.</p>
+      <ol>
+        <li><b>Re-scan or re-export at 200 dpi, greyscale</b> if the document is text. A 24-page colour scan at 600 dpi can drop from 38 MB to about 5 MB and remain perfectly readable.</li>
+        <li><b>Compress the images inside the document</b> — resize photos to the size they will be printed and re-encode at quality 80–85. Browser tools do this locally, so a confidential document does not have to be uploaded to a stranger's server.</li>
+        <li><b>Split it.</b> If page 1–12 is what the recipient needs today, send 12 pages. Annexes and appendices can follow.</li>
+      </ol>
+      <p>What not to do: zip a PDF. PDFs are already compressed, so a ZIP saves a few percent, and some corporate mail filters strip or quarantine archives outright. Worse, a password-protected ZIP is blocked by many gateways because it cannot be scanned.</p>
+
+      <h2 id="routes">Four routes that deliver</h2>
+      <table>
+        <thead><tr><th>Route</th><th>Works when</th><th>Watch out for</th></tr></thead>
+        <tbody>
+          <tr><td><b>Split into two emails</b></td><td>The document has natural parts</td><td>Say clearly which email holds which pages</td></tr>
+          <tr><td><b>Cloud link with an expiry</b></td><td>Any size; the recipient is on the same cloud or can open a public link</td><td>Anyone with the link can download unless you restrict it</td></tr>
+          <tr><td><b>Your own server or a file-transfer service</b></td><td>The file is large and confidential</td><td>Expiry, password, download log — check all three exist</td></tr>
+          <tr><td><b>A messaging app</b></td><td>Speed matters more than formality</td><td>Compresses images; may be blocked on a work device</td></tr>
+        </tbody>
+      </table>
+      <p>For a document going to a lawyer, an accountant, a landlord or a government office, the cloud link is usually the right compromise — provided you set an expiry and, for anything sensitive, a password sent through a different channel (a phone call, not a second email).</p>
+
+      <h2 id="links">What a download link costs you</h2>
+      <p>A link is not free of risk, it moves the risk. Four things to decide deliberately:</p>
+      <ul>
+        <li><b>Who can open it.</b> “Anyone with the link” means exactly that: forwarding the email forwards access. If the service supports per-person sharing, use it.</li>
+        <li><b>How long it lives.</b> Set an expiry measured in days, not “never”. A link that works forever is a copy you have lost control of.</li>
+        <li><b>Whether it is scanned on the way.</b> Corporate mail gateways and antivirus services fetch links to inspect attachments. That is usually fine, but it means “only the recipient downloaded it” is not something the service can promise.</li>
+        <li><b>What the recipient sees.</b> A link asking them to create an account is a link many people will not open. Prefer a service that lets them download without signing up.</li>
+      </ul>
+      <p>If the content is a contract or an ID document, say in the email what the link contains and when it expires. That one sentence prevents the “I could not open it” reply a week later.</p>
+
+      <h2 id="recipient">Making sure the recipient can open it</h2>
+      <p>A delivered file is not a received file. Check the format against the person, not against your own device:</p>
+      <ul>
+        <li><b>PDF</b> is the safest document format — but a form that must be filled in needs a PDF viewer that supports forms, and a scanned PDF cannot be edited at all.</li>
+        <li><b>DOCX and XLSX</b> open on most computers, less reliably on phones. If the reader may not have an office suite, send a PDF as well.</li>
+        <li><b>HEIC photos</b> do not open on Windows without an extension or in Chrome. Convert to JPG before sending.</li>
+        <li><b>7z, RAR and some ZIP variants</b> need extra software on Windows and macOS. A plain ZIP is the only archive format worth sending.</li>
+        <li><b>Very long file names and non-Latin characters</b> break on some servers. Keep the name under about 60 characters and avoid spaces.</li>
+      </ul>
+
+      <h2 id="checklist">Checklist</h2>
+      <ol>
+        <li>Check the size after compression, not before: file size × 1.37 against the limit.</li>
+        <li>Compress or split the document before changing the delivery method.</li>
+        <li>Never send a passport, ID or contract through a link that has no expiry.</li>
+        <li>Send the password separately, by a different channel.</li>
+        <li>Name the file with a date and a subject; say in the email exactly what is attached.</li>
+        <li>Ask for a one-line confirmation of receipt when the document matters.</li>
+        <li>Keep your own copy. Neither email nor a cloud link is a backup.</li>
+      </ol>
+      <p>The tools that do the first two steps here run in your browser: <a href="/pdf-toolkit/">PDF Studio</a> to split and reorder pages, and <a href="/image-toolkit/">Image Toolkit</a> to compress the photos before they become pages. For why files get that large in the first place, see <a href="/learn/pdf-file-size.html">Why your PDF is 40 MB</a>.</p>
+    </div>
+
+    <div class="article-foot">
+      <p><b>Written and checked by</b> the site's editors · Limits are the providers' published figures as of December 2026 and can change; base64 overhead is fixed by the MIME standard at roughly 33%.</p>
+      <div class="next-read">
+        <a href="/learn/pdf-file-size.html"><b>Why your PDF is 40 MB</b><span>Where the size comes from.</span></a>
+        <a href="/learn/document-scanning.html"><b>Scanning documents</b><span>Get it right at capture.</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="hub-wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="topbar-brand" href="/" style="margin-bottom:8px"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+        <p style="max-width:36ch;margin:6px 0 0">Free tools that run in your browser. No account, no upload, no watermark — your files never leave the tab.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/pdf-toolkit/">PDF Studio</a></li>
+          <li><a href="/image-toolkit/">Image Toolkit</a></li>
+          <li><a href="/word-counter/">Text Studio</a></li>
+          <li><a href="/data-toolkit/">Data Bench</a></li>
+          <li><a href="/link-studio/">Link Studio</a></li>
+          <li><a href="/freelance-invoice-kit/">Invoice &amp; Rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="/learn/">All guides</a></li>
+          <li><a href="/learn/pdf-file-size.html">Shrinking a PDF</a></li>
+          <li><a href="/learn/heic-to-jpg.html">HEIC to JPG</a></li>
+          <li><a href="/learn/document-scanning.html">Scanning documents</a></li>
+          <li><a href="/learn/utm-campaign-naming.html">UTM naming</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms of use</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Free browser tools</span>
+      <span>Your files never leave this browser.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

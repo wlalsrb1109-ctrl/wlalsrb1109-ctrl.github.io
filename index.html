@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free browser tools — PDF, images, text, data and paperwork</title>
-<meta name="description" content="Free tools that run in your browser: merge and split PDFs, compress and convert images including HEIC, count words and check readability, convert JSON to CSV and back, build a tagged campaign link with a QR code, and generate invoices, quotes, contracts and NDAs. Nothing is uploaded.">
+<meta name="description" content="Ten free tools that run in your browser: merge and split PDFs, compress and convert images including HEIC, count words and check readability, convert JSON to CSV and back, build a tagged campaign link with a QR code, generate invoices, quotes and contracts. Nothing is uploaded.">
 <meta name="google-adsense-account" content="ca-pub-2460413037129320">
 <link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/">
 <meta name="theme-color" content="#f7f6f2">
@@ -17,7 +17,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/hub.css">
+<link rel="stylesheet" href="assets/site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,17 +31,73 @@
   "inLanguage": "en"
 }
 </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my files uploaded to a server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Every tool processes the file inside your browser tab using the File API, and the result is saved to your device by your browser. There is no server endpoint that receives a document. You can confirm it yourself: open the developer tools, watch the Network tab while you process a 10 MB file, and you will see no request carrying it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account or an email address?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. There is no sign-up, no login and no newsletter. Nothing on the site asks for a name, an email address or a password, and the tools keep working if you never buy anything." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it really free? What is the catch?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The tools are free with no watermark and no page limit, and advertising pays for the hosting. Two optional paid items exist — a downloadable Quote & SOW Pro Pack and a $9 lifetime licence for the AI Chat Exporter extension — but no free feature is locked behind them." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the tools work offline?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Once a tool page has loaded, it keeps working with the network off, because the processing happens locally. Reloading the page requires a connection, and a tab that is closed loses the work in progress." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the documents these tools generate commercially?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. You keep all rights in the files you process and the documents you generate, including invoices, quotes and contracts used in your own business. The templates are a starting point and not legal or tax advice, so have a professional check anything that matters." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which browsers are supported?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Current Chrome, Edge, Firefox and Safari, on desktop and on phones. The PDF and image tools rely on modern browser APIs; very old browsers may not run them. The AI Chat Exporter is a Chrome extension and needs Chrome or a Chromium-based browser." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I close the tab by accident?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Work held in a tab is lost when the tab closes, because no copy exists anywhere else. The freelance tools (contract, quote, invoice) keep a draft of the form fields in your own browser's local storage, so reopening the page usually restores what you typed. Your original file on disk is never changed." }
+    }
+  ]
+}
+</script>
 </head>
 <body>
+
+<header class="topbar">
+  <div class="hub-wrap topbar-inner">
+    <a class="topbar-brand" href="/"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+    <nav class="topbar-nav" aria-label="Site">
+      <a href="/" aria-current="page">Tools</a>
+      <a href="/learn/">Learn</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
 <main class="hub-wrap">
   <section class="hub-hero">
     <h1>Free tools that run in your browser</h1>
-    <p class="hub-lede">No account, no upload, no watermark. Every tool here does its work on your own device: your PDF, your photos, your data and your client paperwork never leave the tab they were opened in.</p>
+    <p class="hub-lede">Ten tools for everyday document work — PDFs, photos, text, data, campaign links and freelance paperwork. No account, no upload, no watermark. Every tool does its work on your own device: your file never leaves the tab it was opened in.</p>
   </section>
 
   <ul class="hub-points">
-    <li><b>Nothing uploaded</b>The file is processed by JavaScript in your browser. There is no server copy to leak or delete.</li>
+    <li><b>Nothing uploaded</b>The file is processed by JavaScript in your browser. There is no server copy to leak, retain or delete.</li>
     <li><b>Free, really</b>No account, no page limit, no watermark. The pages are supported by advertising.</li>
     <li><b>Works offline</b>Once a tool has loaded, disconnecting does not stop it.</li>
   </ul>
@@ -58,7 +117,7 @@
     <a class="hub-card is-lead" href="/word-counter/">
       <span class="hub-tag">New · free</span>
       <h3>Text Studio — word count, reading level</h3>
-      <p>Count words and characters as you type, check the reading level, see which character limits a post or meta description allows, and compare your resume with a job ad.</p>
+      <p>Count words and characters as you type, check the reading level, see which character limits a post or meta description allows, and compare your résumé with a job ad.</p>
     </a>
     <a class="hub-card" href="/pdf-toolkit/guide.html">
       <span class="hub-tag">Guide</span>
@@ -105,10 +164,10 @@
     </a>
   </div>
 
-  <p class="hub-section-title">Browser extensions</p>
+  <p class="hub-section-title">Browser extension</p>
   <div class="hub-grid">
     <a class="hub-card is-lead" href="/ai-chat-exporter/">
-      <span class="hub-tag">New · Chrome</span>
+      <span class="hub-tag">Chrome · free</span>
       <h3>AI Chat Exporter — ChatGPT &amp; Claude to PDF</h3>
       <p>Save the conversation on screen as a clean PDF, Markdown or single-file HTML. Code, tables and formulas keep their structure, and nothing is uploaded.</p>
     </a>
@@ -141,33 +200,125 @@
       <h3>Rate Calculator</h3>
       <p>Turn a target monthly income into an hourly and per-project rate, with billable hours and overhead taken into account.</p>
     </a>
-    <a class="hub-card" href="/quote-sow-kit/guide.html">
-      <span class="hub-tag">Guide</span>
-      <h3>How to write a quote and a SOW</h3>
-      <p>The eight clauses that prevent scope creep, how to split milestone payments, and the wording for revisions and late payment.</p>
-    </a>
     <a class="hub-card" href="/freelance-contract-kit/guide.html">
       <span class="hub-tag">Guide</span>
       <h3>The nine clauses that prevent disputes</h3>
       <p>Scope, payment, revisions, change control, IP, confidentiality, termination and liability — in plain English.</p>
     </a>
+    <a class="hub-card" href="/quote-sow-kit/guide.html">
+      <span class="hub-tag">Guide</span>
+      <h3>How to write a quote and a SOW</h3>
+      <p>The eight clauses that prevent scope creep, how to split milestone payments, and the wording for revisions and late payment.</p>
+    </a>
   </div>
 
-  <p class="hub-note" style="margin-top:22px">Every page is static and open source. The data you type or drop in never reaches a server, so the tools are safe for contracts, payslips, ID copies and personal photos. The PDF, image and data tools keep everything in the tab's memory; the freelance kits save a draft in your own browser's local storage.</p>
+  <div class="prose" style="margin-top:3rem;max-width:780px">
+    <h2 style="margin-top:0">What this site is, and what it is not</h2>
+    <p>This is a small, independent collection of tools built around one idea: the work most “free online converters” send to a server can be done on the device in your hand. Merging two PDFs, resizing a photo, counting the words in a cover letter, turning a JSON export into a spreadsheet, writing an invoice — none of that needs a data centre, and doing it locally means a signed contract or a passport scan never leaves your laptop.</p>
+    <p>Each tool is a static page. There is no account system, no database and no upload endpoint, and the source of every page is public on GitHub so the claim can be checked rather than believed. Where a tool needs a real library — <code>pdf-lib</code> for rebuilding PDFs, <code>pdf.js</code> for page previews, <code>fflate</code> for ZIP files, <code>heic2any</code> for HEIC photos — the file is stored on this domain instead of a CDN, so nothing about your visit is shared with another company and the tool still works when a third party is down.</p>
+    <p>The guides are written from the implementation, with the limits stated plainly: PDF Studio reorganises pages but does not recompress the images inside an existing PDF, and a browser cannot OCR a three-hundred-page archive. Knowing what a tool will not do is more useful than a longer feature list, so each page says both.</p>
+    <p><a href="/about.html">More about how the tools are built and tested →</a></p>
+  </div>
 
-  <footer class="hub-foot">
-    <a href="/pdf-toolkit/privacy.html">Privacy</a>
-    <a href="/pdf-toolkit/terms.html">Terms</a>
-    <a href="/pdf-toolkit/">PDF Studio</a>
-    <a href="/image-toolkit/">Image Toolkit</a>
-    <a href="/word-counter/">Word Counter</a>
-    <a href="/data-toolkit/">JSON ⇄ CSV</a>
-    <a href="/link-studio/">UTM &amp; QR</a>
-    <a href="/quote-sow-kit/">Quote &amp; SOW</a>
-    <a href="/freelance-invoice-kit/">Invoice</a>
-    <a href="/ai-chat-exporter/">AI Chat Exporter</a>
-    <a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source</a>
-  </footer>
+  <p class="hub-section-title" id="learn">Learn</p>
+  <div class="learn-grid">
+    <a class="learn-card" href="/learn/pdf-file-size.html">
+      <span class="tag">PDF · 9 min</span>
+      <h3>Why your PDF is 40 MB — and how to get it under 10</h3>
+      <p>Where the megabytes actually live inside a PDF, and the five changes that shrink a file without destroying it.</p>
+    </a>
+    <a class="learn-card" href="/learn/heic-to-jpg.html">
+      <span class="tag">Images · 7 min</span>
+      <h3>HEIC to JPG: why iPhone photos will not open</h3>
+      <p>What the format is, why Windows and older browsers refuse it, and which parts of the original cannot come back.</p>
+    </a>
+    <a class="learn-card" href="/learn/document-scanning.html">
+      <span class="tag">Documents · 8 min</span>
+      <h3>Turn a phone into a scanner that produces a usable PDF</h3>
+      <p>Resolution you actually need, lighting that beats a flatbed, searchable text, and archiving that lasts.</p>
+    </a>
+    <a class="learn-card" href="/learn/utm-campaign-naming.html">
+      <span class="tag">Analytics · 8 min</span>
+      <h3>A UTM naming system your report can still read</h3>
+      <p>A taxonomy that does not drift, the mistakes that split one channel into two, and printed QR codes.</p>
+    </a>
+    <a class="learn-card" href="/learn/browser-privacy-uploads.html">
+      <span class="tag">Privacy · 8 min</span>
+      <h3>What “processed in your browser” really means</h3>
+      <p>How local processing works, how to verify a site with two checks, and where the approach hits a wall.</p>
+    </a>
+    <a class="learn-card" href="/learn/emailing-large-files.html">
+      <span class="tag">Documents · 6 min</span>
+      <h3>Sending a 30 MB file when the mailbox stops at 20</h3>
+      <p>Why attachments grow in transit, four routes that deliver, and what a download link costs you.</p>
+    </a>
+  </div>
+  <p style="margin-top:14px"><a href="/learn/">All guides and articles →</a></p>
+
+  <div class="prose" style="margin-top:2.6rem;max-width:780px">
+    <h2>Questions people ask</h2>
+    <h3>Are my files uploaded to a server?</h3>
+    <p>No. Every tool processes the file inside your browser tab using the File API, and the result is saved to your device by your browser. There is no endpoint that receives a document. You can confirm it yourself: open the developer tools, watch the Network tab while you process a 10 MB file, and no request carrying it will appear.</p>
+    <h3>Do I need an account?</h3>
+    <p>No sign-up, no login, no newsletter. Nothing on the site asks for a name, an email address or a password.</p>
+    <h3>Is it really free?</h3>
+    <p>Yes — no watermark, no page limit, no “upgrade to download”. Advertising pays for the hosting, and two optional paid downloads exist for people who want more, without locking any free feature.</p>
+    <h3>Do the tools work offline?</h3>
+    <p>Once a tool page has loaded it keeps working with the network off, because the work is local. Reloading needs a connection, and closing a tab loses work in progress.</p>
+    <h3>Can I use the generated documents commercially?</h3>
+    <p>Yes. You keep the rights in the files you process and the documents you generate, including invoices and contracts used in your own business. The templates are a starting point, not legal or tax advice.</p>
+    <h3>What happens if I close the tab?</h3>
+    <p>The work in that tab is lost, because no copy exists anywhere else. The freelance tools keep a draft of the form fields in your own browser's local storage, so reopening the page usually restores what you typed. Your original file is never modified.</p>
+  </div>
+
+  <p class="hub-note" style="margin-top:28px">Every page is static and open source. The data you type or drop in never reaches a server, so the tools are safe for contracts, payslips, ID copies and personal photos. The PDF, image and data tools keep everything in the tab's memory; the freelance kits save a draft in your own browser's local storage.</p>
 </main>
+
+<footer class="site-foot">
+  <div class="hub-wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="topbar-brand" href="/" style="margin-bottom:8px"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+        <p style="max-width:36ch;margin:6px 0 0">Free tools that run in your browser. No account, no upload, no watermark — your files never leave the tab.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/pdf-toolkit/">PDF Studio</a></li>
+          <li><a href="/image-toolkit/">Image Toolkit</a></li>
+          <li><a href="/word-counter/">Text Studio</a></li>
+          <li><a href="/data-toolkit/">Data Bench</a></li>
+          <li><a href="/link-studio/">Link Studio</a></li>
+          <li><a href="/freelance-invoice-kit/">Invoice &amp; Rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="/learn/">All guides</a></li>
+          <li><a href="/learn/pdf-file-size.html">Shrinking a PDF</a></li>
+          <li><a href="/learn/heic-to-jpg.html">HEIC to JPG</a></li>
+          <li><a href="/learn/document-scanning.html">Scanning documents</a></li>
+          <li><a href="/learn/utm-campaign-naming.html">UTM naming</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms of use</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Free browser tools</span>
+      <span>Your files never leave this browser.</span>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>

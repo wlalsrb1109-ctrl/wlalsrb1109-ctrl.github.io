@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wlalsrb1109-ctrl.github.io/</loc></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/about.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/contact.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/privacy.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/terms.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/learn/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/learn/pdf-file-size.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/learn/heic-to-jpg.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/learn/document-scanning.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/learn/utm-campaign-naming.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/learn/browser-privacy-uploads.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/learn/emailing-large-files.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://wlalsrb1109-ctrl.github.io/pdf-toolkit/</loc></url>
   <url><loc>https://wlalsrb1109-ctrl.github.io/pdf-toolkit/guide.html</loc></url>
   <url><loc>https://wlalsrb1109-ctrl.github.io/pdf-toolkit/about.html</loc></url>
@@ -30,6 +41,8 @@
   <url><loc>https://wlalsrb1109-ctrl.github.io/freelance-contract-kit/guide.html</loc></url>
   <url><loc>https://wlalsrb1109-ctrl.github.io/freelance-contract-kit/pro.html</loc></url>
   <url><loc>https://wlalsrb1109-ctrl.github.io/freelance-contract-kit/about.html</loc></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/freelance-contract-kit/privacy.html</loc></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/freelance-contract-kit/terms.html</loc></url>
   <url><loc>https://wlalsrb1109-ctrl.github.io/quote-sow-kit/</loc></url>
   <url><loc>https://wlalsrb1109-ctrl.github.io/quote-sow-kit/guide.html</loc></url>
   <url><loc>https://wlalsrb1109-ctrl.github.io/quote-sow-kit/pro.html</loc></url>
@@ -40,6 +53,8 @@
   <url><loc>https://wlalsrb1109-ctrl.github.io/freelance-invoice-kit/rate-calculator.html</loc></url>
   <url><loc>https://wlalsrb1109-ctrl.github.io/freelance-invoice-kit/pro.html</loc></url>
   <url><loc>https://wlalsrb1109-ctrl.github.io/freelance-invoice-kit/about.html</loc></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/freelance-invoice-kit/privacy.html</loc></url>
+  <url><loc>https://wlalsrb1109-ctrl.github.io/freelance-invoice-kit/terms.html</loc></url>
   <url><loc>https://wlalsrb1109-ctrl.github.io/ai-chat-exporter/</loc></url>
   <url><loc>https://wlalsrb1109-ctrl.github.io/ai-chat-exporter/guide.html</loc></url>
   <url><loc>https://wlalsrb1109-ctrl.github.io/ai-chat-exporter/privacy.html</loc></url>

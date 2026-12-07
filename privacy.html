@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — what this site receives, and what it never receives</title>
+<meta name="description" content="Privacy policy for all tools on this domain: files are processed in your browser and never uploaded, the site sets no cookies of its own, and advertising is served by Google AdSense.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/privacy.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free browser tools">
+<meta property="og:title" content="Privacy policy — what this site receives, and what it never receives">
+<meta property="og:description" content="Files stay in your browser, the site sets no cookies of its own, and advertising is served by Google AdSense.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/privacy.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/assets/img/og-pdf-studio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/hub.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Privacy policy",
+  "url": "https://wlalsrb1109-ctrl.github.io/privacy.html",
+  "isPartOf": { "@type": "WebSite", "name": "Free browser tools", "url": "https://wlalsrb1109-ctrl.github.io/" },
+  "inLanguage": "en"
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="hub-wrap topbar-inner">
+    <a class="topbar-brand" href="/"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+    <nav class="topbar-nav" aria-label="Site">
+      <a href="/">Tools</a>
+      <a href="/learn/">Learn</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html" aria-current="page">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="hub-wrap page-narrow">
+    <div class="page-head">
+      <p class="kicker">Legal</p>
+      <h1>Privacy policy</h1>
+      <p class="lede">This policy covers every page on <b>wlalsrb1109-ctrl.github.io</b>, including the PDF, image, text, data, link, freelance paperwork and invoice tools, and the AI Chat Exporter extension's website.</p>
+      <p class="page-meta">Last updated: 7 December 2026</p>
+    </div>
+
+    <div class="prose" style="margin-top:2rem">
+
+      <h2 id="short">1. The short version</h2>
+      <ul>
+        <li><b>Your files are never uploaded.</b> Every tool processes the file inside your browser tab. There is no server that receives it, so there is no copy to retain, sell or lose.</li>
+        <li><b>There is no account.</b> No name, email address or password is required to use any tool.</li>
+        <li><b>The site sets no cookies of its own</b> and runs no analytics script.</li>
+        <li><b>Advertising is served by Google AdSense</b>, which may use cookies to personalise ads. Section 7 explains this and how to opt out.</li>
+        <li><b>Two optional purchases</b> (a Pro Pack download and the extension licence) are handled by Gumroad, which processes the payment; this site never sees your card details.</li>
+      </ul>
+
+      <h2 id="never">2. What this site never receives</h2>
+      <ul>
+        <li>The files you add to a tool — PDFs, photos, CSVs, JSON, HEIC files — and anything inside them: text, names, numbers, images, metadata.</li>
+        <li>File names, file sizes, page counts, image dimensions or checksums.</li>
+        <li>The text you type into the word counter, the fields of a contract or invoice, the links you build, and the drafts the freelance tools save.</li>
+        <li>An email address, a name, a phone number or a password. None is asked for.</li>
+      </ul>
+      <p>There is no technical route for this information to leave: the tools make no network request that contains it. Anything you want to check yourself can be verified in your browser's developer tools — the <a href="/learn/browser-privacy-uploads.html">guide on browser processing</a> shows how.</p>
+
+      <h2 id="processing">3. How a file is processed</h2>
+      <p>When you choose a file, JavaScript in the page reads it with the browser's File API and holds it in the tab's memory as a byte array. The tool works on that copy — rebuilding a PDF, re-encoding an image, parsing JSON — and hands the result back to the browser as a download. Closing or reloading the tab discards everything held in memory.</p>
+      <p>The PDF, image, text, data and link tools do not write your file to local storage, to a database or to a cache that survives the tab. The three freelance tools (contract, quote, invoice) are the exception, and only for your convenience: they can keep a draft of <em>the form fields you typed</em> in your own browser's local storage so that a reload does not lose your work. That draft never leaves your device, is not readable by this site, and can be cleared with the tool's reset button or by clearing site data in your browser.</p>
+
+      <h2 id="hosting">4. Hosting and server logs</h2>
+      <p>The site is a set of static files served by GitHub Pages (GitHub, Inc.). Like any web host, GitHub receives the request your browser makes — the page address, your IP address, the browser's user-agent string and the time — in order to deliver the page and protect the service from abuse. GitHub may keep standard logs under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">privacy statement</a>. The site's operator does not receive or keep those logs, and cannot connect an IP address to a person.</p>
+      <p>Because the pages are static, there is no login, no session and no database behind them.</p>
+
+      <h2 id="local">5. Local storage and the files a tool loads</h2>
+      <p>Pages load their own code from this domain. Four open-source libraries are stored on this domain rather than fetched from a CDN — <code>pdf-lib</code>, <code>pdf.js</code>, <code>fflate</code> and <code>heic2any</code> — so opening a tool makes no request to a third-party code host. Their licence texts are in each tool's <code>assets/vendor</code> folder.</p>
+      <p>Local storage is used only as described in section 3 (drafts in the freelance tools, and a saved-links list in Link Studio that you create yourself). It is stored by your browser, on your device, under this domain's name, and you can delete it at any time from your browser's settings.</p>
+
+      <h2 id="extension">6. The AI Chat Exporter extension</h2>
+      <p>If you install the Chrome extension, it runs in your browser and exports the conversation you are looking at to a file on your device. It does not send conversations, prompts, account details or browsing history anywhere, and it contains no analytics or advertising SDK. Its only optional outside request is a licence check with Gumroad, which sends a licence key and a product identifier — never the conversation. The extension's own privacy page has the full wording.</p>
+
+      <h2 id="ads">7. Advertising and cookies</h2>
+      <p>This site is supported by advertising delivered by <b>Google AdSense</b>. The site itself sets no cookies; the advertising system does, and this section explains what that means.</p>
+      <ul>
+        <li>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.</li>
+        <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the internet.</li>
+        <li>You may opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener nofollow">Google Ads Settings</a>, or opt out of a third-party vendor's use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="noopener nofollow">aboutads.info/choices</a> (US) or <a href="https://www.youronlinechoices.eu/" rel="noopener nofollow">youronlinechoices.eu</a> (EU).</li>
+        <li>Where the law requires consent for personalised advertising — in the EEA, the UK and Switzerland — that consent is requested before personalised ads are shown, and you can change your choice at any time through the consent link shown with the ads.</li>
+        <li>Google's own explanation of how it uses information from sites that use its services is at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener nofollow">policies.google.com/technologies/partner-sites</a>.</li>
+      </ul>
+      <p>Advertising never appears inside a file a tool produces: a generated PDF, an invoice, a QR code or an exported conversation contains no advertising, no tracking pixel and no link added by this site.</p>
+
+      <h2 id="analytics">8. Analytics</h2>
+      <p>No analytics or measurement script is installed on this site. Hit counts, if any, come from GitHub's hosting statistics, which are aggregate and do not identify visitors. If measurement is added later, this policy will say so before it goes live, and it will not read the contents of any file or form.</p>
+
+      <h2 id="purchases">9. Paid items</h2>
+      <p>Two optional products are sold through <b>Gumroad</b>: the Quote &amp; SOW Pro Pack and the AI Chat Exporter licence. When you buy one, Gumroad handles the checkout and the payment as the merchant of record; your card details go to Gumroad's payment processor and are never seen by this site. The site receives the information Gumroad shows on a sale — an email address, a licence key and the product — in order to send the download or validate a licence. Gumroad's own privacy policy governs the payment and the account you create there. Refund and support arrangements are described on the product page and in the receipt email.</p>
+      <p>Nothing on this site requires a purchase. Every free tool stays free, without an account or a watermark.</p>
+
+      <h2 id="children">10. Children</h2>
+      <p>This is a general-purpose utility site, not directed at children under 13. It does not knowingly collect personal information from anyone, children included, because it does not collect personal information at all.</p>
+
+      <h2 id="rights">11. Your rights</h2>
+      <p>Because the tools receive no personal data, there is normally nothing to access, correct, export or delete. If you have written to the site — for example through the public issue tracker — that message is the only personal information involved, and you can ask for it to be removed. Under the GDPR and UK GDPR you also have the right to object to processing, to lodge a complaint with a supervisory authority, and to withdraw consent for advertising cookies at any time using the links in section 7. California residents may request disclosure or deletion of personal information under the CCPA/CPRA; for information held by Google as an advertising provider, use Google's own controls.</p>
+      <p>Requests go through the <a href="/contact.html">contact page</a>; privacy requests are answered within seven days.</p>
+
+      <h2 id="changes">12. Changes to this policy</h2>
+      <p>When something here changes, the date at the top changes with it and the change is visible in the site's public repository history. Material changes — a new third-party service, a new kind of data — are described in the policy itself rather than hidden in a revision.</p>
+
+      <h2 id="contact">13. Contact</h2>
+      <p>Questions about this policy, or a request under section 11: use the <a href="/contact.html">contact page</a>. It lists the route for privacy requests and what to include.</p>
+
+      <hr>
+      <p style="font-size:.9rem;color:var(--ink-3)">The same principles are described in more technical detail on each tool's own privacy page, and in the extension's privacy page. Where those pages and this one differ, this page covers the whole domain.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="hub-wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="topbar-brand" href="/" style="margin-bottom:8px"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+        <p style="max-width:36ch;margin:6px 0 0">Free tools that run in your browser. No account, no upload, no watermark — your files never leave the tab.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/pdf-toolkit/">PDF Studio</a></li>
+          <li><a href="/image-toolkit/">Image Toolkit</a></li>
+          <li><a href="/word-counter/">Text Studio</a></li>
+          <li><a href="/data-toolkit/">Data Bench</a></li>
+          <li><a href="/link-studio/">Link Studio</a></li>
+          <li><a href="/freelance-invoice-kit/">Invoice &amp; Rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="/learn/">All guides</a></li>
+          <li><a href="/learn/pdf-file-size.html">Shrinking a PDF</a></li>
+          <li><a href="/learn/heic-to-jpg.html">HEIC to JPG</a></li>
+          <li><a href="/learn/document-scanning.html">Scanning documents</a></li>
+          <li><a href="/learn/utm-campaign-naming.html">UTM naming</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms of use</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Free browser tools</span>
+      <span>Your files never leave this browser.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

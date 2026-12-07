@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEIC to JPG: why iPhone photos will not open, and what you lose | Learn</title>
+<meta name="description" content="What the HEIC format is, why Windows and older browsers refuse it, how to convert iPhone photos to JPG without wrecking quality, and which parts of the original cannot be recovered.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/learn/heic-to-jpg.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Free browser tools">
+<meta property="og:title" content="HEIC to JPG: why iPhone photos will not open, and what you lose">
+<meta property="og:description" content="What HEIC is, why Windows and older browsers refuse it, how to convert without wrecking quality, and what cannot be recovered.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/learn/heic-to-jpg.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/image-toolkit/assets/img/og-image-toolkit.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/hub.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "HEIC to JPG: why iPhone photos will not open, and what you lose",
+  "description": "What the HEIC format is, why so much software refuses it, how conversion works and what cannot be recovered.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://wlalsrb1109-ctrl.github.io/learn/heic-to-jpg.html",
+  "author": { "@type": "Organization", "name": "Free browser tools" },
+  "publisher": { "@type": "Organization", "name": "Free browser tools" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="hub-wrap topbar-inner">
+    <a class="topbar-brand" href="/"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+    <nav class="topbar-nav" aria-label="Site">
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/image-toolkit/">Image Toolkit</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="hub-wrap page-narrow">
+    <div class="page-head">
+      <p class="kicker">Images</p>
+      <h1>HEIC to JPG: why iPhone photos will not open, and what you lose</h1>
+      <p class="lede">Since 2017 an iPhone has saved photos as HEIC by default. It is a better format than JPEG — half the size at the same quality — and that is exactly why so much software still cannot open it. Here is what is happening, and how to convert without damaging the photo.</p>
+      <p class="page-meta">Last reviewed 7 December 2026 · 7 minute read</p>
+    </div>
+
+    <div class="toc">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#what">What a HEIC file actually is</a></li>
+        <li><a href="#refuse">Why Windows and browsers refuse it</a></li>
+        <li><a href="#convert">How conversion works</a></li>
+        <li><a href="#lose">What you lose, and what you keep</a></li>
+        <li><a href="#quality">Settings that protect quality</a></li>
+        <li><a href="#keep">When to keep HEIC instead</a></li>
+        <li><a href="#checklist">Checklist</a></li>
+      </ol>
+    </div>
+
+    <div class="prose">
+
+      <h2 id="what">What a HEIC file actually is</h2>
+      <p>HEIC is not really “a photo format” in the way JPEG is. It is a container — High Efficiency Image Container — built on the HEIF standard (ISO/IEC 23008-12). Inside it can sit one still image, a burst of stills, a sequence, a depth map, or an image plus a short video. The picture itself is compressed with HEVC, the same codec used for 4K video, which is why the files are roughly half the size of a JPEG of comparable quality.</p>
+      <p>The container is the source of most confusion. A single .heic file from an iPhone can hold:</p>
+      <ul>
+        <li>the main still image, compressed with HEVC;</li>
+        <li>a gain map for HDR display, so the photo looks brighter on an HDR screen;</li>
+        <li>a depth map, if the photo was taken in Portrait mode;</li>
+        <li>for a Live Photo, a paired .mov video;</li>
+        <li>EXIF and GPS metadata, plus an orientation flag.</li>
+      </ul>
+      <p>Some of those extra images are the reason a “converted” file sometimes looks different from the original: most converters keep only the primary image.</p>
+
+      <h2 id="refuse">Why Windows and browsers refuse it</h2>
+      <p>The problem is patent licensing, not incompetence. HEVC is covered by patent pools, and a program that decodes it may owe a royalty. That single fact explains the landscape:</p>
+      <ul>
+        <li><b>Apple devices</b> read HEIC everywhere, because Apple licenses the codec.</li>
+        <li><b>Windows</b> can read it only with the HEIF Image Extensions and the HEVC Video Extensions from the Microsoft Store — the second one historically a paid add-on. Without them, Explorer shows a generic file icon and Photos says it cannot open the file.</li>
+        <li><b>Chrome, Edge and Firefox</b> do not decode HEIC. Safari does. So an iPhone uploads a HEIC to a website and cannot see it afterwards in Chrome on the same phone.</li>
+        <li><b>Older Android phones, cameras, printers, TVs and car systems</b> usually cannot read it either.</li>
+        <li><b>Many websites and forms</b> accept only JPG, PNG or WebP, and reject a .heic upload without explanation.</li>
+      </ul>
+      <p>AVIF, the format browsers do support, is also HEIF-based but uses the royalty-free AV1 codec — which is why your browser can show an .avif and not a .heic.</p>
+
+      <h2 id="convert">How conversion works</h2>
+      <p>Converting is a decode followed by an encode: the HEVC image is decompressed to pixels, then written out as JPEG (or PNG). There is no way to “repackage” a HEIC as a JPEG without re-encoding, because the two formats compress in completely different ways.</p>
+      <p>That matters for two reasons. First, JPEG is lossy, so a converted file is one generation away from the original — usually invisible, but real. Second, wherever the conversion happens, the pixels have to exist somewhere: a converter that runs in the browser does the decoding on your own device, while an online converter uploads the full-resolution photo, and a Live Photo may bring a video along with it.</p>
+      <p>The conversion itself takes under a second per photo on a modern phone or laptop. A folder of two hundred photos is a few minutes of work, which is why bulk tools matter more than single-file ones.</p>
+
+      <h2 id="lose">What you lose, and what you keep</h2>
+      <table>
+        <thead><tr><th>Part of the original</th><th>After a typical HEIC → JPG conversion</th></tr></thead>
+        <tbody>
+          <tr><td>Resolution and detail</td><td>Kept; the pixel dimensions are unchanged</td></tr>
+          <tr><td>Colour</td><td>Kept, but wide-gamut (Display P3) photos are usually mapped to sRGB, so very saturated colours become slightly duller on a wide-gamut screen</td></tr>
+          <tr><td>EXIF (camera, lens, exposure)</td><td>Usually kept, depending on the converter</td></tr>
+          <tr><td>GPS location</td><td>Often kept — which is a privacy decision, not a quality one</td></tr>
+          <tr><td>Orientation</td><td>Kept as a flag, or baked into the pixels; a converter that does neither produces a sideways photo</td></tr>
+          <tr><td>HDR gain map</td><td>Lost. The JPEG is standard dynamic range, so highlights that glowed on the phone look flatter</td></tr>
+          <tr><td>Portrait depth data</td><td>Lost. The photo stays, the ability to re-edit the background blur does not</td></tr>
+          <tr><td>Live Photo video</td><td>Lost, unless the converter exports it separately</td></tr>
+          <tr><td>Burst / multiple images in one file</td><td>Only the primary image survives</td></tr>
+        </tbody>
+      </table>
+      <p>For a photo going into a document, a form or a chat, none of the losses matter. For a photo you plan to print large or re-edit, keep the original HEIC and treat the JPEG as a copy for sharing.</p>
+
+      <h2 id="quality">Settings that protect quality</h2>
+      <ul>
+        <li><b>Quality 85–92.</b> Below 80 you start to see blocking in skies and on skin; above 95 the file grows quickly for no visible gain. 90 is the usual sweet spot for photos you may print.</li>
+        <li><b>Keep the original dimensions.</b> Converting is not the moment to resize. If the destination needs 1600 pixels wide, resize afterwards in a step you can see and check.</li>
+        <li><b>Check one file before converting two hundred.</b> Open the result, look at the sky, a face and any text, and confirm it is not sideways.</li>
+        <li><b>Do not convert twice.</b> JPEG → HEIC → JPEG adds a second generation of loss for no benefit.</li>
+      </ul>
+      <p>If you take photos mainly for documents and sharing rather than storage, you can avoid the problem at the source: on iPhone, <b>Settings → Camera → Formats → Most Compatible</b> makes the camera capture JPEG directly. On Android, the equivalent setting is usually called “JPEG” or “HEIF” under camera storage options.</p>
+
+      <h2 id="keep">When to keep HEIC instead</h2>
+      <p>Converting everything is a bad habit if you are an Apple-only household with iCloud storage pressure: HEIC holds roughly twice as many photos in the same space, and every device you own can read it. Convert on the way out — when a file leaves your ecosystem — rather than on the way in.</p>
+      <p>The practical rule:</p>
+      <ul>
+        <li><b>Keep</b> HEIC for your own library, especially Live Photos and Portrait mode shots.</li>
+        <li><b>Convert to JPG</b> for email, forms, printing, websites, Windows users, and anything that must open on an unknown device.</li>
+        <li><b>Convert to PNG</b> only if you need lossless output — a screenshot, an illustration, an image with transparency. For a camera photo, PNG is several times larger with no visible benefit.</li>
+      </ul>
+
+      <h2 id="checklist">Checklist for a folder of iPhone photos</h2>
+      <ol>
+        <li>Copy the folder somewhere safe first; never convert in place over the only copy.</li>
+        <li>Convert a single file and open it on the device that needs it.</li>
+        <li>Convert the rest at quality 85–92, keeping original dimensions.</li>
+        <li>Spot-check three results: one landscape, one portrait, one with text.</li>
+        <li>Check the file dates. If the converter resets them, sort by capture date in your photo app before archiving.</li>
+        <li>Decide about GPS. If the photos are going to be published, strip location data before you upload.</li>
+      </ol>
+      <p>The <a href="/image-toolkit/">Image Toolkit</a> does this conversion in the browser — the HEIC files never leave your device, and the saving is shown per file so you can see what the conversion costs. Its <a href="/image-toolkit/guide.html">guide</a> covers resizing and compression in the same pass.</p>
+    </div>
+
+    <div class="article-foot">
+      <p><b>Written and checked by</b> the site's editors · Format details follow the HEIF standard (ISO/IEC 23008-12) and HEVC; device behaviour was checked on iOS and Windows as of December 2026.</p>
+      <div class="next-read">
+        <a href="/learn/document-scanning.html"><b>Scanning documents with a phone</b><span>Resolution, lighting and OCR.</span></a>
+        <a href="/learn/emailing-large-files.html"><b>Sending a 30 MB file</b><span>When the mailbox stops at 20.</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="hub-wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="topbar-brand" href="/" style="margin-bottom:8px"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+        <p style="max-width:36ch;margin:6px 0 0">Free tools that run in your browser. No account, no upload, no watermark — your files never leave the tab.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/pdf-toolkit/">PDF Studio</a></li>
+          <li><a href="/image-toolkit/">Image Toolkit</a></li>
+          <li><a href="/word-counter/">Text Studio</a></li>
+          <li><a href="/data-toolkit/">Data Bench</a></li>
+          <li><a href="/link-studio/">Link Studio</a></li>
+          <li><a href="/freelance-invoice-kit/">Invoice &amp; Rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="/learn/">All guides</a></li>
+          <li><a href="/learn/pdf-file-size.html">Shrinking a PDF</a></li>
+          <li><a href="/learn/heic-to-jpg.html">HEIC to JPG</a></li>
+          <li><a href="/learn/document-scanning.html">Scanning documents</a></li>
+          <li><a href="/learn/utm-campaign-naming.html">UTM naming</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms of use</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Free browser tools</span>
+      <span>Your files never leave this browser.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

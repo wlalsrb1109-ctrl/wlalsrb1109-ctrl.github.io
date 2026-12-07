@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A UTM naming system your report can still read in six months | Learn</title>
+<meta name="description" content="The five UTM parameters GA4 actually reads, a taxonomy that does not drift, the mistakes that split one channel into two, and how to tag a printed QR code properly.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/learn/utm-campaign-naming.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Free browser tools">
+<meta property="og:title" content="A UTM naming system your report can still read in six months">
+<meta property="og:description" content="The parameters GA4 reads, a taxonomy that does not drift, the mistakes that split a channel in two, and how to tag a printed QR code.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/learn/utm-campaign-naming.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/link-studio/assets/img/og-link-studio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/hub.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A UTM naming system your report can still read in six months",
+  "description": "How to choose UTM source, medium, campaign and content values that GA4 groups correctly and that stay consistent across a team.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://wlalsrb1109-ctrl.github.io/learn/utm-campaign-naming.html",
+  "author": { "@type": "Organization", "name": "Free browser tools" },
+  "publisher": { "@type": "Organization", "name": "Free browser tools" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="hub-wrap topbar-inner">
+    <a class="topbar-brand" href="/"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+    <nav class="topbar-nav" aria-label="Site">
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/link-studio/">Link Studio</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="hub-wrap page-narrow">
+    <div class="page-head">
+      <p class="kicker">Analytics</p>
+      <h1>A UTM naming system your report can still read in six months</h1>
+      <p class="lede">UTM tags are the cheapest analytics work you will ever do, and the easiest to make useless: one person writes <code>Facebook</code>, another <code>facebook</code>, a third <code>fb</code>, and the report shows three sources where there is one. The fix is not a better tool — it is a written list of allowed values that everyone copies from.</p>
+      <p class="page-meta">Last reviewed 7 December 2026 · 8 minute read</p>
+    </div>
+
+    <div class="toc">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#params">The parameters GA4 reads</a></li>
+        <li><a href="#medium">Medium decides the channel</a></li>
+        <li><a href="#taxonomy">A taxonomy you can defend</a></li>
+        <li><a href="#mistakes">Nine mistakes that split a campaign</a></li>
+        <li><a href="#print">Tagging a printed QR code</a></li>
+        <li><a href="#test">Testing before you ship</a></li>
+        <li><a href="#rule">The one rule that keeps it working</a></li>
+      </ol>
+    </div>
+
+    <div class="prose">
+
+      <h2 id="params">The parameters GA4 reads</h2>
+      <p>A tagged link carries key–value pairs in its query string. GA4 recognises five by name, plus a few GA4-specific ones:</p>
+      <table>
+        <thead><tr><th>Parameter</th><th>Answers</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><code>utm_source</code></td><td>Where the click happened</td><td><code>naver</code>, <code>newsletter</code>, <code>instagram</code></td></tr>
+          <tr><td><code>utm_medium</code></td><td>What kind of channel it was</td><td><code>cpc</code>, <code>email</code>, <code>social</code>, <code>referral</code></td></tr>
+          <tr><td><code>utm_campaign</code></td><td>Which campaign or promotion</td><td><code>2026-12-launch</code></td></tr>
+          <tr><td><code>utm_content</code></td><td>Which variant of the same link</td><td><code>hero-a</code>, <code>footer-link</code></td></tr>
+          <tr><td><code>utm_term</code></td><td>Which keyword, for paid search</td><td><code>pdf-merge</code></td></tr>
+          <tr><td><code>utm_id</code></td><td>A campaign ID you assign yourself</td><td><code>c-2026-12-01</code></td></tr>
+        </tbody>
+      </table>
+      <p>GA4 also understands <code>utm_source_platform</code>, <code>utm_creative_format</code> and <code>utm_marketing_tactic</code> for buying platforms that report on them. Unless your ad platform fills them in automatically, they are optional — they add columns to a report that nobody reads.</p>
+      <p>Two rules apply to all of them. Values are <b>case-sensitive</b>, so <code>Facebook</code> and <code>facebook</code> are two different sources. And they must be <b>safe in a URL</b>: lower-case ASCII, with hyphens or underscores instead of spaces. A space becomes <code>%20</code> in the address bar and makes the report look broken; a Korean campaign name arrives percent-encoded and is unreadable in a spreadsheet.</p>
+
+      <h2 id="medium">Medium decides the channel</h2>
+      <p>In GA4, <code>utm_medium</code> is what places a session into a channel group when the traffic does not match a stricter rule. Getting this value wrong is the most common reason a campaign shows up in the wrong report.</p>
+      <table>
+        <thead><tr><th>Medium value</th><th>Lands in</th><th>Use it for</th></tr></thead>
+        <tbody>
+          <tr><td><code>cpc</code>, <code>ppc</code>, <code>paid</code></td><td>Paid Search / Paid Other</td><td>Paid search and paid social clicks</td></tr>
+          <tr><td><code>display</code>, <code>banner</code>, <code>cpm</code></td><td>Display</td><td>Display and banner placements</td></tr>
+          <tr><td><code>email</code></td><td>Email</td><td>Newsletters and automated mail</td></tr>
+          <tr><td><code>social</code></td><td>Organic Social</td><td>Unpaid posts and profiles</td></tr>
+          <tr><td><code>organic</code></td><td>Organic Search</td><td>Only for a search engine that did not tag its link itself</td></tr>
+          <tr><td><code>referral</code></td><td>Referral</td><td>A partner's site or a directory listing</td></tr>
+          <tr><td><code>affiliate</code></td><td>Affiliates</td><td>Affiliate network links</td></tr>
+          <tr><td><code>video</code>, <code>audio</code>, <code>sms</code>, <code>push</code></td><td>Video, Audio, SMS, Mobile push</td><td>Those placements specifically</td></tr>
+        </tbody>
+      </table>
+      <p>The table is a simplification of GA4's default channel definitions, which combine medium with source — a click from a social site with medium <code>paid</code> goes to Paid Social, while the same source with <code>social</code> goes to Organic Social. What matters practically: <b>never invent a medium</b>. <code>social-media</code>, <code>socialmedia</code>, <code>soc</code> and <code>paid-social</code> all fall outside the standard rules and land in Unassigned, where they are invisible in every channel report.</p>
+
+      <h2 id="taxonomy">A taxonomy you can defend</h2>
+      <p>Write the allowed values down once, put them in a sheet, and have everyone copy from it. A taxonomy that survives a year has four properties:</p>
+      <ul>
+        <li><b>One separator.</b> Pick hyphens or underscores and never mix them. <code>summer_sale</code> and <code>summer-sale</code> are different campaigns to GA4.</li>
+        <li><b>Dates that sort.</b> <code>2026-12-launch</code> sorts correctly in any list; <code>dec-launch</code> does not.</li>
+        <li><b>No clever abbreviation.</b> <code>ig</code> means Instagram to you and nothing to the next person; it also hides the source from GA4's own rules.</li>
+        <li><b>A closed list of sources and mediums.</b> New sources are added deliberately, not typed on the fly at 6 pm before a launch.</li>
+      </ul>
+      <p>A working example for one month of activity:</p>
+      <table>
+        <thead><tr><th>Placement</th><th>source</th><th>medium</th><th>campaign</th><th>content</th></tr></thead>
+        <tbody>
+          <tr><td>Newsletter, main button</td><td><code>newsletter</code></td><td><code>email</code></td><td><code>2026-12-launch</code></td><td><code>hero-button</code></td></tr>
+          <tr><td>Same newsletter, text link</td><td><code>newsletter</code></td><td><code>email</code></td><td><code>2026-12-launch</code></td><td><code>body-link</code></td></tr>
+          <tr><td>Instagram bio</td><td><code>instagram</code></td><td><code>social</code></td><td><code>2026-12-launch</code></td><td><code>bio</code></td></tr>
+          <tr><td>Instagram paid story</td><td><code>instagram</code></td><td><code>paid</code></td><td><code>2026-12-launch</code></td><td><code>story-a</code></td></tr>
+          <tr><td>Partner blog mention</td><td><code>partner-name</code></td><td><code>referral</code></td><td><code>2026-12-launch</code></td><td><code>inline</code></td></tr>
+          <tr><td>Printed poster QR</td><td><code>poster</code></td><td><code>offline</code></td><td><code>2026-12-launch</code></td><td><code>seoul-station</code></td></tr>
+        </tbody>
+      </table>
+      <p>Note the last row: <code>offline</code> is not a standard medium, so it lands in Unassigned — which is exactly what you want for print. It keeps offline clicks out of the web channels and gives you one place to look for them.</p>
+
+      <h2 id="mistakes">Nine mistakes that split a campaign</h2>
+      <ol>
+        <li><b>Capital letters.</b> <code>Facebook</code>, <code>FACEBOOK</code> and <code>facebook</code> are three sources.</li>
+        <li><b>Spaces.</b> <code>utm_campaign=spring sale</code> arrives as <code>spring%20sale</code>; some systems truncate at the space instead.</li>
+        <li><b>Invented mediums.</b> Anything outside the recognised list disappears into Unassigned.</li>
+        <li><b>Tagging internal links.</b> A UTM on a link from your homepage to your pricing page starts a new session and overwrites the true source — the classic self-referral. Use UTMs only on links that come from outside your site.</li>
+        <li><b>Tagging a link to your own app store listing</b> and expecting app install attribution; store clicks are not web sessions.</li>
+        <li><b>Putting personal data in a value.</b> An email address or a customer ID in <code>utm_content</code> sends personal data to your analytics provider and may breach the provider's terms.</li>
+        <li><b>Reusing one campaign name across quarters.</b> <code>launch</code> in March and again in December cannot be separated afterwards.</li>
+        <li><b>Mixing separators</b> or changing a medium mid-campaign, which splits the same traffic into two rows.</li>
+        <li><b>Forgetting the landing page.</b> If the tagged link points to a URL that redirects, some redirects drop the query string and the campaign never arrives.</li>
+      </ol>
+
+      <h2 id="print">Tagging a printed QR code</h2>
+      <p>A QR code on paper is the one case where a long URL has a physical cost: more characters mean a denser code, and a denser code needs to be printed larger to scan reliably. Three rules keep it working:</p>
+      <ul>
+        <li><b>Keep it short.</b> Use your own short domain or a short path, not a 200-character tagged URL. GA4 records the campaign when the link resolves, so the redirect can carry the tags for you — but verify that it does, because many link shorteners strip or rewrite query strings.</li>
+        <li><b>Size the modules, not the picture.</b> A printed code needs each module to be at least about 0.4 mm (roughly 1/64 inch) for a phone at normal distance; a poster at 3 metres needs much more. A 25 × 25 module code at 0.4 mm is 1 cm square — too small for a poster, fine for a receipt.</li>
+        <li><b>Leave a quiet zone</b> of at least four modules of empty space around the code, and print it dark on light. An inverted code fails on many scanners.</li>
+      </ul>
+      <p><a href="/link-studio/">Link Studio</a> builds the tagged URL with a check for capitals, empty mediums and placeholder text, then exports the matching QR code as SVG for print (vector, so it stays sharp at any size) or PNG for screen.</p>
+
+      <h2 id="test">Testing before you ship</h2>
+      <ol>
+        <li>Build the link and read the query string back: five values, all lower case, no spaces, no <code>%20</code>.</li>
+        <li>Open it in a private window so an existing session does not hide the result.</li>
+        <li>In GA4, look at <b>Reports → Acquisition → Traffic acquisition</b> with the session source/medium dimension, or the Realtime report if you cannot wait.</li>
+        <li>Confirm the landing page is the one you meant and the redirect did not strip the parameters.</li>
+        <li>Only then put the link in the email, the post or the artwork.</li>
+      </ol>
+
+      <h2 id="rule">The one rule that keeps it working</h2>
+      <p>Tag from a list, not from memory. Every value in a live campaign should already exist in your taxonomy sheet before anyone types it into a link. When a new placement needs a new source, add it to the sheet first — one line, one decision — and the report stays readable a year later, when nobody remembers why <code>fb2</code> exists.</p>
+      <p>The <a href="/link-studio/guide.html">Link Studio guide</a> covers the parameter-by-parameter details, and <a href="/learn/emailing-large-files.html">this article on file size</a> is unrelated but equally practical if you are sending the campaign assets by email.</p>
+    </div>
+
+    <div class="article-foot">
+      <p><b>Written and checked by</b> the site's editors · Channel groupings follow GA4's default definitions as documented by Google; the platform can change them, and a custom channel group overrides the default.</p>
+      <div class="next-read">
+        <a href="/link-studio/guide.html"><b>UTM parameters GA4 reads</b><span>The tool's own guide.</span></a>
+        <a href="/learn/browser-privacy-uploads.html"><b>What runs in your browser</b><span>How to verify a site.</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="hub-wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="topbar-brand" href="/" style="margin-bottom:8px"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+        <p style="max-width:36ch;margin:6px 0 0">Free tools that run in your browser. No account, no upload, no watermark — your files never leave the tab.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/pdf-toolkit/">PDF Studio</a></li>
+          <li><a href="/image-toolkit/">Image Toolkit</a></li>
+          <li><a href="/word-counter/">Text Studio</a></li>
+          <li><a href="/data-toolkit/">Data Bench</a></li>
+          <li><a href="/link-studio/">Link Studio</a></li>
+          <li><a href="/freelance-invoice-kit/">Invoice &amp; Rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="/learn/">All guides</a></li>
+          <li><a href="/learn/pdf-file-size.html">Shrinking a PDF</a></li>
+          <li><a href="/learn/heic-to-jpg.html">HEIC to JPG</a></li>
+          <li><a href="/learn/document-scanning.html">Scanning documents</a></li>
+          <li><a href="/learn/utm-campaign-naming.html">UTM naming</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms of use</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Free browser tools</span>
+      <span>Your files never leave this browser.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
