@@ -23,6 +23,9 @@
 }
 
 .hero-tight { padding-bottom: 0.6rem; }
+/* The sticky header is translucent by default; on this page the dark score card
+   and the highlight behind the hero show through it, so it is made opaque. */
+.site-header { background: var(--paper); }
 .hero h1 em { font-style: normal; box-shadow: inset 0 -0.32em 0 var(--emerald-soft); }
 .hero-br { display: none; }
 @media (min-width: 780px) { .hero-br { display: inline; } }
