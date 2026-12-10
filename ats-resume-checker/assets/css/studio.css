@@ -205,6 +205,18 @@
 .score-actions .btn-outline { border-color: #4b5563; color: #f3f1ea; }
 .score-actions .btn-outline:hover { background: #1f2937; border-color: #6b7280; color: #fff; }
 @media (max-width: 900px) { .score-actions { flex-direction: row; flex-wrap: wrap; } }
+.kit-nudge {
+  grid-column: 1 / -1;
+  margin: 0.9rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(243, 241, 234, 0.18);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #d8d5cc;
+}
+.kit-nudge a { color: #f3f1ea; text-decoration: underline; text-underline-offset: 2px; }
+.kit-nudge a:hover { color: #fff; }
+@media print { .kit-nudge { display: none !important; } }
 
 .report-card { overflow: hidden; }
 

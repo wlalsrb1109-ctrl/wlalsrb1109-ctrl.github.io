@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress a photo to 100 KB for an upload form without ruining it | Learn</title>
+<meta name="description" content="Why forms cap photo size, what a 100 KB limit really restricts, the settings that keep text and faces readable, how HEIC fits in, and how to check the result before you upload it.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/learn/compress-photo-for-upload.html">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Free browser tools">
+<meta property="og:title" content="Compress a photo to 100 KB for an upload form without ruining it">
+<meta property="og:description" content="What a 100 KB cap restricts, the settings that keep a photo readable, and how to verify before uploading.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/learn/compress-photo-for-upload.html">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/image-toolkit/assets/img/og-image-toolkit.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/hub.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Compress a photo to 100 KB for an upload form without ruining it",
+  "description": "Why forms cap image size, what 100 KB restricts, settings that protect text and faces, and how to check the result.",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://wlalsrb1109-ctrl.github.io/learn/compress-photo-for-upload.html",
+  "author": { "@type": "Organization", "name": "Free browser tools" },
+  "publisher": { "@type": "Organization", "name": "Free browser tools" }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="hub-wrap topbar-inner">
+    <a class="topbar-brand" href="/"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+    <nav class="topbar-nav" aria-label="Site">
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/image-toolkit/">Image Toolkit</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="hub-wrap page-narrow">
+    <div class="page-head">
+      <p class="kicker">Images</p>
+      <h1>Compress a photo to 100 KB for an upload form without ruining it</h1>
+      <p class="lede">“File must be under 100 KB.” It is the most common sentence on a government, visa or job application form, and the least helpful — it says nothing about the dimensions the reviewer actually needs. Here is what that limit really restricts, and how to meet it without turning a document photo into mush.</p>
+      <p class="page-meta">Last reviewed 11 December 2026 · 6 minute read</p>
+    </div>
+
+    <div class="toc">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#why">Why the cap exists</a></li>
+        <li><a href="#what">What 100 KB actually buys you</a></li>
+        <li><a href="#order">Resize first, then set quality</a></li>
+        <li><a href="#text">Photos with text in them</a></li>
+        <li><a href="#heic">When the photo is a HEIC</a></li>
+        <li><a href="#verify">Verifying before you upload</a></li>
+        <li><a href="#privacy">Metadata and location</a></li>
+        <li><a href="#checklist">Checklist</a></li>
+      </ol>
+    </div>
+
+    <div class="prose">
+
+      <h2 id="why">Why the cap exists</h2>
+      <p>Forms are built for the worst case: an office connection, a shared mailbox, a reviewer opening forty applications in a queue. A 6 MB phone photo times a thousand applicants is a system someone has to pay for and wait on. So the limit is a receipt for the form's own inconvenience, not a judgement about how good your photo needs to be — which is why a form that caps at 100 KB often also asks for a minimum width of 600 pixels and never mentions it.</p>
+
+      <h2 id="what">What 100 KB actually buys you</h2>
+      <p>Rough arithmetic for a JPEG photograph at quality 80: about 0.15–0.25 bytes per pixel. That puts 100 KB at roughly 700×900 pixels, or 800×1000 if the image is smooth. A document photo — white paper, black text, little colour — compresses far better, so 1200×1600 can fit in 100 KB. A colourful outdoor portrait does not: at that size it may need quality 45, which shows banding on skin and blocks in the background.</p>
+      <p>The practical order:</p>
+      <ol>
+        <li><b>Find the pixel size the form needs.</b> Common values: 600×600 for a passport-style photo, 1000 px on the long edge for a document scan, 400×400 for a profile image.</li>
+        <li><b>Resize to exactly that.</b> Resizing is where most of the saving comes from, and it costs nothing visible if the destination is a screen.</li>
+        <li><b>Set JPEG quality just low enough</b> to land under the cap — 85 if it fits, 75 if not, 60 only for document photos.</li>
+      </ol>
+      <p>Doing it the other way round — quality 20 at full resolution — is the classic mistake: a huge file shrunk to a small one, blurry and blocky at the same time.</p>
+
+      <h2 id="order">Resize first, then set quality</h2>
+      <p>Most tools, including browsers' own canvas export, work in this order internally. Doing it deliberately gives you a result you can predict: half the width and half the height is a quarter of the pixels, which is roughly a quarter of the file at the same quality. From 4 MB to 100 KB is a factor of forty, so at least one of the two steps has to be aggressive — usually the resize.</p>
+      <p>Keep the aspect ratio. A stretched face is the fastest way to be asked for a new photo, and some forms reject anything that is not within a few pixels of the ratio they state.</p>
+
+      <h2 id="text">Photos with text in them</h2>
+      <p>An ID card, a form, a receipt or a page of a document is not a photograph for compression purposes. Text lives in the high-frequency detail that JPEG throws away first, so a 100 KB photo of a document can become unreadable while the same 100 KB of a landscape looks fine.</p>
+      <ul>
+        <li>Deskew and crop to the document before compressing; empty desk is expensive.</li>
+        <li>Convert to greyscale if the form allows it — a third of the data, and text survives better.</li>
+        <li>If the form accepts PNG, a scanned document may be smaller as PNG than as JPEG at readable quality, because the content is mostly flat.</li>
+        <li>Check the smallest text, not the largest. If the account number is unreadable, start again at a smaller pixel size rather than the same size at lower quality.</li>
+      </ul>
+
+      <h2 id="heic">When the photo is a HEIC</h2>
+      <p>An iPhone saves HEIC by default, and many upload forms reject the extension before they look at the size. Compression and conversion are two steps: decode the HEIC to pixels, then encode as JPEG at the size and quality you chose. A browser can do both in one pass — <a href="/image-toolkit/">Image Toolkit</a> converts and compresses in the same step, with the resulting size shown per file, and the photos never leave the device.</p>
+      <p>Converting and then compressing again is a wasted generation. Set the destination size at the start.</p>
+
+      <h2 id="verify">Verifying before you upload</h2>
+      <ul>
+        <li><b>Check the actual file size</b> in your file manager, not the number a website displays. Forms measure the bytes they receive.</li>
+        <li><b>Open the result at 100% zoom</b> and read the smallest text. A thumbnail always looks fine.</li>
+        <li><b>Check orientation.</b> Phones record rotation as a flag; a converter that drops the flag produces a sideways photo.</li>
+        <li><b>Check the extension and format.</b> A JPEG saved as .png, or a PNG renamed .jpg, is rejected by some validation scripts even though it opens fine.</li>
+        <li><b>Keep the original.</b> If the form rejects the file, you want to re-export, not re-photograph.</li>
+      </ul>
+
+      <h2 id="privacy">Metadata and location</h2>
+      <p>A phone photo carries EXIF: device model, timestamp, and often GPS coordinates precise enough to name a building. Some compressors keep all of it, some keep the timestamp and drop the location. For a photo sent to an employer or a government portal that is usually harmless; for anything published publicly, strip the location. Our toolkit drops metadata on export — which is a privacy gain and a small loss, since the capture date goes with it.</p>
+
+      <h2 id="checklist">Checklist</h2>
+      <ol>
+        <li>The form's pixel minimum and maximum are known, not guessed.</li>
+        <li>The image was resized to that size before quality was lowered.</li>
+        <li>The file is under the cap with a little margin — 95 KB, not 100.0.</li>
+        <li>The smallest text is readable at 100% zoom.</li>
+        <li>The photo is the right way up and the right shape.</li>
+        <li>The format matches the extension, and the form's accepted list.</li>
+        <li>The original is still saved somewhere.</li>
+      </ol>
+    </div>
+
+    <div class="article-foot">
+      <p><b>Written and checked by</b> the site's editors · Byte-per-pixel figures are approximate ranges measured on JPEG exports of typical phone photos; every encoder differs slightly. Form requirements vary by country and portal.</p>
+      <div class="next-read">
+        <a href="/learn/heic-to-jpg.html"><b>HEIC to JPG</b><span>Why the format exists and what conversion loses.</span></a>
+        <a href="/learn/merge-pdf-without-uploading.html"><b>Merging PDFs</b><span>Three routes that keep the file local.</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="hub-wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="topbar-brand" href="/" style="margin-bottom:8px"><span class="topbar-mark" aria-hidden="true">BT</span> Free browser tools</a>
+        <p style="max-width:36ch;margin:6px 0 0">Free tools that run in your browser. No account, no upload, no watermark — your files never leave the tab.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/pdf-toolkit/">PDF Studio</a></li>
+          <li><a href="/image-toolkit/">Image Toolkit</a></li>
+          <li><a href="/word-counter/">Text Studio</a></li>
+          <li><a href="/ats-resume-checker/">Resume Lens</a></li>
+          <li><a href="/data-toolkit/">Data Bench</a></li>
+          <li><a href="/link-studio/">Link Studio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="/learn/">All guides</a></li>
+          <li><a href="/learn/ats-resume-checker-no-sign-up.html">ATS checkers without sign-up</a></li>
+          <li><a href="/learn/resume-keyword-checker.html">Resume keywords</a></li>
+          <li><a href="/learn/merge-pdf-without-uploading.html">Merging PDFs</a></li>
+          <li><a href="/learn/compress-photo-for-upload.html">Compressing a photo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms of use</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> Free browser tools</span>
+      <span>Your files never leave this browser.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -35,6 +35,7 @@
     checks: $('checksBody'),
     checksSummary: $('checksSummary'),
     stuffing: $('stuffingNote'),
+    kitNudge: $('kitNudge'),
     print: $('printBtn'),
     copy: $('copyBtn'),
     announcer: $('announcer')
@@ -313,6 +314,20 @@
     }
   }
 
+  function renderNudge(r) {
+    var el = els.kitNudge;
+    if (!el) return;
+    var miss = (r.stats && r.stats.requiredMissing) ? r.stats.requiredMissing.length : 0;
+    if (!miss) { el.hidden = true; el.textContent = ''; return; }
+    el.textContent = miss + (miss === 1 ? ' required term is' : ' required terms are') +
+      ' missing from the resume. The kit is the rewrite, not another check: a single-column Word template, five cover letters, a 215-term workbook and 76 before/after bullets, $9. ';
+    var a = document.createElement('a');
+    a.href = '#kit';
+    a.textContent = 'What is in it';
+    el.appendChild(a);
+    el.hidden = false;
+  }
+
   function run() {
     var resumeText = els.resume.value;
     var jobText = els.job.value;
@@ -336,6 +351,7 @@
     renderChecks(report);
     renderMeta(report);
     renderStuffing(report);
+    renderNudge(report);
     announce('Report ready. Score ' + report.score + ' out of 100, ' + report.band.label + '.');
     var top = els.report.getBoundingClientRect().top + window.pageYOffset - 70;
     window.scrollTo({ top: top, behavior: 'smooth' });
@@ -379,6 +395,7 @@
     els.empty.hidden = false;
     els.print.disabled = true;
     els.copy.disabled = true;
+    if (els.kitNudge) { els.kitNudge.hidden = true; els.kitNudge.textContent = ''; }
     report = null;
     els.resume.focus();
   }
