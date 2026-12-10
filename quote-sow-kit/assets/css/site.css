@@ -359,9 +359,12 @@ html[data-ads="on"] .ad-slot {
   align-items: start;
 }
 @media (max-width: 1040px) {
-  .workspace { grid-template-columns: 1fr; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
 }
-.editor { padding: 1.1rem; }
+/* Without this the item table's min-content width stretches the grid past the
+   viewport on a phone, taking the whole page sideways with it. */
+.editor { padding: 1.1rem; min-width: 0; }
+.editor input, .editor select, .editor textarea { min-width: 0; max-width: 100%; }
 .editor-top {
   display: flex;
   align-items: baseline;
