@@ -325,13 +325,14 @@
 
     var recurrence = RECURRENCE[input.recurrence];
     /* Per year, a recurring meeting is priced at what this one has cost so far
-       if the meter has been used, and at its booked length if it has not. The
-       two are labelled differently so a running meeting never looks like a
-       budget. Person-hours follow the same basis, so the two never disagree. */
-    var perMeeting = elapsed > 0 ? cost : plannedTotal;
-    var perMeetingBasis = elapsed > 0 ? 'actual' : 'planned';
+       once the meter has run for a minute, and at its booked length before that
+       — a yearly figure extrapolated from four seconds is noise, not a budget.
+       Person-hours follow the same basis, so the two never disagree. */
+    var basisSeconds = elapsed >= 60 ? elapsed : plannedSeconds;
+    var perMeeting = basisSeconds * burnSecond;
+    var perMeetingBasis = elapsed >= 60 ? 'actual' : 'planned';
     var yearlyCost = perMeeting * recurrence.perYear;
-    var yearlySeconds = (elapsed > 0 ? elapsed : plannedSeconds) * recurrence.perYear;
+    var yearlySeconds = basisSeconds * recurrence.perYear;
     var yearlyPersonHours = (input.attendees * yearlySeconds) / 3600;
 
     var personHours = (input.attendees * elapsed) / 3600;
@@ -412,6 +413,7 @@
       yearlyCost: yearlyCost,
       yearlySeconds: yearlySeconds,
       yearlyPersonHours: yearlyPersonHours,
+      yearlyBasis: perMeetingBasis,
       decisions: decisionLines,
       actions: actionLines,
       warnings: warnings

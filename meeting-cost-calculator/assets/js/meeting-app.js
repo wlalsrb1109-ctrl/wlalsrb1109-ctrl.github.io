@@ -144,7 +144,8 @@
   function paintMeter(r) {
     $('#meterCost').textContent = money(r.cost);
     $('#meterBasis').textContent = r.elapsed > 0
-      ? money(r.burnMinute) + ' a minute \u00d7 ' + MEETING.duration(r.elapsed) + ' elapsed'
+      ? money(r.burnMinute) + ' a minute \u00d7 ' +
+        (r.elapsed < 60 ? MEETING.clock(r.elapsed) : MEETING.duration(r.elapsed)) + ' elapsed'
       : 'nothing counted yet \u00b7 ' + money(r.plannedTotal) + ' booked';
 
     var badge = $('#meterState');
@@ -177,7 +178,8 @@
     } else {
       yearly.innerHTML = '<b>' + money(r.yearlyCost) + ' a year</b> if a meeting like this happens ' +
         r.recurrence.label.toLowerCase() + ' \u2014 ' + Math.round(r.yearlySeconds / 3600) +
-        ' hours on the calendar, ' + Math.round(r.yearlyPersonHours) + ' person-hours.';
+        ' hours on the calendar, ' + Math.round(r.yearlyPersonHours) + ' person-hours' +
+        (r.yearlyBasis === 'planned' && r.elapsed > 0 ? ' (at the booked length).' : '.');
     }
 
     $('#roomRate').textContent = money(r.loadedRate) + '/h loaded';
@@ -294,7 +296,7 @@
       sw.style.background = row.color;
       name.appendChild(sw);
       name.appendChild(document.createTextNode(row.title || 'Untitled item'));
-      if (row.actualSeconds !== null && Math.abs(row.deltaSeconds) > 30) {
+      if (row.status === 'done' && row.actualSeconds !== null && Math.abs(row.deltaSeconds) > 30) {
         var d = document.createElement('span');
         d.className = 'delta';
         d.textContent = (row.deltaSeconds > 0 ? '+' : '\u2212') + MEETING.duration(Math.abs(row.deltaSeconds));

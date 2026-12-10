@@ -141,6 +141,12 @@ def main():
                   num(field(dict(REVIEW, recurrence="once"), "r.yearlyCost")), 669.60)
             check(page, "the yearly figure at ten minutes uses the ten minutes",
                   num(field(TEN, "r.yearlyCost")), 5803.20)
+            check(page, "but four seconds is too little to extrapolate from",
+                  num(field(dict(REVIEW, elapsed=4), "r.yearlyCost")), 34819.20)
+            check(page, "and the yearly basis says which it used",
+                  field(dict(REVIEW, elapsed=4), "r.yearlyBasis"), "planned")
+            check(page, "a minute of running is enough",
+                  field(dict(REVIEW, elapsed=60), "r.yearlyBasis"), "actual")
             check(page, "person-hours for the year follow the same basis",
                   num(field(TEN, "r.yearlyPersonHours")), 69.33)
 
