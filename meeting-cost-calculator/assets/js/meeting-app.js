@@ -259,7 +259,7 @@
       if (row.status === 'done') seg.classList.add('is-past');
       else if (row.status === 'active' && r.elapsed < row.endSec) seg.classList.add('is-active');
       seg.title = row.title + ' \u2014 ' + MEETING.duration(row.seconds) +
-        (row.actualSeconds === null ? '' : ' (ran ' + MEETING.duration(row.actualSeconds) + ')');
+        (row.actualSeconds !== null && row.actualSeconds >= 60 ? ' (ran ' + MEETING.duration(row.actualSeconds) + ')' : '');
       rail.appendChild(seg);
     });
 
