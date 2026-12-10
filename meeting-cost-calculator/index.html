@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting Cost Calculator — live cost meter and agenda timer</title>
+<meta name="description" content="A meeting cost calculator that runs while you meet: enter attendees and rates, start the clock, and see the money climb against a time-boxed agenda. Free, printable, nothing uploaded.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/meeting-cost-calculator/">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meeting Meter">
+<meta property="og:title" content="Meeting Meter — what this meeting costs, minute by minute">
+<meta property="og:description" content="Attendees × rate × overhead gives a cost per minute. Start the clock: the meter runs against a time-boxed agenda, warns when an item overruns, and prints minutes with the cost per item.">
+<meta property="og:url" content="https://wlalsrb1109-ctrl.github.io/meeting-cost-calculator/">
+<meta property="og:image" content="https://wlalsrb1109-ctrl.github.io/meeting-cost-calculator/assets/img/og-meeting-meter.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meeting Meter — the cost of a meeting, live">
+<meta name="twitter:description" content="A cost-per-minute meter, an agenda with time boxes, and printable minutes that state what the meeting cost.">
+<meta name="twitter:image" content="https://wlalsrb1109-ctrl.github.io/meeting-cost-calculator/assets/img/og-meeting-meter.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Meeting Meter — meeting cost calculator and agenda timer",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "url": "https://wlalsrb1109-ctrl.github.io/meeting-cost-calculator/",
+  "description": "A free browser tool that prices a meeting from its attendees, blended hourly rate and overhead multiplier, runs a live cost meter against a time-boxed agenda, records when each agenda item closed, and prints minutes that compare planned against actual time and cost. Nothing is uploaded.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "People × blended rate × overhead, turned into a cost per minute",
+    "A live meter that counts the cost while the meeting runs",
+    "An agenda of time boxes with the cost of each one",
+    "Start, pause, next item and undo, driven by the clock",
+    "Overrun and schedule-lag warnings as they happen",
+    "Planned against actual minutes for every agenda item",
+    "The yearly cost of a recurring meeting",
+    "Twelve currencies with the right decimal places",
+    "Minutes with decisions and actions, copied, downloaded or printed",
+    "Four starting presets — standup, client call, team review, workshop"
+  ],
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "browserRequirements": "Requires JavaScript. Works in current Chrome, Edge, Firefox and Safari."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the cost of a meeting calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "People × blended hourly rate × overhead multiplier tells you what an hour of the room costs. Divide by 60 for the cost of a minute, and multiply by the minutes elapsed for the cost so far. Eight people at $62 an hour with a 1.35 overhead multiplier is $669.60 an hour, or $11.16 a minute — a 60-minute meeting costs $669.60." }
+    },
+    {
+      "@type": "Question",
+      "name": "What overhead multiplier should I use?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1.0 counts salary only and will understate the cost. An employer also pays payroll taxes, benefits, paid leave, a desk, software and management time; 1.25 to 1.4 is the usual range for a salaried employee, and higher for contractors with equipment. The multiplier is a field, not a claim: use the figure your finance team quotes, or 1.3 if you have none." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which rate do I enter for a mixed group?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The blended average: add each attendee's hourly rate and divide by the number of attendees. If four people earn $40 and one earns $120, the blended rate is $56. Entering the senior rate for everyone overstates the meeting; entering the junior rate hides the reason senior meetings are expensive." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the yearly figure look so large?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because a recurring meeting multiplies. A 60-minute weekly meeting with eight people at a loaded $84 an hour costs about $672, and 52 of them cost about $34,900 a year — roughly 416 person-hours. The yearly line is not a prediction; it is the same meeting repeated at the rhythm you selected, and it is usually the number worth arguing about." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to the clock when I close my laptop or switch tabs?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The meter runs from wall-clock time, not from a count of page ticks, so a throttled background tab still shows the right elapsed time when you come back. It is not saved across a reload: reopening the page starts a fresh clock, because a stale running meter is worse than no meter." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for a meeting that already happened?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, in effect: enter the agenda and press Next item at the times the items actually finished, or enter the real length and read the planned-against-actual table. The page has no history and no account, so do it in one sitting — the numbers live in the tab, and the draft of the form is kept only in your own browser." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my meeting information uploaded anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The title, rates, attendee count, agenda and notes are processed by JavaScript in your tab. A draft of the form is kept in your own browser's local storage so a reload does not lose it, and it can be cleared with Reset or by clearing site data. There is no account and no upload endpoint." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a cost meter meant to shorten meetings by shaming people?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No, and that use is why some teams ban them. The figure is most useful before the meeting — to decide whether it needs to exist, who really needs to be there, and how long it deserves — and afterwards, to see which agenda item ate the money. Shown in the room with no agenda, it only adds anxiety." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "All free tools", "item": "https://wlalsrb1109-ctrl.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Meeting Meter — meeting cost calculator", "item": "https://wlalsrb1109-ctrl.github.io/meeting-cost-calculator/" }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#tool">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">MM</span>
+      <span>Meeting Meter</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page" class="nav-hide">Calculator</a>
+      <a href="guide.html" class="nav-hide">How it works</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/learn/" class="nav-hide" rel="noopener">Guides</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="tool">
+  <section class="hero hero-tight">
+    <div class="wrap">
+      <p class="eyebrow">Free · No sign-up · Your numbers stay in this tab</p>
+      <h1>Every minute in this room<br class="hero-br"> has a <em>price</em>.</h1>
+      <p class="lede">Eight people at a blended rate is not a diary entry, it is a budget line. Put the room in, start the clock, and the meter climbs while the agenda runs — item by item, with the cost of each and the minutes at the end.</p>
+      <ul class="trust-row">
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M7 8.5V6.5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.8"/></svg>Nothing uploaded</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Live cost meter</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Agenda time boxes</li>
+        <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Minutes you can print</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tool-shell" aria-label="Meeting cost calculator">
+    <div class="wrap">
+      <div class="ad-slot" data-ad-slot="top"><span class="ad-label">Advertisement</span></div>
+
+      <div class="meter-grid">
+        <div class="editor-stack">
+
+          <div class="card panel-card">
+            <div class="panel-bar">
+              <span class="step-no" aria-hidden="true">01</span>
+              <h2 class="panel-title">The room</h2>
+              <span class="panel-count" id="roomRate">—</span>
+            </div>
+            <div class="panel-body">
+              <div class="presets" id="presetChips" role="group" aria-label="Start from a preset">
+                <button type="button" class="chip" data-preset="standup" aria-pressed="false">Daily standup</button>
+                <button type="button" class="chip" data-preset="client" aria-pressed="false">Client call</button>
+                <button type="button" class="chip" data-preset="review" aria-pressed="true">Team review</button>
+                <button type="button" class="chip" data-preset="workshop" aria-pressed="false">Workshop</button>
+              </div>
+              <p class="preset-note" id="presetNote">Eight people for an hour, every week. A 60-minute weekly meeting is 52 hours of eight people&rsquo;s year.</p>
+
+              <div class="field">
+                <label class="field-label" for="title">Meeting</label>
+                <input class="input" id="title" type="text" maxlength="120" value="Weekly team review" autocomplete="off" placeholder="Weekly team review">
+              </div>
+
+              <div class="field-row-3">
+                <div class="field">
+                  <label class="field-label" for="attendees">People</label>
+                  <input class="input input-num" id="attendees" type="number" inputmode="numeric" min="1" max="500" step="1" value="8">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="rate">Blended hourly rate</label>
+                  <input class="input input-num" id="rate" type="number" inputmode="decimal" min="0" step="1" value="62">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="overhead">Overhead <span class="opt">×</span></label>
+                  <input class="input input-num" id="overhead" type="number" inputmode="decimal" min="1" max="3" step="0.05" value="1.35">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="plannedMinutes">Booked length <span class="opt">minutes</span></label>
+                  <div class="input-suffix" data-suffix="min"><input class="input input-num" id="plannedMinutes" type="number" inputmode="numeric" min="1" max="480" step="5" value="60"></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="currency">Currency</label>
+                  <select class="input" id="currency">
+                    <option value="USD">USD — US dollar</option>
+                    <option value="EUR">EUR — Euro</option>
+                    <option value="GBP">GBP — Pound sterling</option>
+                    <option value="KRW">KRW — Korean won</option>
+                    <option value="JPY">JPY — Japanese yen</option>
+                    <option value="AUD">AUD — Australian dollar</option>
+                    <option value="CAD">CAD — Canadian dollar</option>
+                    <option value="NZD">NZD — New Zealand dollar</option>
+                    <option value="SGD">SGD — Singapore dollar</option>
+                    <option value="HKD">HKD — Hong Kong dollar</option>
+                    <option value="INR">INR — Indian rupee</option>
+                    <option value="ZAR">ZAR — South African rand</option>
+                  </select>
+                </div>
+              </div>
+
+              <span class="field-label" id="recLabel">Repeats</span>
+              <div class="rec-chips" id="recChips" role="group" aria-labelledby="recLabel">
+                <button type="button" class="chip" data-rec="once" aria-pressed="false">One-off</button>
+                <button type="button" class="chip" data-rec="daily" aria-pressed="false">Every working day</button>
+                <button type="button" class="chip" data-rec="weekly" aria-pressed="true">Every week</button>
+                <button type="button" class="chip" data-rec="biweekly" aria-pressed="false">Every two weeks</button>
+                <button type="button" class="chip" data-rec="monthly" aria-pressed="false">Every month</button>
+              </div>
+              <p class="hint" id="rateHint"></p>
+            </div>
+          </div>
+
+          <div class="card panel-card">
+            <div class="panel-bar">
+              <span class="step-no" aria-hidden="true">02</span>
+              <h2 class="panel-title">Agenda</h2>
+              <span class="panel-count" id="agendaTotal">—</span>
+            </div>
+            <div class="panel-body">
+              <div class="agenda-head" aria-hidden="true">
+                <span>Item</span><span>Minutes</span><span>Cost</span><span></span>
+              </div>
+              <ol class="agenda-list" id="agendaRows"></ol>
+              <div class="agenda-foot">
+                <button type="button" class="btn btn-outline btn-sm" id="addItemBtn">+ Add item</button>
+                <span class="agenda-delta" id="agendaDelta"></span>
+              </div>
+              <p class="hint">Time boxes are what the meter runs against: each box has its own cost, and pressing <b>Next item</b> when it is done records the real minutes for the minutes.</p>
+            </div>
+          </div>
+
+          <div class="card panel-card">
+            <div class="panel-bar">
+              <span class="step-no" aria-hidden="true">03</span>
+              <h2 class="panel-title">Minutes</h2>
+              <span class="panel-count">written as you go</span>
+            </div>
+            <div class="panel-body">
+              <div class="field">
+                <label class="field-label" for="decisions">Decisions <span class="opt">one per line</span></label>
+                <textarea class="input" id="decisions" rows="3" maxlength="4000" placeholder="Ship the pricing page on the 18th&#10;Drop the weekly report until January"></textarea>
+              </div>
+              <div class="field">
+                <label class="field-label" for="actions">Actions <span class="opt">one per line, with an owner</span></label>
+                <textarea class="input" id="actions" rows="3" maxlength="4000" placeholder="Jiwoo — draft the pricing copy by Tuesday&#10;Sam — ask legal about the renewal clause"></textarea>
+              </div>
+              <div class="minutes-actions">
+                <button type="button" class="btn btn-accent" id="printBtn">Print / save as PDF</button>
+                <button type="button" class="btn btn-outline" id="downloadBtn">Download .md</button>
+                <button type="button" class="btn btn-outline" id="copyBtn">Copy minutes</button>
+              </div>
+              <p class="hint">The printed page carries the cost, the planned-against-actual table and what you wrote here — so a reader can see what the meeting cost and what it decided.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="result-col">
+          <div class="print-head">
+            <span class="print-brand">Meeting Meter — minutes</span>
+            <span class="print-meta">wlalsrb1109-ctrl.github.io/meeting-cost-calculator</span>
+          </div>
+
+          <section class="meter" aria-labelledby="costLabel">
+            <div class="meter-top">
+              <div>
+                <p class="meter-label" id="costLabel">Cost so far</p>
+                <p class="meter-cost" id="meterCost">$0.00</p>
+                <p class="meter-sub" id="meterBasis">nothing counted yet</p>
+              </div>
+              <div class="meter-badge" id="meterState">Ready</div>
+            </div>
+
+            <div class="meter-clockrow">
+              <span class="meter-clock" id="meterClock">00:00</span>
+              <span class="meter-of" id="meterOf">of 60 min booked</span>
+            </div>
+
+            <div class="rail" id="rail" role="img" aria-label="Agenda position against the booked length">
+              <div class="rail-end" id="railEnd" aria-hidden="true"></div>
+            </div>
+            <div class="rail-scale" aria-hidden="true">
+              <span>0:00</span><span id="railScaleEnd">60:00</span>
+            </div>
+
+            <div class="meter-controls">
+              <button type="button" class="btn btn-accent" id="startBtn">Start</button>
+              <button type="button" class="btn btn-outline" id="nextBtn">Next item</button>
+              <button type="button" class="btn btn-ghost" id="undoBtn" title="Undo the last closed item">Undo</button>
+              <button type="button" class="btn btn-ghost" id="resetTimerBtn" title="Stop the clock and clear the marks">Reset</button>
+            </div>
+            <p class="meter-keys">Space starts and pauses · N closes an item</p>
+
+            <dl class="meter-figures">
+              <div><dt>Per minute</dt><dd id="burnRate">—</dd></div>
+              <div><dt id="plannedLabel">If it ends on time</dt><dd id="plannedTotal">—</dd></div>
+              <div><dt>Person-hours spent</dt><dd id="personHours">—</dd></div>
+              <div><dt>Overrun</dt><dd id="overrunValue">none</dd></div>
+            </dl>
+
+            <p class="meter-yearly" id="yearlyLine">—</p>
+          </section>
+
+          <section class="now-card" aria-live="polite">
+            <div class="now-top">
+              <span class="now-label">Now</span>
+              <span class="now-state" id="nowState">not started</span>
+            </div>
+            <p class="now-title" id="nowTitle">Press Start when the meeting begins</p>
+            <p class="now-left" id="nowLeft">The first item is waiting.</p>
+            <p class="now-lag" id="lagValue">On plan</p>
+          </section>
+
+          <ul class="warn-list" id="warnList" hidden></ul>
+
+          <section class="split-card" aria-labelledby="splitTitle">
+            <div class="split-head">
+              <h2 id="splitTitle">Agenda, planned against actual</h2>
+              <span id="splitTotal"></span>
+            </div>
+            <table class="pay-table">
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Plan</th>
+                  <th scope="col">Actual</th>
+                  <th scope="col">Cost</th>
+                </tr>
+              </thead>
+              <tbody id="agendaBody"></tbody>
+            </table>
+            <p class="split-foot" id="splitFoot"></p>
+          </section>
+
+          <section class="print-only" id="printMinutes" aria-label="Minutes">
+            <h2>Minutes</h2>
+            <div class="print-decisions">
+              <h3>Decisions</h3>
+              <ul id="printDecisions"></ul>
+              <h3>Actions</h3>
+              <ul id="printActions"></ul>
+            </div>
+            <p class="print-foot" id="printFoot"></p>
+          </section>
+        </div>
+      </div>
+
+      <section class="explain" id="how" style="margin-top:2.4rem">
+        <h2>Where the number comes from</h2>
+        <p class="explain-lede">Four multiplications and one division, all shown, so the figure can be argued with instead of believed. There is no benchmark hiding inside it.</p>
+        <div class="explain-grid">
+          <div class="explain-item">
+            <span class="explain-num">people × rate</span>
+            <h3>The room, per hour</h3>
+            <p>Everyone&rsquo;s blended hourly rate added up. This is what one hour of the meeting removes from the work those people would otherwise have done.</p>
+          </div>
+          <div class="explain-item">
+            <span class="explain-num">× overhead</span>
+            <h3>What the employer pays</h3>
+            <p>Payroll taxes, benefits, paid leave, a desk, software, management. Salary alone understates it; 1.25 to 1.4 is the usual range and the field takes your figure.</p>
+          </div>
+          <div class="explain-item">
+            <span class="explain-num">÷ 60</span>
+            <h3>The cost of a minute</h3>
+            <p>The meter ticks on this number. Eight people at $83.70 loaded is $11.16 a minute — which is what makes a five-minute overrun a line in the minutes.</p>
+          </div>
+          <div class="explain-item">
+            <span class="explain-num">× time box</span>
+            <h3>Each agenda item</h3>
+            <p>Every box is priced at its planned minutes, so a 20-minute discussion carries its own figure and an empty 10-minute box is visibly ten minutes of money.</p>
+          </div>
+          <div class="explain-item">
+            <span class="explain-num">× 52</span>
+            <h3>The year</h3>
+            <p>A weekly meeting happens 52 times. The yearly line is the same meeting repeated, not a forecast — and it is the number that decides whether the meeting stays.</p>
+          </div>
+          <div class="explain-item">
+            <span class="explain-num">people × hours</span>
+            <h3>Person-hours</h3>
+            <p>One hour with eight people is eight hours of work. It is the clearest way to say what a meeting used, in the unit the work is measured in.</p>
+          </div>
+        </div>
+        <div class="formula">
+          <b>loaded rate</b> = rate × overhead &nbsp;&nbsp;·&nbsp;&nbsp; <b>per minute</b> = people × loaded rate ÷ 60<br>
+          <b>cost so far</b> = per minute × minutes elapsed &nbsp;&nbsp;·&nbsp;&nbsp; <b>item cost</b> = per minute × its time box<br>
+          <b>a year</b> = cost × occurrences (52 weekly, 12 monthly, 250 working days)
+        </div>
+        <p class="explain-foot">Two honest limits. The rate is an average, so a meeting whose real participants are two directors and six juniors costs more than the blended figure says. And time is not the only cost: the work displaced by the hour is invisible here, which is why the yearly line matters more than the figure in the room.</p>
+      </section>
+
+      <div class="kit-card" id="kit">
+        <div class="kit-text">
+          <p class="kit-tag">Optional · $9 one-time</p>
+          <h2>Meeting Efficiency &amp; Minutes Kit</h2>
+          <p>This page prices one meeting. The kit is for the ones after it: a Notion-ready agenda and minutes system, a spreadsheet that ranks every recurring meeting by its yearly cost, ten agenda templates for the meetings teams actually hold, and a facilitator&rsquo;s playbook with the time-box moves that keep an item from eating the hour.</p>
+          <p class="kit-links"><a class="btn btn-accent" data-kit-link href="https://wlalsrb.gumroad.com/l/meeting-meter-kit" rel="noopener">Get the kit — $9</a> <a class="btn btn-ghost" href="#what-is-in-the-kit">What is inside</a></p>
+        </div>
+        <div class="kit-figure" aria-hidden="true">
+          <div class="kit-sheet">
+            <span class="kit-line w70"></span><span class="kit-line w40"></span>
+            <span class="kit-line w90 dim"></span><span class="kit-line w80 dim"></span>
+            <span class="kit-line w60 dim"></span><span class="kit-line w85 dim"></span>
+          </div>
+          <p class="kit-caption">An agenda, a clock,<br>minutes that add up.</p>
+        </div>
+      </div>
+
+      <section class="section" id="what-is-in-the-kit">
+        <h2>What is in the kit</h2>
+        <div class="kit-grid">
+          <div class="kit-item">
+            <span class="kit-item-tag">Notion · duplicate-ready</span>
+            <h3>Agenda and minutes system</h3>
+            <p>Two linked databases — meetings and action items — with the agenda template, the minutes format and views that show what is still open.</p>
+          </div>
+          <div class="kit-item">
+            <span class="kit-item-tag">Excel · .xlsx</span>
+            <h3>Meeting cost audit</h3>
+            <p>List your recurring meetings once; the sheet prices each one per occurrence and per year, ranks them, and totals what the calendar costs.</p>
+          </div>
+          <div class="kit-item">
+            <span class="kit-item-tag">Text · 10 templates</span>
+            <h3>Agenda templates</h3>
+            <p>Standup, one-on-one, project review, client call, decision meeting, retrospective, kickoff, workshop, board update, incident review — each with time boxes.</p>
+          </div>
+          <div class="kit-item">
+            <span class="kit-item-tag">PDF · 16 pages</span>
+            <h3>Facilitator&rsquo;s playbook</h3>
+            <p>How to cut an attendee list, what to do when an item overruns, how to end with owners and dates, and the wording for cancelling a series.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section" id="faq">
+        <h2>Questions</h2>
+        <details class="faq">
+          <summary>How is the cost of a meeting calculated?</summary>
+          <p>People × blended hourly rate × overhead multiplier tells you what an hour of the room costs. Divide by 60 for the cost of a minute, then multiply by the minutes elapsed. Eight people at $62 an hour with a 1.35 overhead multiplier is $669.60 an hour, or $11.16 a minute — a 60-minute meeting costs $669.60.</p>
+        </details>
+        <details class="faq">
+          <summary>What overhead multiplier should I use?</summary>
+          <p>1.0 counts salary only and will understate the cost. An employer also pays payroll taxes, benefits, paid leave, a desk, software and management time; 1.25 to 1.4 is the usual range for a salaried employee, and higher for a contractor with equipment. The multiplier is a field, not a claim: use the figure your finance team quotes, or 1.3 if you have none.</p>
+        </details>
+        <details class="faq">
+          <summary>Which rate do I enter for a mixed group?</summary>
+          <p>The blended average: add each attendee&rsquo;s hourly rate and divide by the number of attendees. If four people earn $40 and one earns $120, the blended rate is $56. Entering the senior rate for everyone overstates the meeting; entering the junior rate hides the reason senior meetings are expensive.</p>
+        </details>
+        <details class="faq">
+          <summary>Why does the yearly figure look so large?</summary>
+          <p>Because a recurring meeting multiplies. A 60-minute weekly meeting with eight people at a loaded $83.70 an hour costs $669.60, and 52 of them cost $34,819.20 a year — 416 person-hours. The yearly line is not a prediction; it is the same meeting repeated at the rhythm you selected, and it is usually the number worth arguing about.</p>
+        </details>
+        <details class="faq">
+          <summary>What happens if I switch tabs or close the laptop?</summary>
+          <p>The meter runs from wall-clock time, not from a count of page ticks, so a throttled background tab still shows the right elapsed time when you come back. It is not saved across a reload: reopening the page starts a fresh clock, because a stale running meter is worse than no meter.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I use it for a meeting that already happened?</summary>
+          <p>Yes. Press Next item at the times the items actually finished, or set the length and read the planned-against-actual table. The page keeps no history and no account, so do it in one sitting — the draft of the form stays in your own browser.</p>
+        </details>
+        <details class="faq">
+          <summary>Is my meeting information uploaded anywhere?</summary>
+          <p>No. The title, rates, attendee count, agenda and notes are processed by JavaScript in your tab. A draft of the form is kept in your own browser&rsquo;s local storage so a reload does not lose it, and Reset or clearing site data removes it. There is no account and no upload endpoint.</p>
+        </details>
+        <details class="faq">
+          <summary>Is a cost meter meant to shame people into shorter meetings?</summary>
+          <p>No, and that use is why some teams ban them. The figure is most useful before the meeting — whether it needs to exist, who really needs to be there, how long it deserves — and afterwards, to see which item ate the money. Shown in the room with no agenda, it only adds anxiety.</p>
+        </details>
+      </section>
+
+      <div class="wrap">
+        <div class="kit-grid" style="margin-top:1.4rem">
+          <a class="kit-card-sm" href="guide.html">
+            <span class="kit-tag">Guide</span>
+            <h3>What a meeting really costs, and how to price it</h3>
+            <p>The arithmetic, the overhead multiplier, four worked examples, and the moves that cut the cost without cutting the decision.</p>
+          </a>
+          <a class="kit-card-sm" href="https://wlalsrb1109-ctrl.github.io/shift-pay-calculator/">
+            <span class="kit-tag">Sister tool · free</span>
+            <h3>Shift Pay</h3>
+            <p>The cost of the hours themselves: regular, overtime, night and holiday pay, split line by line.</p>
+          </a>
+          <a class="kit-card-sm" href="https://wlalsrb1109-ctrl.github.io/freelance-invoice-kit/rate-calculator.html">
+            <span class="kit-tag">Sister tool · free</span>
+            <h3>Rate Calculator</h3>
+            <p>Work backwards from a target income to the hourly rate to put in this page.</p>
+          </a>
+          <a class="kit-card-sm" data-kit-link href="https://wlalsrb.gumroad.com/l/meeting-meter-kit" rel="noopener">
+            <span class="kit-tag">Paid bundle · $9</span>
+            <h3>Meeting Efficiency &amp; Minutes Kit</h3>
+            <p>The Notion system, the cost audit, ten agenda templates and the facilitator&rsquo;s playbook.</p>
+          </a>
+        </div>
+
+        <nav class="more-tools" aria-label="The other free tools">
+          <h2>Every free tool on the site</h2>
+          <ul>
+            <li><a href="https://wlalsrb1109-ctrl.github.io/freelance-invoice-kit/">Invoice &amp; Rate Kit</a><span>invoices and a freelance rate</span></li>
+            <li><a href="https://wlalsrb1109-ctrl.github.io/quote-sow-kit/">Quote &amp; SOW Kit</a><span>priced quotes and scope of work</span></li>
+            <li><a href="https://wlalsrb1109-ctrl.github.io/freelance-contract-kit/">Contract &amp; NDA</a><span>a services agreement from one form</span></li>
+            <li><a href="https://wlalsrb1109-ctrl.github.io/pdf-toolkit/">PDF Studio</a><span>merge, split, organise pages</span></li>
+            <li><a href="https://wlalsrb1109-ctrl.github.io/image-toolkit/">Image Toolkit</a><span>compress, resize, HEIC to JPG</span></li>
+            <li><a href="https://wlalsrb1109-ctrl.github.io/word-counter/">Text Studio</a><span>word count and reading level</span></li>
+            <li><a href="https://wlalsrb1109-ctrl.github.io/data-toolkit/">Data Bench</a><span>JSON to CSV and back</span></li>
+            <li><a href="https://wlalsrb1109-ctrl.github.io/link-studio/">Link Studio</a><span>UTM links and QR codes</span></li>
+            <li><a href="https://wlalsrb1109-ctrl.github.io/ats-resume-checker/">Resume Lens</a><span>an ATS check against a job ad</span></li>
+            <li><a href="https://wlalsrb1109-ctrl.github.io/shift-pay-calculator/">Shift Pay</a><span>overtime, night and holiday pay</span></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </section>
+</main>
+
+<p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.6rem">
+          <span class="brand-mark" aria-hidden="true">MM</span>
+          <span>Meeting Meter</span>
+        </a>
+        <p style="max-width:34ch">A meeting priced by the minute, against an agenda, in this tab and nowhere else.</p>
+      </div>
+      <div>
+        <h4>Tool</h4>
+        <ul>
+          <li><a href="index.html">The meter</a></li>
+          <li><a href="guide.html">How it works</a></li>
+          <li><a href="index.html#how">Where the number comes from</a></li>
+          <li><a href="index.html#faq">Questions</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/">All free tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/learn/">Guides &amp; articles</a></li>
+          <li><a href="https://wlalsrb1109-ctrl.github.io/contact.html">Contact</a></li>
+          <li><a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">Source on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Meeting Meter. An estimate from the rates you enter, not an accounting figure.</span>
+      <span>Your meeting numbers never leave this browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/meeting-core.js" defer></script>
+<script src="assets/js/meeting-app.js" defer></script>
+</body>
+</html>

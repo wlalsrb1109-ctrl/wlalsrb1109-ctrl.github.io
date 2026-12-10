@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Meeting Meter</title>
+<meta name="description" content="Meeting Meter prices meetings inside your browser. What is stored on your own device, what Google AdSense receives, and what happens when you buy the kit on Gumroad.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/meeting-cost-calculator/privacy.html">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">MM</span><span>Meeting Meter</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nav-hide">Calculator</a>
+      <a href="guide.html" class="nav-hide">How it works</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main class="section">
+  <div class="wrap-narrow legal prose">
+    <p class="eyebrow">Privacy</p>
+    <h1 style="font-size:clamp(1.7rem,1.3rem+1.4vw,2.3rem)">Privacy</h1>
+    <p class="muted">Last updated 10 December 2026. This page covers Meeting Meter; the site as a whole is covered by the <a href="https://wlalsrb1109-ctrl.github.io/privacy.html">site privacy policy</a>.</p>
+
+    <h2>The short version</h2>
+    <p>The meeting title, attendee count, rates, agenda and notes you type are processed by JavaScript inside your browser tab. They are not sent to a server and not logged. A draft of the form is saved in your own browser's local storage so a reload does not lose your work; it stays on your device and can be cleared with Reset or by clearing site data. There is no account, no archive and no newsletter.</p>
+
+    <h2>What is processed, and where</h2>
+    <p>Everything. Reading the form, the cost per minute, the clock, the agenda marks, the planned-against-actual table, the printed minutes and the downloaded file all happen in the page. It makes no request that carries your numbers; open the developer tools and watch the Network panel while the meter runs, and you will see no request at all.</p>
+
+    <h2>What is stored</h2>
+    <p>One key, <code>meetingmeter.draft.v1</code>, in this site's own local storage: the form values and the agenda, so reopening the page restores them. It contains only what you typed — no name, no company, no calendar data. It never leaves the browser, is not readable by any other site, and is removed when you clear this site's data or use a preset to replace it. No cookies are set by the tool itself.</p>
+    <p>The clock is deliberately not stored: reopening the page starts a fresh timer, because a meter silently resuming from a past session would be wrong about the number it shows.</p>
+
+    <h2>Advertising</h2>
+    <p>The pages are supported by Google AdSense (<code>ca-pub-2460413037129320</code>). Google may set cookies to serve and measure ads, including personalised ads where you have consented; the advertising script runs on the page independently of the tool. Blocking it does not affect the calculator. You can review or turn off personalised advertising at <a href="https://adssettings.google.com/" rel="noopener">Google Ad Settings</a>, and read how Google uses data from partner sites at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com</a>.</p>
+
+    <h2>Hosting</h2>
+    <p>The site is served by GitHub Pages. Like any web host, GitHub receives the request — the page address, your IP address and your browser's user agent — when a page loads. That is server-level information about the visit, not about the numbers you enter, and it is governed by GitHub's privacy statement.</p>
+
+    <h2>The paid kit</h2>
+    <p>The Meeting Efficiency &amp; Minutes Kit is sold through Gumroad. Choosing the button takes you to Gumroad's own page, where Gumroad processes the payment and the download under its privacy policy. This site never sees your card details or your Gumroad account, and the purchase is not linked to anything you entered here — the two systems share no identifier.</p>
+
+    <h2>Children</h2>
+    <p>The tool is intended for people in work. It is not directed at children under 16 and collects nothing from them, because it collects nothing from anyone.</p>
+
+    <h2>Your rights</h2>
+    <p>Under the GDPR, the UK GDPR and the CCPA you have the right to access, correct, delete and port personal data held about you, and to object to processing. For this tool there is no stored personal data to act on beyond the draft on your own device, which you can clear yourself. For advertising data, use Google's controls above; for a purchase, contact Gumroad. Requests about the site itself can be made through the <a href="https://wlalsrb1109-ctrl.github.io/contact.html">contact page</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If the way the tool handles data changes, this page will say so before the change ships and the date at the top will move.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Meeting Meter</span>
+      <span><a href="index.html">Meter</a> · <a href="terms.html">Terms</a> · <a href="https://wlalsrb1109-ctrl.github.io/">All tools</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

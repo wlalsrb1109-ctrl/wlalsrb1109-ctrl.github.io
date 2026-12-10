@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Meeting Meter</title>
+<meta name="description" content="Who runs Meeting Meter, how the cost meter is built and tested, what the presets assume, and the questions it deliberately refuses to answer about your meetings.">
+<meta name="google-adsense-account" content="ca-pub-2460413037129320">
+<link rel="canonical" href="https://wlalsrb1109-ctrl.github.io/meeting-cost-calculator/about.html">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2460413037129320" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">MM</span><span>Meeting Meter</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nav-hide">Calculator</a>
+      <a href="guide.html" class="nav-hide">How it works</a>
+      <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main class="section">
+  <div class="wrap-narrow legal prose">
+    <p class="eyebrow">About</p>
+    <h1 style="font-size:clamp(1.7rem,1.3rem+1.4vw,2.3rem)">About Meeting Meter</h1>
+    <p class="lede">One meeting, priced by the minute, with the arithmetic shown instead of a number you have to trust.</p>
+
+    <h2>Why it exists</h2>
+    <p>Meeting-cost calculators are usually a single box: attendees, average salary, an hour, a button. They answer “what does this meeting cost” once, in a number that makes everyone in the room uncomfortable for ten seconds and changes nothing. They also tend to hide the two decisions that matter — the overhead on top of salary, and how often the meeting repeats.</p>
+    <p>This page keeps the clock running instead. The meter runs against an agenda of time boxes, so the useful number is not the total but the item that is eating it; and every meeting is priced twice, once on its own and once per year at the rhythm you chose. The second figure is usually the one that changes a calendar.</p>
+
+    <h2>What the presets assume</h2>
+    <p>Each preset is a starting position with a stated basis, not a survey result. <strong>Daily standup</strong> is nine people for fifteen minutes, 250 working days a year. <strong>Client call</strong> is three people at consultant rates for 45 minutes. <strong>Team review</strong> is eight people for an hour, weekly. <strong>Workshop</strong> is twelve people for two hours, once. The rates are round figures chosen so the arithmetic is easy to check by hand — replace them with yours before you quote anything.</p>
+
+    <h2>How it is built</h2>
+    <p>Static HTML, two stylesheets and a little over six hundred lines of JavaScript with no framework and no build step. The arithmetic lives in <code>assets/js/meeting-core.js</code> as pure functions: the elapsed seconds and the agenda marks arrive as arguments, so the engine has no clock of its own and every figure can be tested without waiting. The page (<code>assets/js/meeting-app.js</code>) keeps the clock, reads the form and paints the meter, the agenda and the minutes.</p>
+    <p>There is no server component, no database and no third-party API. The advertising script and the link to Gumroad are the only external requests on the page, and neither receives your numbers.</p>
+
+    <h2>How it is tested</h2>
+    <p>The engine has a unit suite that runs in a real browser against worked cases: the cost of a minute, an agenda that overruns, an item closed late, an item nobody closed, a meeting past its booked end, the yearly figure at each recurrence, currencies with no minor unit, and the minutes text. The page has a UI test at 390&nbsp;px and 1440&nbsp;px covering start, pause, next item, undo, the agenda editor, the draft, the printed page and the downloaded minutes, plus checks for console errors, failed requests and horizontal overflow. Both live in <code>tools/</code> in the public repository:</p>
+    <p><code>python3 meeting-cost-calculator/tools/test_core.py</code><br><code>python3 meeting-cost-calculator/tools/test_ui.py</code></p>
+
+    <h2>What it deliberately does not do</h2>
+    <ul>
+      <li><strong>Know your salaries.</strong> It multiplies the rate you type. It has no idea what anyone in the room earns, and no endpoint that would let it find out.</li>
+      <li><strong>Judge whether the meeting was worth it.</strong> A meeting that costs $670 and unblocks two weeks of work is cheap. The page prices the hour; the value is a judgement about the work.</li>
+      <li><strong>Keep your history.</strong> No account, no archive, no analytics on what you enter. A draft of the form stays in your own browser so a reload does not lose it, and Reset or clearing site data removes it.</li>
+      <li><strong>Shame anyone.</strong> The meter is a time box with a price attached. Pointed at an item it helps; pointed at a person it does not.</li>
+    </ul>
+
+    <h2>The kit, and why a free tool has one</h2>
+    <p>The page prices one meeting. The <a href="index.html#what-is-in-the-kit">Meeting Efficiency &amp; Minutes Kit</a> is for the ones after it: a Notion agenda-and-minutes system, a spreadsheet that ranks every recurring meeting by its yearly cost, ten agenda templates, and a facilitator's playbook. It costs $9 once. Everything on this page stays free, with no account and no watermark, whether or not anyone buys anything.</p>
+
+    <h2>Who runs it</h2>
+    <p>An independent publisher in Seoul, running the same small collection of free browser tools at <a href="https://wlalsrb1109-ctrl.github.io/">wlalsrb1109-ctrl.github.io</a>. Corrections and bug reports go through the <a href="https://wlalsrb1109-ctrl.github.io/contact.html">contact page</a> or the <a href="https://github.com/wlalsrb1109-ctrl/wlalsrb1109-ctrl.github.io" rel="noopener">public repository</a>; the source of this page is part of it.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Meeting Meter</span>
+      <span><a href="index.html">Meter</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
