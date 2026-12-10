@@ -98,6 +98,9 @@
   margin: 0.1rem 0 1rem;
   min-height: 2.4em;
 }
+.hint { font-size: 0.75rem; color: var(--ink-3); margin: 0.25rem 0 0; }
+
+textarea.input::placeholder, input.input::placeholder { color: #ada79a; opacity: 1; }
 .field-label { display: block; }
 .input-suffix { position: relative; }
 .input-suffix .input { padding-right: 2.1rem; }

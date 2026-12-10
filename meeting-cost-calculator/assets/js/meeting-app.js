@@ -134,6 +134,7 @@
     paintTable(result);
     paintWarnings(result);
     paintAgendaSummary(result);
+    paintEditorCosts();
     paintPrint(result);
     saveDraft();
   }

@@ -174,6 +174,10 @@ def main():
                   num(field(MARKED, "r.agenda.rows[0].deltaSeconds")), 600)
             check(page, "the open box has absorbed the rest of the clock",
                   num(field(MARKED, "r.agenda.rows[1].actualMinutes")), 25)
+            check(page, "nothing is measured before the clock starts",
+                  field(REVIEW, "r.agenda.rows.every(x => x.actualSeconds === null)"), True)
+            check(page, "and the first box is still the one being worked in",
+                  field(REVIEW, "r.agenda.activeNumber"), 1)
             check(page, "boxes nobody reached have no actual time",
                   field(MARKED, "r.agenda.rows[2].actualSeconds"), None)
             check(page, "actual minutes always add up to the clock",

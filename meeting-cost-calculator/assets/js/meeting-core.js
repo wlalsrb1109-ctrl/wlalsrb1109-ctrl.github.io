@@ -288,7 +288,11 @@
       if (i < closed) {
         row.actualSeconds = i === 0 ? input.marks[0] : Math.max(0, input.marks[i] - input.marks[i - 1]);
       } else if (i === closed) {
-        row.actualSeconds = Math.max(0, elapsed - (closed ? input.marks[closed - 1] : 0));
+        /* Before the clock starts nothing has been spent on any box: an empty
+           table with a "0 min" in it reads as a measurement that was taken. */
+        row.actualSeconds = (elapsed > 0 || closed > 0)
+          ? Math.max(0, elapsed - (closed ? input.marks[closed - 1] : 0))
+          : null;
       } else {
         row.actualSeconds = null;
       }
