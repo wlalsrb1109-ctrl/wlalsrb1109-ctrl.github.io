@@ -32,7 +32,11 @@
   "operatingSystem": "Any (web browser)",
   "url": "https://wlalsrb1109-ctrl.github.io/pdf-toolkit/",
   "description": "A free browser-based PDF tool: merge several PDFs into one, split a PDF by page range or into single pages, rotate, delete and reorder pages, and turn JPG, PNG or WebP photos into a PDF. Files are processed on the visitor's device and are never uploaded.",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "offers": [
+    { "@type": "Offer", "name": "PDF Studio (free)", "price": "0", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "PDF Studio Pro — Monthly", "price": "6.00", "priceCurrency": "USD", "url": "https://wlalsrb1109-ctrl.github.io/pdf-toolkit/pro.html" },
+    { "@type": "Offer", "name": "PDF Studio Pro — Yearly", "price": "54.00", "priceCurrency": "USD", "url": "https://wlalsrb1109-ctrl.github.io/pdf-toolkit/pro.html" }
+  ],
   "featureList": [
     "Merge any number of PDFs into one file",
     "Split by page range, one page per file, or every N pages",
@@ -74,7 +78,7 @@
     {
       "@type": "Question",
       "name": "Why does a password-protected PDF fail to open?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Encrypted PDFs have to be decrypted before their pages can be copied, and this tool deliberately does not ask for or handle passwords. Open the file once in a PDF reader, print or export an unprotected copy, then add that copy here." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Encrypted PDFs have to be decrypted before their pages can be copied, and the free tool deliberately does not ask for or handle passwords. Open the file once in a PDF reader, print or export an unprotected copy, then add that copy here. PDF Studio Pro can open a password-protected file you own, in the browser." }
     },
     {
       "@type": "Question",
@@ -89,7 +93,37 @@
     {
       "@type": "Question",
       "name": "Is it really free, and what is the catch?",
-      "acceptedAnswer": { "@type": "Answer", "text": "It is free with no account, no watermark and no page limit. The site is supported by advertising, and there is nothing to buy. Processing happens on your device, so there are no server costs to pass on." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The merge, split, rotate and photo-to-PDF tools are free with no account, no watermark and no page limit, supported by advertising. PDF Studio Pro is a separate, optional subscription ($6/month, 7-day free trial) for compression, page numbers, PDF-to-image and batch tools. Nothing that is free today is locked behind Pro." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does PDF Studio Pro add?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Compress a PDF without uploading it, add page numbers, headers or footers, export pages as JPG or PNG, and run those jobs on several files at once. It also opens a password-protected PDF you own, and turns off ads once ads are enabled." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the free tool still free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Everything that is free today stays free with no account, no watermark and no page limit. Pro only adds new features." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the 7-day free trial work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Choose the monthly or yearly plan at checkout and enter a card. You are not charged for 7 days. Polar emails you 3 days before the trial ends. If you cancel in the billing portal before day 7, you are not charged; otherwise the plan starts automatically." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I enter my licence key?",
+      "acceptedAnswer": { "@type": "Answer", "text": "After checkout, your key (PDFPRO-…) is in the Polar customer portal and in your purchase confirmation email. Paste it into Unlock Pro in the tool. One key covers up to 3 devices; you can deactivate an old device in the portal." }
+    },
+    {
+      "@type": "Question",
+      "name": "Who handles payment, invoices and tax?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Polar (polar.sh) is the merchant of record for Pro. It processes the card, calculates any sales tax or VAT, issues the receipt and handles refunds. Prices are in USD. You can download invoices from the Polar customer portal." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I cancel, and do you offer refunds?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Cancel any time in the customer portal; Pro stays active until the end of the period you paid for, then locks automatically. Because the trial is free for 7 days, paid periods are not refunded, except where you were charged in error or did not use any Pro feature — email support within 7 days of the charge." }
     }
   ]
 }
@@ -108,6 +142,7 @@
     <nav class="nav" aria-label="Main">
       <a href="index.html" aria-current="page" class="nav-hide">Tool</a>
       <a href="guide.html" class="nav-hide">How to</a>
+      <a href="pro.html" id="navPro" data-pro-nav>Pro</a>
       <a href="https://wlalsrb1109-ctrl.github.io/image-toolkit/" class="nav-hide" rel="noopener">Image tools</a>
       <a href="https://wlalsrb1109-ctrl.github.io/" class="nav-hide">All tools</a>
     </nav>
@@ -120,6 +155,7 @@
       <p class="eyebrow">Free · No sign-up · Files never leave your device</p>
       <h1>Merge, split and rearrange PDFs<br>without uploading them.</h1>
       <p class="lede">Drop in several PDFs and photos, put the pages in the order you want, then save one clean file — or pull out just the pages you need. The whole job runs inside this browser tab, which is why it is free and why nothing confidential has to leave your computer.</p>
+      <p class="pro-line">Free, and that will not change. Need to compress, number or batch-process PDFs? <a href="pro.html">PDF Studio Pro</a> is $6/month with a 7-day free trial.</p>
       <ul class="trust-row">
         <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M7 8.5V6.5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.8"/></svg>No upload, no server copy</li>
         <li><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Text stays selectable</li>
@@ -131,12 +167,14 @@
 
   <section class="tool-shell" aria-label="PDF tool">
     <div class="wrap">
+      <p class="pro-banner" data-pro-banner hidden></p>
       <div class="ad-slot" data-ad-slot="top"><span class="ad-label">Advertisement</span></div>
 
       <div class="mode-bar">
         <div class="tabbar" role="tablist" aria-label="Tool mode">
           <button type="button" class="tab is-active" role="tab" aria-selected="true" data-mode="merge">Merge &amp; arrange</button>
           <button type="button" class="tab" role="tab" aria-selected="false" data-mode="split">Split &amp; extract</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-mode="pro">Pro tools <span class="tab-badge">Pro</span></button>
         </div>
         <p class="mode-hint" id="modeHint">Put pages from several PDFs (and photos) in the order you want, then save one file.</p>
       </div>
@@ -255,7 +293,269 @@
         </aside>
       </div>
 
+      <div class="card card-pad pro-pane" id="proPane" data-pane="pro" hidden>
+        <p class="pro-banner" data-pro-banner hidden></p>
+
+        <div class="pro-pane-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom:.25rem">PDF Studio Pro · <span data-pro-state-label>Free</span></p>
+            <h2 class="pro-pane-title">Compress, number, export and batch — without uploading.</h2>
+            <p class="muted pro-pane-sub">These four tools are part of Pro and run in this tab exactly like the free tools. <a href="pro.html">Compare Free and Pro</a>.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="pro.html">See plans</a>
+        </div>
+
+        <div class="pro-problem" data-pro-problem hidden>
+          <p><strong>Pro is locked on this device.</strong> The subscription has ended or the licence could not be verified. Your free merge, split and photo tools are unchanged.</p>
+          <p><a class="btn btn-outline btn-sm" data-polar-portal href="https://polar.sh/nextjobtools/portal" target="_blank" rel="noopener">Manage billing</a> <button type="button" class="btn btn-ghost btn-sm" data-pro-retry>Try again</button></p>
+        </div>
+
+        <div class="pro-tools-grid" id="proToolCards">
+          <button type="button" class="pro-tool-card" data-pro-tool="compress" aria-pressed="false">
+            <span class="pro-tool-lock"><span class="lock-only" aria-hidden="true">🔒 </span>Pro</span>
+            <span class="pro-tool-preview" aria-hidden="true"><b>1.2 MB</b><i></i><i></i><i></i><b class="pp-after">340 KB</b></span>
+            <span class="pro-tool-name">Compress PDF</span>
+            <span class="pro-tool-desc">Re-encode the images inside and see the size drop before you save.</span>
+            <span class="pro-tool-cta">Open tool →</span>
+          </button>
+          <button type="button" class="pro-tool-card" data-pro-tool="number" aria-pressed="false">
+            <span class="pro-tool-lock"><span class="lock-only" aria-hidden="true">🔒 </span>Pro</span>
+            <span class="pro-tool-preview" aria-hidden="true"><b>Page 2 of 12</b><i></i><i></i><i></i><b class="pp-after">header · footer</b></span>
+            <span class="pro-tool-name">Page numbers &amp; header</span>
+            <span class="pro-tool-desc">Page X of Y, file name or date — top or bottom, left, centre or right.</span>
+            <span class="pro-tool-cta">Open tool →</span>
+          </button>
+          <button type="button" class="pro-tool-card" data-pro-tool="images" aria-pressed="false">
+            <span class="pro-tool-lock"><span class="lock-only" aria-hidden="true">🔒 </span>Pro</span>
+            <span class="pro-tool-preview" aria-hidden="true"><b>page-01.jpg</b><i></i><i></i><i></i><b class="pp-after">+ 11 more</b></span>
+            <span class="pro-tool-name">PDF to JPG / PNG</span>
+            <span class="pro-tool-desc">Choose the pages and the resolution (72–300 DPI), and get one ZIP.</span>
+            <span class="pro-tool-cta">Open tool →</span>
+          </button>
+          <button type="button" class="pro-tool-card" data-pro-tool="batch" aria-pressed="false">
+            <span class="pro-tool-lock"><span class="lock-only" aria-hidden="true">🔒 </span>Pro</span>
+            <span class="pro-tool-preview" aria-hidden="true"><b>12 files</b><i></i><i></i><i></i><b class="pp-after">1 ZIP</b></span>
+            <span class="pro-tool-name">Batch mode</span>
+            <span class="pro-tool-desc">Compress or number a whole folder of PDFs in a single run.</span>
+            <span class="pro-tool-cta">Open tool →</span>
+          </button>
+        </div>
+
+        <p class="pro-coming-soon">Coming soon — Pro is not open yet. The free tools above keep working as they are.</p>
+
+        <div class="pro-locked-note" id="proLockedNote">
+          <p><strong>These four tools are part of PDF Studio Pro.</strong> The merge, split and photo tools on the other tabs stay free.</p>
+          <p class="pro-locked-actions"><button type="button" class="btn btn-accent" id="unlockOpenBtn">Unlock Pro</button> <a class="btn btn-outline" href="pro.html">Compare plans</a></p>
+        </div>
+
+        <div class="pro-work" id="proWork" hidden>
+          <div class="pro-panel" data-pro-panel="compress" hidden>
+            <h3 class="pro-panel-title">Compress PDF</h3>
+            <p class="hint pro-panel-hint">Each page is redrawn as a JPEG image and rebuilt into a PDF, so the text becomes an image and is no longer selectable. Nothing is uploaded.</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="compressFile">PDF file</label>
+                <input class="input" type="file" id="compressFile" accept=".pdf,application/pdf">
+              </div>
+              <div class="field">
+                <label for="compressQuality">Image quality (40–90)</label>
+                <select class="input" id="compressQuality">
+                  <option value="40">40 — smallest</option>
+                  <option value="55">55</option>
+                  <option value="70" selected>70 — balanced</option>
+                  <option value="85">85 — sharp</option>
+                  <option value="90">90 — best</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="compressDpi">Image DPI</label>
+                <select class="input" id="compressDpi">
+                  <option value="72">72 — screen</option>
+                  <option value="150" selected>150 — standard</option>
+                  <option value="300">300 — print</option>
+                </select>
+              </div>
+            </div>
+            <p class="hint" id="compressFilesInfo"></p>
+            <button type="button" class="btn btn-primary btn-lg" id="compressRun" disabled>Compress PDF</button>
+            <p class="progress-line" id="compressStatus" hidden></p>
+            <p class="pro-result-line" id="compressResult" hidden></p>
+          </div>
+
+          <div class="pro-panel" data-pro-panel="number" hidden>
+            <h3 class="pro-panel-title">Page numbers, header &amp; footer</h3>
+            <div class="field-row">
+              <div class="field">
+                <label for="numberFile">PDF file</label>
+                <input class="input" type="file" id="numberFile" accept=".pdf,application/pdf">
+              </div>
+              <div class="field">
+                <label for="numberTemplate">Text — tokens {page} {total} {name} {date}</label>
+                <input class="input input-mono" id="numberTemplate" value="Page {page} of {total}" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="numberVertical">Position</label>
+                <select class="input" id="numberVertical">
+                  <option value="bottom" selected>Bottom (footer)</option>
+                  <option value="top">Top (header)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="numberAlign">Alignment</label>
+                <select class="input" id="numberAlign">
+                  <option value="left">Left</option>
+                  <option value="center" selected>Centre</option>
+                  <option value="right">Right</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="numberStart">Start number</label>
+                <input class="input" id="numberStart" type="number" value="1" step="1" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="numberSize">Font size</label>
+                <select class="input" id="numberSize">
+                  <option value="8">8 pt</option>
+                  <option value="10" selected>10 pt</option>
+                  <option value="12">12 pt</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="numberMargin">Margin (pt)</label>
+                <input class="input" id="numberMargin" type="number" value="28" step="2" inputmode="numeric">
+              </div>
+            </div>
+            <label class="check-row"><input type="checkbox" id="numberSkipFirst"><span>Skip the first page (cover)</span></label>
+            <p class="hint" id="numberFilesInfo"></p>
+            <button type="button" class="btn btn-primary btn-lg" id="numberRun" disabled>Add page numbers</button>
+            <p class="progress-line" id="numberStatus" hidden></p>
+          </div>
+
+          <div class="pro-panel" data-pro-panel="images" hidden>
+            <h3 class="pro-panel-title">PDF to JPG / PNG</h3>
+            <div class="field-row">
+              <div class="field">
+                <label for="imagesFile">PDF file</label>
+                <input class="input" type="file" id="imagesFile" accept=".pdf,application/pdf">
+              </div>
+              <div class="field">
+                <label for="imagesFormat">Image format</label>
+                <select class="input" id="imagesFormat">
+                  <option value="jpg" selected>JPG</option>
+                  <option value="png">PNG</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="imagesDpi">Resolution</label>
+                <select class="input" id="imagesDpi">
+                  <option value="72">72 DPI</option>
+                  <option value="150" selected>150 DPI</option>
+                  <option value="300">300 DPI</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="imagesRange">Pages</label>
+                <input class="input input-mono" id="imagesRange" value="all" placeholder="all, 1-3, 5" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <p class="hint" id="imagesFilesInfo"></p>
+            <button type="button" class="btn btn-primary btn-lg" id="imagesRun" disabled>Export pages as images</button>
+            <p class="progress-line" id="imagesStatus" hidden></p>
+          </div>
+
+          <div class="pro-panel" data-pro-panel="batch" hidden>
+            <h3 class="pro-panel-title">Batch — many PDFs, one run</h3>
+            <div class="field-row">
+              <div class="field">
+                <label for="batchFile">PDF files (choose several)</label>
+                <input class="input" type="file" id="batchFile" accept=".pdf,application/pdf" multiple>
+              </div>
+              <div class="field">
+                <label for="batchJob">Job</label>
+                <select class="input" id="batchJob">
+                  <option value="compress" selected>Compress each PDF</option>
+                  <option value="number">Add page numbers to each PDF</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row" data-batch-for="compress">
+              <div class="field">
+                <label for="batchQuality">Image quality (40–90)</label>
+                <select class="input" id="batchQuality">
+                  <option value="40">40</option>
+                  <option value="55">55</option>
+                  <option value="70" selected>70</option>
+                  <option value="85">85</option>
+                  <option value="90">90</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="batchDpi">Image DPI</label>
+                <select class="input" id="batchDpi">
+                  <option value="72">72</option>
+                  <option value="150" selected>150</option>
+                  <option value="300">300</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row" data-batch-for="number" hidden>
+              <div class="field">
+                <label for="batchTemplate">Text — tokens {page} {total} {name} {date}</label>
+                <input class="input input-mono" id="batchTemplate" value="Page {page} of {total}" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="batchStart">Start number</label>
+                <input class="input" id="batchStart" type="number" value="1" step="1" inputmode="numeric">
+              </div>
+            </div>
+            <label class="check-row" data-batch-for="number" hidden><input type="checkbox" id="batchSkipFirst"><span>Skip the first page of every file</span></label>
+            <p class="hint" id="batchFilesInfo"></p>
+            <button type="button" class="btn btn-primary btn-lg" id="batchRun" disabled>Run batch → ZIP</button>
+            <p class="progress-line" id="batchStatus" hidden></p>
+            <div class="batch-report-box" id="batchReport" hidden></div>
+          </div>
+
+          <div class="error-box" id="proError" hidden></div>
+
+          <div class="result-card" id="proResult" hidden>
+            <span class="result-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="result-body">
+              <p class="result-name" id="proResultName">document.pdf</p>
+              <p class="result-meta" id="proResultMeta"></p>
+            </div>
+            <button type="button" class="btn btn-primary" id="proResultDownload">Download again</button>
+          </div>
+        </div>
+      </div>
+
       <div class="ad-slot" data-ad-slot="bottom"><span class="ad-label">Advertisement</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="pro">
+    <div class="wrap">
+      <div class="pro-card">
+        <div>
+          <p class="pro-eyebrow">PDF Studio Pro · 7-day free trial</p>
+          <h2>Compress, number and batch-process PDFs — still without uploading.</h2>
+          <p>Everything in the free tool stays free. Pro adds the four jobs people ask for most, and they run in this tab the same way the rest does.</p>
+          <ul class="pro-list">
+            <li><strong>Compress a PDF</strong> — re-encode the images inside and see the size drop before you save.</li>
+            <li><strong>Page numbers, headers and footers</strong> — “Page 2 of 12”, file name, date or your own text.</li>
+            <li><strong>PDF to JPG / PNG</strong> — choose the pages and the resolution, get one ZIP.</li>
+            <li><strong>Batch mode</strong> — compress or number a folder of PDFs in one run.</li>
+          </ul>
+          <p class="pro-cta">
+            <a class="btn btn-accent" data-polar-checkout="monthly" href="https://buy.polar.sh/polar_cl_veiLP5Kg0L1RDwzmleKhAAyDGVd3yqTk7QMNg3iNoYz" target="_blank" rel="noopener">Start 7-day free trial — $6/mo</a>
+            <a class="btn btn-outline" href="pro.html" style="color:#fff;border-color:rgba(255,255,255,.35)">Compare Free and Pro</a>
+          </p>
+          <p class="fine">Card required at checkout; cancel before day 7 and you are not charged. Payments, receipts and taxes are handled by Polar, our merchant of record. Prices in USD; tax may be added at checkout.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -284,8 +584,8 @@
           <h2>Photos and scans into a PDF</h2>
           <p>Receipts, ID copies, a whiteboard photo, a signed page from your phone: add the images next to the PDFs and they become pages in the same document. Choose <strong>A4</strong> or <strong>Letter</strong> to give every photo a page with a margin, or <em>Match the image</em> when you want the page to be exactly the size of the photo. Nothing is re-compressed, so the camera's original resolution survives.</p>
 
-          <h2>What this tool will not do</h2>
-          <p>Honesty is more useful than a longer feature list: this is a page-level editor, not a full PDF editor. It does not edit the text inside a page, does not OCR a scan, does not shrink a file's size (that needs re-encoding the images inside it), and does not open password-protected PDFs. Those are all better done with a desktop tool — and for the size problem, the <a href="https://wlalsrb1109-ctrl.github.io/image-toolkit/">image toolkit</a> can shrink the photos before you build the PDF.</p>
+          <h2>What the free tool will not do</h2>
+          <p>Honesty is more useful than a longer feature list: this is a page-level editor, not a full PDF editor. The free tool does not edit the text inside a page, does not OCR a scan, does not shrink a file's size (that needs re-encoding the images inside it), and does not open password-protected PDFs. PDF Studio Pro adds compression, page numbers, headers and footers, PDF-to-image export and batch processing, plus watermarks and password-protected files you own. OCR is not offered in either edition.</p>
         </div>
 
         <div>
@@ -339,7 +639,7 @@
       </details>
       <details class="faq">
         <summary>Why does a password-protected PDF fail to open?</summary>
-        <p>Encrypted PDFs must be decrypted before their pages can be copied, and this tool deliberately does not ask for or handle passwords. Open the file once in a PDF reader, print or export an unprotected copy, then add that copy here.</p>
+        <p>Encrypted PDFs must be decrypted before their pages can be copied, and the free tool deliberately does not ask for or handle passwords. Open the file once in a PDF reader, print or export an unprotected copy, then add that copy here. PDF Studio Pro can open a password-protected file you own, in the browser.</p>
       </details>
       <details class="faq">
         <summary>Does the output keep the original quality?</summary>
@@ -351,7 +651,31 @@
       </details>
       <details class="faq">
         <summary>Is it really free, and what is the catch?</summary>
-        <p>It is free with no account, no watermark and no page limit. The site is supported by advertising; the one thing sold here is a separate $9 resume kit, and no part of this tool needs it. Because processing happens on your device, there are no server costs to pass on to you.</p>
+        <p>Yes. The merge, split, rotate and photo-to-PDF tools are free with no account, no watermark and no page limit, supported by advertising. PDF Studio Pro is a separate, optional subscription ($6/month, 7-day free trial) for compression, page numbers, PDF-to-image and batch tools. Nothing that is free today is locked behind Pro.</p>
+      </details>
+      <details class="faq">
+        <summary>What does PDF Studio Pro add?</summary>
+        <p>Compress a PDF without uploading it, add page numbers, headers or footers, export pages as JPG or PNG, and run those jobs on several files at once. It also opens a password-protected PDF you own, and turns off ads once ads are enabled.</p>
+      </details>
+      <details class="faq">
+        <summary>Is the free tool still free?</summary>
+        <p>Yes. Everything that is free today stays free with no account, no watermark and no page limit. Pro only adds new features.</p>
+      </details>
+      <details class="faq">
+        <summary>How does the 7-day free trial work?</summary>
+        <p>Choose the monthly or yearly plan at checkout and enter a card. You are not charged for 7 days. Polar emails you 3 days before the trial ends. If you cancel in the billing portal before day 7, you are not charged; otherwise the plan starts automatically.</p>
+      </details>
+      <details class="faq">
+        <summary>How do I enter my licence key?</summary>
+        <p>After checkout, your key (<code>PDFPRO-…</code>) is in the Polar customer portal and in your purchase confirmation email. Paste it into <em>Unlock Pro</em> in the tool. One key covers up to 3 devices; you can deactivate an old device in the portal.</p>
+      </details>
+      <details class="faq">
+        <summary>Who handles payment, invoices and tax?</summary>
+        <p>Polar (polar.sh) is the merchant of record for Pro. It processes the card, calculates any sales tax or VAT, issues the receipt and handles refunds. Prices are in USD. You can download invoices from the Polar customer portal.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I cancel, and do you offer refunds?</summary>
+        <p>Cancel any time in the customer portal; Pro stays active until the end of the period you paid for, then locks automatically. Because the trial is free for 7 days, paid periods are not refunded, except where you were charged in error or did not use any Pro feature — email support within 7 days of the charge.</p>
       </details>
     </div>
   </section>
@@ -413,6 +737,7 @@
       <div>
         <h4>Site</h4>
         <ul>
+          <li><a href="pro.html">PDF Studio Pro</a></li>
           <li><a href="guide.html">How to merge and split</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="privacy.html">Privacy</a></li>
@@ -430,6 +755,35 @@
   </div>
 </footer>
 
+<div class="modal-backdrop" id="unlockPanel" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="unlockTitle">
+    <button type="button" class="modal-close" id="unlockClose" aria-label="Close">×</button>
+    <p class="eyebrow">PDF Studio Pro</p>
+    <h2 id="unlockTitle">Unlock PDF Studio Pro</h2>
+    <p class="muted">Already subscribed (or in your trial)? Paste the licence key from your receipt email or from the billing portal.</p>
+    <form class="license-form" data-license-form novalidate>
+      <label class="visually-hidden" for="unlockKeyInput">Licence key</label>
+      <div class="license-row">
+        <input class="input input-mono" id="unlockKeyInput" data-license-key type="text" placeholder="PDFPRO-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" autocapitalize="characters">
+        <button type="submit" class="btn btn-primary" data-license-activate>Activate</button>
+      </div>
+    </form>
+    <p class="license-status" data-license-status role="status" aria-live="polite"></p>
+    <p class="pro-cta-row">
+      <span class="muted">No key yet?</span>
+      <a class="btn btn-accent btn-sm" data-polar-checkout="monthly" href="https://buy.polar.sh/polar_cl_veiLP5Kg0L1RDwzmleKhAAyDGVd3yqTk7QMNg3iNoYz" target="_blank" rel="noopener">Start 7-day free trial — $6/mo</a>
+      <a class="btn btn-outline btn-sm" data-polar-checkout="yearly" href="https://buy.polar.sh/polar_cl_MfQO9xjWqSwkVIWGoUju0LnMKnu02tb4KJIX71q4jcp" target="_blank" rel="noopener">Yearly — $54/yr</a>
+    </p>
+    <p class="license-meta">
+      <a data-polar-portal href="https://polar.sh/nextjobtools/portal" target="_blank" rel="noopener">Manage or cancel your subscription →</a>
+    </p>
+    <p class="license-meta device-line">This device: <span data-license-device>Chrome on Windows</span>
+      <button type="button" class="btn btn-ghost btn-sm" data-license-signout>Sign out of Pro on this device</button>
+    </p>
+    <p class="fine">Your PDFs never leave this device. Only the licence key is sent to Polar to check it.</p>
+  </div>
+</div>
+
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 <script src="assets/vendor/pdf-lib.min.js" defer></script>
@@ -437,5 +791,7 @@
 <script src="assets/vendor/fflate.min.js" defer></script>
 <script src="assets/js/pdf-core.js" defer></script>
 <script src="assets/js/pdf-app.js" defer></script>
+<script src="assets/js/pro-license.js" defer></script>
+<script src="assets/js/pro-tools.js" defer></script>
 </body>
 </html>

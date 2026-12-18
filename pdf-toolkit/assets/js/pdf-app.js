@@ -541,9 +541,13 @@
       tab.setAttribute('aria-selected', active ? 'true' : 'false');
     });
     $$('[data-pane]').forEach(function (pane) { pane.hidden = pane.dataset.pane !== mode; });
+    var studio = $('.studio');
+    if (studio) studio.hidden = mode === 'pro';
     els.modeHint.textContent = mode === 'merge'
       ? 'Put pages from several PDFs (and photos) in the order you want, then save one file.'
-      : 'Pick pages to pull out — by range, one page per file, or every N pages.';
+      : mode === 'split'
+        ? 'Pick pages to pull out — by range, one page per file, or every N pages.'
+        : 'Pro tools — compress, number, export and batch-process PDFs without uploading.';
     refreshButtons();
   }
 
